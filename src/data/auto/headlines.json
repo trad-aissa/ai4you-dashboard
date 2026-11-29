@@ -1,7 +1,95 @@
 {
-  "updated": "2026-11-28T15:01:37.196Z",
+  "updated": "2026-11-29T15:02:23.201Z",
   "count": 80,
   "items": [
+    {
+      "id": "e32c8892af81",
+      "title": "Crowdsourcing AI Agents to Solve P Equals NP",
+      "url": "https://pequalnp.com/pnp",
+      "source": "Hacker News",
+      "date": "2026-11-29T13:43:04.000Z",
+      "snippet": "53 points · 39 comments on HN"
+    },
+    {
+      "id": "82207b12919d",
+      "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "source": "TechCrunch",
+      "date": "2026-11-28T20:45:00.000Z",
+      "snippet": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work."
+    },
+    {
+      "id": "b48e4b0df7f3",
+      "title": "Show HN: I made a tiny live replica of SFO",
+      "url": "https://tinysfo.com/",
+      "source": "Hacker News",
+      "date": "2026-11-28T20:19:37.000Z",
+      "snippet": "507 points · 154 comments on HN"
+    },
+    {
+      "id": "50f3d74063c8",
+      "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+      "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
+      "source": "Hacker News",
+      "date": "2026-11-28T20:10:36.000Z",
+      "snippet": "71 points · 17 comments on HN"
+    },
+    {
+      "id": "73f44d865de3",
+      "title": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+      "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+      "source": "The Verge",
+      "date": "2026-11-28T18:54:58.000Z",
+      "snippet": "Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you've taken it. The code is part of Samsung's Photo Editor app and bui"
+    },
+    {
+      "id": "5abb7c783700",
+      "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+      "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+      "source": "TechCrunch",
+      "date": "2026-11-28T17:46:47.000Z",
+      "snippet": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own."
+    },
+    {
+      "id": "8b6b82f76dc9",
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison",
+      "date": "2026-11-28T17:45:40.000Z",
+      "snippet": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to crea"
+    },
+    {
+      "id": "6febf49b07c6",
+      "title": "If AI takes every job who will buy things?",
+      "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things",
+      "source": "Hacker News",
+      "date": "2026-11-28T16:09:11.000Z",
+      "snippet": "63 points · 173 comments on HN"
+    },
+    {
+      "id": "3ba4c445ebfa",
+      "title": "Physics Breakthrough Simulator",
+      "url": "https://pages.ethanmdavidson.com/ai-physics-breakthrough",
+      "source": "Hacker News",
+      "date": "2026-11-28T14:52:45.000Z",
+      "snippet": "184 points · 72 comments on HN"
+    },
+    {
+      "id": "ee64f1d934b2",
+      "title": "AI Isn't That Dangerous",
+      "url": "https://www.verysane.ai/p/ai-isnt-that-dangerous",
+      "source": "Hacker News",
+      "date": "2026-11-28T14:42:41.000Z",
+      "snippet": "59 points · 75 comments on HN"
+    },
+    {
+      "id": "be5385e90aa3",
+      "title": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run",
+      "url": "https://github.com/RiccardoSottini/AffrescoUI",
+      "source": "Hacker News",
+      "date": "2026-11-28T14:09:39.000Z",
+      "snippet": "135 points · 94 comments on HN"
+    },
     {
       "id": "765ab0a36bed",
       "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
@@ -16,7 +104,7 @@
       "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
       "source": "Hacker News",
       "date": "2026-11-28T01:32:56.000Z",
-      "snippet": "197 points · 152 comments on HN"
+      "snippet": "225 points · 185 comments on HN"
     },
     {
       "id": "60fe99fe03e0",
@@ -24,7 +112,7 @@
       "url": "https://sessiongraph.ai/",
       "source": "Hacker News",
       "date": "2026-11-27T21:07:34.000Z",
-      "snippet": "69 points · 28 comments on HN"
+      "snippet": "79 points · 34 comments on HN"
     },
     {
       "id": "42792ea1ec91",
@@ -32,7 +120,7 @@
       "url": "https://github.com/skeeto/prospero",
       "source": "Hacker News",
       "date": "2026-11-27T20:23:14.000Z",
-      "snippet": "83 points · 36 comments on HN"
+      "snippet": "88 points · 38 comments on HN"
     },
     {
       "id": "f21d90605390",
@@ -40,7 +128,7 @@
       "url": "https://thesoapbox.email/archive/3",
       "source": "Hacker News",
       "date": "2026-11-27T17:45:31.000Z",
-      "snippet": "217 points · 248 comments on HN"
+      "snippet": "220 points · 255 comments on HN"
     },
     {
       "id": "7f71381ca1e4",
@@ -48,7 +136,7 @@
       "url": "https://bouncemarket.minhanhday.com/",
       "source": "Hacker News",
       "date": "2026-11-27T15:01:50.000Z",
-      "snippet": "395 points · 133 comments on HN"
+      "snippet": "426 points · 146 comments on HN"
     },
     {
       "id": "24644713102c",
@@ -64,7 +152,7 @@
       "url": "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
       "source": "Hacker News",
       "date": "2026-11-27T12:54:11.000Z",
-      "snippet": "350 points · 214 comments on HN"
+      "snippet": "362 points · 216 comments on HN"
     },
     {
       "id": "d6b51fef844a",
@@ -72,7 +160,7 @@
       "url": "https://www.kimi.ai/news/kimi-for-science-program",
       "source": "Hacker News",
       "date": "2026-11-27T12:03:11.000Z",
-      "snippet": "186 points · 159 comments on HN"
+      "snippet": "189 points · 163 comments on HN"
     },
     {
       "id": "4f426f509098",
@@ -80,7 +168,7 @@
       "url": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8",
       "source": "Hacker News",
       "date": "2026-11-27T11:09:04.000Z",
-      "snippet": "119 points · 163 comments on HN"
+      "snippet": "121 points · 165 comments on HN"
     },
     {
       "id": "48b0d8d3f8ca",
@@ -88,7 +176,7 @@
       "url": "https://construct22.com/",
       "source": "Hacker News",
       "date": "2026-11-27T06:44:34.000Z",
-      "snippet": "718 points · 291 comments on HN"
+      "snippet": "734 points · 294 comments on HN"
     },
     {
       "id": "7354ff43a60c",
@@ -104,7 +192,7 @@
       "url": "https://janlukas.blog/posts/ai-self-hosting",
       "source": "Hacker News",
       "date": "2026-11-26T21:47:45.000Z",
-      "snippet": "1129 points · 526 comments on HN"
+      "snippet": "1153 points · 546 comments on HN"
     },
     {
       "id": "94305b427e5a",
@@ -120,7 +208,7 @@
       "url": "https://karpathy.ai/usaciv/",
       "source": "Hacker News",
       "date": "2026-11-26T19:53:58.000Z",
-      "snippet": "73 points · 59 comments on HN"
+      "snippet": "75 points · 59 comments on HN"
     },
     {
       "id": "e445c0a44058",
@@ -128,7 +216,7 @@
       "url": "https://news.ycombinator.com/item?id=50657957",
       "source": "Hacker News",
       "date": "2026-11-26T18:14:53.000Z",
-      "snippet": "71 points · 119 comments on HN"
+      "snippet": "73 points · 126 comments on HN"
     },
     {
       "id": "280fc6b8ee71",
@@ -136,7 +224,7 @@
       "url": "https://diseasescuredbyai.com/",
       "source": "Hacker News",
       "date": "2026-11-26T17:16:41.000Z",
-      "snippet": "324 points · 199 comments on HN"
+      "snippet": "326 points · 201 comments on HN"
     },
     {
       "id": "e5c5d8632474",
@@ -160,7 +248,7 @@
       "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
       "source": "Hacker News",
       "date": "2026-11-26T09:44:23.000Z",
-      "snippet": "421 points · 333 comments on HN"
+      "snippet": "422 points · 336 comments on HN"
     },
     {
       "id": "64a870b6a927",
@@ -168,7 +256,7 @@
       "url": "https://commandcode.ai/moat",
       "source": "Hacker News",
       "date": "2026-11-26T06:32:48.000Z",
-      "snippet": "324 points · 161 comments on HN"
+      "snippet": "325 points · 163 comments on HN"
     },
     {
       "id": "7822140280bf",
@@ -200,7 +288,7 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
       "source": "Hacker News",
       "date": "2026-11-25T21:18:02.000Z",
-      "snippet": "685 points · 547 comments on HN"
+      "snippet": "691 points · 549 comments on HN"
     },
     {
       "id": "dc85126b0ac7",
@@ -336,7 +424,7 @@
       "url": "https://www.marginalia.nu/log/a_141_marginalia_update/",
       "source": "Hacker News",
       "date": "2026-11-25T03:47:42.000Z",
-      "snippet": "226 points · 84 comments on HN"
+      "snippet": "227 points · 84 comments on HN"
     },
     {
       "id": "26adec5d4677",
@@ -344,7 +432,7 @@
       "url": "https://www.proofatlas.ai/open-problems/",
       "source": "Hacker News",
       "date": "2026-11-25T03:01:36.000Z",
-      "snippet": "105 points · 54 comments on HN"
+      "snippet": "106 points · 56 comments on HN"
     },
     {
       "id": "05f887d0221c",
@@ -408,7 +496,7 @@
       "url": "https://www.anthropic.com/research/working-with-ai",
       "source": "Hacker News",
       "date": "2026-11-24T21:07:38.000Z",
-      "snippet": "91 points · 78 comments on HN"
+      "snippet": "91 points · 79 comments on HN"
     },
     {
       "id": "6014a04f08fa",
@@ -553,94 +641,6 @@
       "source": "TechCrunch",
       "date": "2026-11-24T16:02:37.000Z",
       "snippet": "While other social platforms have focused on restricting teens' access to AI chatbots, Pinterest is addressing the AI content filling their feeds."
-    },
-    {
-      "id": "4a847676e926",
-      "title": "Amazon’s Decart acquisition is a bet on using software to narrow the silicon gap with Nvidia",
-      "url": "https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T15:51:07.000Z",
-      "snippet": "Amazon’s decision to acquire Decart for a reported $7.5 billion is part of its efforts to improve the efficiency of its Trainium chips."
-    },
-    {
-      "id": "2f75382e1552",
-      "title": "How Trump and Silicon Valley forced Nvidia to take Jensen Huang back",
-      "url": "https://arstechnica.com/tech-policy/2026/11/how-trump-and-silicon-valley-forced-nvidia-to-take-jensen-huang-back/",
-      "source": "Ars Technica",
-      "date": "2026-11-24T14:56:50.000Z",
-      "snippet": "Huang’s allies enlisted Trump and Vance to pressure Nvidia’s board into taking him back."
-    },
-    {
-      "id": "dd94f7af62fb",
-      "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
-      "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
-      "source": "Google DeepMind",
-      "date": "2026-11-24T13:07:53.000Z",
-      "snippet": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra."
-    },
-    {
-      "id": "3c6728c1bfd1",
-      "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-      "source": "OpenAI",
-      "date": "2026-11-24T13:00:00.000Z",
-      "snippet": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets."
-    },
-    {
-      "id": "21c67f84759f",
-      "title": "Amazon says hackers' AI agents found and exploited 0-day with little human input",
-      "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/",
-      "source": "Ars Technica",
-      "date": "2026-11-24T12:30:05.000Z",
-      "snippet": "The Cairn AI framework is proving to be a boon for defenders and attackers."
-    },
-    {
-      "id": "f3aa9260f109",
-      "title": "Searching for distant planets with Astra",
-      "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
-      "source": "OpenAI",
-      "date": "2026-11-24T11:00:00.000Z",
-      "snippet": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes."
-    },
-    {
-      "id": "fd5ebe6986a0",
-      "title": "Jevons Paradox in AI: Cheaper Tokens Won't Pay for Capex",
-      "url": "https://philippdubach.com/posts/cheaper-ai-tokens-wont-pay-for-capex/",
-      "source": "Hacker News",
-      "date": "2026-11-24T09:39:50.000Z",
-      "snippet": "82 points · 40 comments on HN"
-    },
-    {
-      "id": "6cebc84c6b04",
-      "title": "Show HN: Rchive – Every drive I've owned since the 90s, searchable in one window",
-      "url": "https://www.rchive.computer/",
-      "source": "Hacker News",
-      "date": "2026-11-24T07:03:33.000Z",
-      "snippet": "56 points · 26 comments on HN"
-    },
-    {
-      "id": "80ee2a6733f1",
-      "title": "datasette-agent 0.7a1",
-      "url": "https://simonwillison.net/2026/Nov/24/datasette-agent/",
-      "source": "Simon Willison",
-      "date": "2026-11-24T03:45:57.000Z",
-      "snippet": "Release: datasette-agent 0.7a1 A small improvement to Datasette Agent : chat sessions could already open an iframe side panel that could then navigate to different pages. This version improves navigation by fragment hash"
-    },
-    {
-      "id": "9b8ffb980edd",
-      "title": "Declare is a UI language for you and your AI",
-      "url": "https://davidtemkin.github.io/declarelang/",
-      "source": "Hacker News",
-      "date": "2026-11-24T02:36:56.000Z",
-      "snippet": "127 points · 98 comments on HN"
-    },
-    {
-      "id": "ec442b764e04",
-      "title": "How Intentful uses dots to make more time for growth",
-      "url": "https://openai.com/business/customer-stories/intentful-dots",
-      "source": "OpenAI",
-      "date": "2026-11-24T00:00:00.000Z",
-      "snippet": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues."
     }
   ]
 }
