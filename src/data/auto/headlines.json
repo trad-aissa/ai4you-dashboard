@@ -1,14 +1,182 @@
 {
-  "updated": "2026-11-29T15:02:23.201Z",
+  "updated": "2026-11-30T18:20:57.016Z",
   "count": 80,
   "items": [
+    {
+      "id": "f0510b51d3ed",
+      "title": "Anthropic delays AI model training to address safety, \"self improvement\" concerns",
+      "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
+      "source": "Ars Technica",
+      "date": "2026-11-30T17:22:08.000Z",
+      "snippet": "And a new 14-day waiting period is meant to impose a \"speed limit\" on AI \"self-improvement.\""
+    },
+    {
+      "id": "f9dae32f42f3",
+      "title": "New AI-driven chemistry discovery points the way to ‘alien science’",
+      "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T17:00:00.000Z",
+      "snippet": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science."
+    },
+    {
+      "id": "92f5c5934749",
+      "title": "Google backtracks on controversial AI training policy",
+      "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T16:44:41.000Z",
+      "snippet": "The reversal follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices."
+    },
+    {
+      "id": "bed6adc593b1",
+      "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+      "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T16:15:45.000Z",
+      "snippet": "\"We look forward to working with Congress and the Administration to combat smuggling and diversion,\" the company said."
+    },
+    {
+      "id": "f835f19ea21a",
+      "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+      "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T15:59:45.000Z",
+      "snippet": "Anthropic has delayed pretraining its next model six weeks, but critics say the company's lobbying and leaked draft bill tell a different story."
+    },
+    {
+      "id": "5ef5a78ad390",
+      "title": "Taiwan’s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
+      "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T15:45:19.000Z",
+      "snippet": "Gigabyte says an Nvidia AI servers reportedly found in China were originally shipped to a Malaysian customer."
+    },
+    {
+      "id": "82110fbe1c34",
+      "title": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
+      "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+      "source": "The Verge",
+      "date": "2026-11-30T15:15:41.000Z",
+      "snippet": "Following companies like Meta, Anthropic, and OpenAI, today Apple also announced \"commercial partnerships\" with several news publishers with the goal of expanding Siri AI's ability to respond with \"accurate, up-to-date i"
+    },
+    {
+      "id": "bce8acca81d3",
+      "title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown",
+      "source": "The Verge",
+      "date": "2026-11-30T15:10:04.000Z",
+      "snippet": "Anthropic CEO Dario Amodei is once again calling for a slowdown on AI development, even as the company continues to release new frontier models at a steady pace. In a lengthy post on Monday, Amodei lays out possible legi"
+    },
+    {
+      "id": "5f7e63feb792",
+      "title": "Apple strikes deals with news publishers to make Siri AI more useful",
+      "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T15:05:53.000Z",
+      "snippet": "As other AI companies face lawsuits over their use of news content, Apple is forging partnerships with major media brands and local outlets."
+    },
+    {
+      "id": "5061806588bf",
+      "title": "Now Jensen Huang says Nvidia will get tough on AI export controls",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+      "source": "The Verge",
+      "date": "2026-11-30T15:03:11.000Z",
+      "snippet": "Nvidia CEO Jensen Huang has announced plans for the company to \"enhance\" the compliance, training, and operations processes that are supposed to stop banned countries from getting access to its most advanced AI chips. Nv"
+    },
+    {
+      "id": "eaa5641d53af",
+      "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+      "source": "Ars Technica",
+      "date": "2026-11-30T14:40:03.000Z",
+      "snippet": "The former AI partners are trading accusations as they prepare to compete in hardware."
+    },
+    {
+      "id": "80ee505f242e",
+      "title": "This startup uses AI to predict building and bridge collapses from space",
+      "url": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T14:23:06.000Z",
+      "snippet": "Caelus Space uses AI and satellite images to detect tiny structural shifts."
+    },
+    {
+      "id": "f29e0c690520",
+      "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
+      "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T14:11:43.000Z",
+      "snippet": "The eight-month-old startup raised a $200 million Series A led by Coatue."
+    },
+    {
+      "id": "d65e012765b4",
+      "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+      "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+      "source": "TechCrunch",
+      "date": "2026-11-30T13:47:50.000Z",
+      "snippet": "Microsoft and Google now have a new rival in the productivity space: On Monday, Amazon Web Services (AWS) announced updates to its agentic AI workspace, AWS Quick, that brings a new set of AI-powered productivity apps. T"
+    },
+    {
+      "id": "b497ed89e6c3",
+      "title": "Amazon launches AI office apps to challenge Microsoft and Google",
+      "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
+      "source": "The Verge",
+      "date": "2026-11-30T13:14:30.000Z",
+      "snippet": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools anno"
+    },
+    {
+      "id": "aca57ea8df87",
+      "title": "AI is Now Smarter than Me",
+      "url": "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
+      "source": "Hacker News",
+      "date": "2026-11-30T12:56:40.000Z",
+      "snippet": "80 points · 61 comments on HN"
+    },
+    {
+      "id": "cc89761acfdc",
+      "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+      "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
+      "source": "TechCrunch",
+      "date": "2026-11-29T21:54:57.000Z",
+      "snippet": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin."
+    },
+    {
+      "id": "5e8e56494bfe",
+      "title": "Jensen Huang scheduled to testify before Congress this week",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
+      "source": "The Verge",
+      "date": "2026-11-29T21:43:48.000Z",
+      "snippet": "Nvidia's on-again, off-again CEO is scheduled to testify before both houses of Congress this week. Nvidia General Counsel Tim Teter will also face questioning from members of select House committees in a closed-door sess"
+    },
+    {
+      "id": "bffeba8e8f5b",
+      "title": "Whatever you do with AI, don’t use it to secretly record your dates",
+      "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/",
+      "source": "TechCrunch",
+      "date": "2026-11-29T21:29:31.000Z",
+      "snippet": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates."
+    },
+    {
+      "id": "00d9fb80f81b",
+      "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
+      "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "source": "Hacker News",
+      "date": "2026-11-29T18:28:11.000Z",
+      "snippet": "314 points · 153 comments on HN"
+    },
+    {
+      "id": "ab5e1d380a43",
+      "title": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
+      "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+      "source": "TechCrunch",
+      "date": "2026-11-29T15:36:00.000Z",
+      "snippet": "Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round."
+    },
     {
       "id": "e32c8892af81",
       "title": "Crowdsourcing AI Agents to Solve P Equals NP",
       "url": "https://pequalnp.com/pnp",
       "source": "Hacker News",
       "date": "2026-11-29T13:43:04.000Z",
-      "snippet": "53 points · 39 comments on HN"
+      "snippet": "94 points · 87 comments on HN"
     },
     {
       "id": "82207b12919d",
@@ -24,7 +192,7 @@
       "url": "https://tinysfo.com/",
       "source": "Hacker News",
       "date": "2026-11-28T20:19:37.000Z",
-      "snippet": "507 points · 154 comments on HN"
+      "snippet": "614 points · 183 comments on HN"
     },
     {
       "id": "50f3d74063c8",
@@ -32,7 +200,7 @@
       "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
       "source": "Hacker News",
       "date": "2026-11-28T20:10:36.000Z",
-      "snippet": "71 points · 17 comments on HN"
+      "snippet": "77 points · 18 comments on HN"
     },
     {
       "id": "73f44d865de3",
@@ -64,7 +232,7 @@
       "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things",
       "source": "Hacker News",
       "date": "2026-11-28T16:09:11.000Z",
-      "snippet": "63 points · 173 comments on HN"
+      "snippet": "67 points · 185 comments on HN"
     },
     {
       "id": "3ba4c445ebfa",
@@ -72,7 +240,7 @@
       "url": "https://pages.ethanmdavidson.com/ai-physics-breakthrough",
       "source": "Hacker News",
       "date": "2026-11-28T14:52:45.000Z",
-      "snippet": "184 points · 72 comments on HN"
+      "snippet": "188 points · 73 comments on HN"
     },
     {
       "id": "ee64f1d934b2",
@@ -80,7 +248,7 @@
       "url": "https://www.verysane.ai/p/ai-isnt-that-dangerous",
       "source": "Hacker News",
       "date": "2026-11-28T14:42:41.000Z",
-      "snippet": "59 points · 75 comments on HN"
+      "snippet": "59 points · 77 comments on HN"
     },
     {
       "id": "be5385e90aa3",
@@ -88,7 +256,7 @@
       "url": "https://github.com/RiccardoSottini/AffrescoUI",
       "source": "Hacker News",
       "date": "2026-11-28T14:09:39.000Z",
-      "snippet": "135 points · 94 comments on HN"
+      "snippet": "148 points · 105 comments on HN"
     },
     {
       "id": "765ab0a36bed",
@@ -104,7 +272,7 @@
       "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
       "source": "Hacker News",
       "date": "2026-11-28T01:32:56.000Z",
-      "snippet": "225 points · 185 comments on HN"
+      "snippet": "235 points · 185 comments on HN"
     },
     {
       "id": "60fe99fe03e0",
@@ -112,7 +280,7 @@
       "url": "https://sessiongraph.ai/",
       "source": "Hacker News",
       "date": "2026-11-27T21:07:34.000Z",
-      "snippet": "79 points · 34 comments on HN"
+      "snippet": "80 points · 35 comments on HN"
     },
     {
       "id": "42792ea1ec91",
@@ -120,7 +288,7 @@
       "url": "https://github.com/skeeto/prospero",
       "source": "Hacker News",
       "date": "2026-11-27T20:23:14.000Z",
-      "snippet": "88 points · 38 comments on HN"
+      "snippet": "89 points · 38 comments on HN"
     },
     {
       "id": "f21d90605390",
@@ -128,7 +296,7 @@
       "url": "https://thesoapbox.email/archive/3",
       "source": "Hacker News",
       "date": "2026-11-27T17:45:31.000Z",
-      "snippet": "220 points · 255 comments on HN"
+      "snippet": "222 points · 256 comments on HN"
     },
     {
       "id": "7f71381ca1e4",
@@ -136,7 +304,7 @@
       "url": "https://bouncemarket.minhanhday.com/",
       "source": "Hacker News",
       "date": "2026-11-27T15:01:50.000Z",
-      "snippet": "426 points · 146 comments on HN"
+      "snippet": "429 points · 149 comments on HN"
     },
     {
       "id": "24644713102c",
@@ -152,7 +320,7 @@
       "url": "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
       "source": "Hacker News",
       "date": "2026-11-27T12:54:11.000Z",
-      "snippet": "362 points · 216 comments on HN"
+      "snippet": "365 points · 218 comments on HN"
     },
     {
       "id": "d6b51fef844a",
@@ -160,7 +328,7 @@
       "url": "https://www.kimi.ai/news/kimi-for-science-program",
       "source": "Hacker News",
       "date": "2026-11-27T12:03:11.000Z",
-      "snippet": "189 points · 163 comments on HN"
+      "snippet": "190 points · 164 comments on HN"
     },
     {
       "id": "4f426f509098",
@@ -168,7 +336,7 @@
       "url": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8",
       "source": "Hacker News",
       "date": "2026-11-27T11:09:04.000Z",
-      "snippet": "121 points · 165 comments on HN"
+      "snippet": "121 points · 167 comments on HN"
     },
     {
       "id": "48b0d8d3f8ca",
@@ -176,7 +344,7 @@
       "url": "https://construct22.com/",
       "source": "Hacker News",
       "date": "2026-11-27T06:44:34.000Z",
-      "snippet": "734 points · 294 comments on HN"
+      "snippet": "740 points · 298 comments on HN"
     },
     {
       "id": "7354ff43a60c",
@@ -192,7 +360,7 @@
       "url": "https://janlukas.blog/posts/ai-self-hosting",
       "source": "Hacker News",
       "date": "2026-11-26T21:47:45.000Z",
-      "snippet": "1153 points · 546 comments on HN"
+      "snippet": "1168 points · 554 comments on HN"
     },
     {
       "id": "94305b427e5a",
@@ -216,7 +384,7 @@
       "url": "https://news.ycombinator.com/item?id=50657957",
       "source": "Hacker News",
       "date": "2026-11-26T18:14:53.000Z",
-      "snippet": "73 points · 126 comments on HN"
+      "snippet": "75 points · 127 comments on HN"
     },
     {
       "id": "280fc6b8ee71",
@@ -248,7 +416,7 @@
       "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
       "source": "Hacker News",
       "date": "2026-11-26T09:44:23.000Z",
-      "snippet": "422 points · 336 comments on HN"
+      "snippet": "427 points · 339 comments on HN"
     },
     {
       "id": "64a870b6a927",
@@ -256,7 +424,7 @@
       "url": "https://commandcode.ai/moat",
       "source": "Hacker News",
       "date": "2026-11-26T06:32:48.000Z",
-      "snippet": "325 points · 163 comments on HN"
+      "snippet": "327 points · 164 comments on HN"
     },
     {
       "id": "7822140280bf",
@@ -288,7 +456,7 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
       "source": "Hacker News",
       "date": "2026-11-25T21:18:02.000Z",
-      "snippet": "691 points · 549 comments on HN"
+      "snippet": "693 points · 554 comments on HN"
     },
     {
       "id": "dc85126b0ac7",
@@ -424,7 +592,7 @@
       "url": "https://www.marginalia.nu/log/a_141_marginalia_update/",
       "source": "Hacker News",
       "date": "2026-11-25T03:47:42.000Z",
-      "snippet": "227 points · 84 comments on HN"
+      "snippet": "228 points · 84 comments on HN"
     },
     {
       "id": "26adec5d4677",
@@ -432,7 +600,7 @@
       "url": "https://www.proofatlas.ai/open-problems/",
       "source": "Hacker News",
       "date": "2026-11-25T03:01:36.000Z",
-      "snippet": "106 points · 56 comments on HN"
+      "snippet": "107 points · 56 comments on HN"
     },
     {
       "id": "05f887d0221c",
@@ -473,174 +641,6 @@
       "source": "TechCrunch",
       "date": "2026-11-24T21:33:29.000Z",
       "snippet": "As millions embrace personal AI assistants, a new benchmark reveals that even the most advanced AI models struggle to complete everyday tasks reliably and safely without introducing potential new problems."
-    },
-    {
-      "id": "42cb577d7e78",
-      "title": "Walmart teams up with Meta to bring Black Friday deals to AI agent Muse",
-      "url": "https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T21:32:38.000Z",
-      "snippet": "Walmart now lets customers shop Black Friday deals through Muse, Meta’s AI agent."
-    },
-    {
-      "id": "724878a26e68",
-      "title": "Maple raises $5.3M to build AI products that protect your data, even from itself",
-      "url": "https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T21:19:52.000Z",
-      "snippet": "The startup's encrypted AI architecture is designed to prevent even the company itself from accessing users' private data."
-    },
-    {
-      "id": "07b4e95a0768",
-      "title": "Working with AI",
-      "url": "https://www.anthropic.com/research/working-with-ai",
-      "source": "Hacker News",
-      "date": "2026-11-24T21:07:38.000Z",
-      "snippet": "91 points · 79 comments on HN"
-    },
-    {
-      "id": "6014a04f08fa",
-      "title": "Launch HN: Versine (YC F26) – MCP to send and receive money",
-      "url": "https://news.ycombinator.com/item?id=50634426",
-      "source": "Hacker News",
-      "date": "2026-11-24T20:44:15.000Z",
-      "snippet": "112 points · 113 comments on HN"
-    },
-    {
-      "id": "30d256445c7c",
-      "title": "What's going on with the Riemann hypothesis?",
-      "url": "https://arstechnica.com/ai/2026/11/whats-going-on-with-the-riemann-hypothesis/",
-      "source": "Ars Technica",
-      "date": "2026-11-24T20:34:53.000Z",
-      "snippet": "A new AI-assisted proof seems to be solid, but we're not sure what it tells us."
-    },
-    {
-      "id": "32af257829de",
-      "title": "Jensen Huang reportedly tells Nvidia staff it’s ‘not true’ Trump got him rehired",
-      "url": "https://www.theverge.com/tech/1041571/jensen-huang-all-hands-nvidia-apology",
-      "source": "The Verge",
-      "date": "2026-11-24T20:02:03.000Z",
-      "snippet": "Nvidia CEO Jensen Huang apologized to staff during his first all-hands since returning to the company, while attempting to distance himself from the narrative that the White House and tech leaders helped him get his job "
-    },
-    {
-      "id": "11c9e9b6eedc",
-      "title": "Amazon drone crashes on garage after delivering shampoo, draws FAA probe",
-      "url": "https://arstechnica.com/gadgets/2026/11/faa-opens-probe-after-amazon-delivery-drone-clips-cable-crashes-into-garage/",
-      "source": "Ars Technica",
-      "date": "2026-11-24T18:47:57.000Z",
-      "snippet": "Amazon says Prime Air drones made “hundreds of thousands” of deliveries in 2026."
-    },
-    {
-      "id": "754f867302b7",
-      "title": "Anthropic shares fall below IPO price, a worrying sign for AI startups",
-      "url": "https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T18:30:42.000Z",
-      "snippet": "Anthropic’s post-IPO slump could put pressure on AI startup valuations."
-    },
-    {
-      "id": "3e9a37054bc9",
-      "title": "David Fincher is being dragged for suspected use of AI in his latest film",
-      "url": "https://www.theverge.com/entertainment/1041417/david-fincher-netflix-cliff-booth-ai-interpositive",
-      "source": "The Verge",
-      "date": "2026-11-24T18:15:00.000Z",
-      "snippet": "Though David Fincher's fans had been eagerly anticipating The Further Mis-Adventures of Cliff Booth, early screenings of the Once Upon a Time in Hollywood sequel starring Brad Pitt have raised questions about whether gen"
-    },
-    {
-      "id": "cb0d7372f9a0",
-      "title": "UK warns AI-driven cyberattacks are exposing years of weak security",
-      "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T18:02:59.000Z",
-      "snippet": "The British cyber agency says that \"building strong foundations has never mattered more\" as AI hacking tools rely on exploiting simple security flaws."
-    },
-    {
-      "id": "34b536284971",
-      "title": "Tidal announces ban on AI-generated music; 27 million tracks will be deleted",
-      "url": "https://arstechnica.com/ai/2026/11/tidal-will-ban-fully-ai-generated-music-on-december-9/",
-      "source": "Ars Technica",
-      "date": "2026-11-24T17:34:34.000Z",
-      "snippet": "AI songs account for 6.3 percent of Tidal's catalog, but it's about to be zero."
-    },
-    {
-      "id": "c7d2da5c582f",
-      "title": "Tidal will start banning AI-generated music next month",
-      "url": "https://www.theverge.com/entertainment/1041362/tidal-ai-music-ban",
-      "source": "The Verge",
-      "date": "2026-11-24T17:17:09.000Z",
-      "snippet": "Tidal is officially banning AI-generated music on December 9th. As a result of this change, Tidal will delete around 29 million AI-generated songs and reject an estimated 80,000 to 85,000 tracks per day, according to Tid"
-    },
-    {
-      "id": "eaadf2423721",
-      "title": "Meta brings its Muse AI assistant directly into Instagram DMs",
-      "url": "https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T17:00:00.000Z",
-      "snippet": "The new integration gets rid of the need for users to toggle between Instagram and the Muse app when they want to interact with the AI agent."
-    },
-    {
-      "id": "c808d58c8ec4",
-      "title": "GPT 6.2 Astra Solves a Historical Mystery",
-      "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
-      "source": "Simon Willison",
-      "date": "2026-11-24T16:53:59.000Z",
-      "snippet": "GPT 6.2 Astra Solves a Historical Mystery Here's an interesting case-study in using GPT-6.2 Astra for historical research, from history professor Mark Humphries: With only minimal prompting, GPT-6.2 Astra was able to aut"
-    },
-    {
-      "id": "26c3ceae0894",
-      "title": "Tidal to ban and remove millions of AI-generated tracks as AI slop inundates music streaming",
-      "url": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T16:46:00.000Z",
-      "snippet": "The company said it will still accept songs that were made with AI assistance, but not fully generated."
-    },
-    {
-      "id": "bbef1e94d167",
-      "title": "Ask HN: Anthropic is accusing my company of distilling. How can I prove I'm not?",
-      "url": "https://news.ycombinator.com/item?id=50630809",
-      "source": "Hacker News",
-      "date": "2026-11-24T16:45:44.000Z",
-      "snippet": "477 points · 362 comments on HN"
-    },
-    {
-      "id": "c82ab5c57408",
-      "title": "Jensen Huang deepfakes are the hot new AI slop",
-      "url": "https://www.theverge.com/tech/1041222/jensen-huang-nvidia-scandal-deepfakes",
-      "source": "The Verge",
-      "date": "2026-11-24T16:30:00.000Z",
-      "snippet": "Jensen Huang is partying it up in Ibiza. In a video with nearly 6 million views on Instagram, the former CEO of Nvidia is dancing in a crowded club, champagne glass in hand, still wearing his signature black leather jack"
-    },
-    {
-      "id": "4dbaea2697ae",
-      "title": "Tidal bans AI-generated music",
-      "url": "https://variety.com/2026/music/news/tidal-bans-ai-generated-music-1236956924/",
-      "source": "Hacker News",
-      "date": "2026-11-24T16:12:38.000Z",
-      "snippet": "337 points · 347 comments on HN"
-    },
-    {
-      "id": "8e9b94fee057",
-      "title": "Show HN: Mason – A lightweight Postgres read-replica, built on columnar storage",
-      "url": "https://masondata.ai/",
-      "source": "Hacker News",
-      "date": "2026-11-24T16:11:52.000Z",
-      "snippet": "110 points · 21 comments on HN"
-    },
-    {
-      "id": "8a546b15d29e",
-      "title": "Why a Crusoe investor is betting on solar and batteries to power future AI data centers",
-      "url": "https://techcrunch.com/2026/11/24/why-a-crusoe-investor-is-betting-on-solar-and-batteries-to-power-future-ai-data-centers/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T16:10:00.000Z",
-      "snippet": "Next-generation data centers will need tens of gigawatts of power every year. One of Crusoe's investors thinks solar and energy storage are the obvious choice."
-    },
-    {
-      "id": "ee2357a4074e",
-      "title": "Pinterest will now let parents limit the AI-generated content their teens see",
-      "url": "https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see/",
-      "source": "TechCrunch",
-      "date": "2026-11-24T16:02:37.000Z",
-      "snippet": "While other social platforms have focused on restricting teens' access to AI chatbots, Pinterest is addressing the AI content filling their feeds."
     }
   ]
 }
