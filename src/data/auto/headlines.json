@@ -1,7 +1,111 @@
 {
-  "updated": "2026-12-05T15:12:40.743Z",
+  "updated": "2026-12-06T15:14:02.321Z",
   "count": 80,
   "items": [
+    {
+      "id": "a7a4aabf90b2",
+      "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "source": "Hacker News",
+      "date": "2026-12-06T04:03:56.000Z",
+      "snippet": "319 points · 103 comments on HN"
+    },
+    {
+      "id": "3472e9852ecd",
+      "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+      "source": "Simon Willison",
+      "date": "2026-12-05T23:57:34.000Z",
+      "snippet": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite dat"
+    },
+    {
+      "id": "78c9d60c21dd",
+      "title": "datasette-llm 0.2a0",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+      "source": "Simon Willison",
+      "date": "2026-12-05T23:12:52.000Z",
+      "snippet": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM . datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the sta"
+    },
+    {
+      "id": "f9c8f6bb2c9b",
+      "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+      "source": "The Verge",
+      "date": "2026-12-05T22:46:47.000Z",
+      "snippet": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of artists, including residents like DJ Haram, have"
+    },
+    {
+      "id": "5e3cffba6b3a",
+      "title": "“I know better than you”: Evaluating silent instruction overrides",
+      "url": "https://www.roboticscenter.ai/research/papers/i-know-better-than-you-evaluating-silent-instruction-overrides-across-15-frontier-and-open-2612",
+      "source": "Hacker News",
+      "date": "2026-12-05T22:28:18.000Z",
+      "snippet": "68 points · 50 comments on HN"
+    },
+    {
+      "id": "041cd0e431e3",
+      "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
+      "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/",
+      "source": "Hacker News",
+      "date": "2026-12-05T21:20:56.000Z",
+      "snippet": "192 points · 77 comments on HN"
+    },
+    {
+      "id": "03ab832ce195",
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "source": "TechCrunch",
+      "date": "2026-12-05T20:22:40.000Z",
+      "snippet": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies."
+    },
+    {
+      "id": "aa094c677227",
+      "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+      "source": "The Verge",
+      "date": "2026-12-05T19:49:32.000Z",
+      "snippet": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptograph"
+    },
+    {
+      "id": "ad0bab3d154f",
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "source": "TechCrunch",
+      "date": "2026-12-05T18:51:03.000Z",
+      "snippet": "YouTube stopped short of removing or fully demonetizing AI-generated music."
+    },
+    {
+      "id": "f6e140bdea6f",
+      "title": "Google rushed to swap Chrome P-256 key 11 days before NSA AI crypto warning",
+      "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/",
+      "source": "Hacker News",
+      "date": "2026-12-05T17:04:27.000Z",
+      "snippet": "59 points · 6 comments on HN"
+    },
+    {
+      "id": "8925283b2a21",
+      "title": "Jensen Huang does not recall",
+      "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+      "source": "TechCrunch",
+      "date": "2026-12-05T16:45:11.000Z",
+      "snippet": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony."
+    },
+    {
+      "id": "9de5b8e68768",
+      "title": "Mistral Vibe: The coding agent for chonky codebases",
+      "url": "https://mistral.ai/products/vibe/",
+      "source": "Hacker News",
+      "date": "2026-12-05T15:38:36.000Z",
+      "snippet": "454 points · 152 comments on HN"
+    },
+    {
+      "id": "956e0b32a4b6",
+      "title": "AI Cyberattack on the Government of Canada has left defence vulnerable",
+      "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+      "source": "Hacker News",
+      "date": "2026-12-05T15:34:07.000Z",
+      "snippet": "82 points · 12 comments on HN"
+    },
     {
       "id": "84099a80f39a",
       "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
@@ -9,6 +113,30 @@
       "source": "The Verge",
       "date": "2026-12-05T15:00:00.000Z",
       "snippet": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots an"
+    },
+    {
+      "id": "efc461748eb8",
+      "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+      "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+      "source": "Hacker News",
+      "date": "2026-12-05T14:23:49.000Z",
+      "snippet": "147 points · 52 comments on HN"
+    },
+    {
+      "id": "861736de470c",
+      "title": "Ask HN: How do I reach a human being at Microsoft to fix a problem?",
+      "url": "https://news.ycombinator.com/item?id=50773852",
+      "source": "Hacker News",
+      "date": "2026-12-05T14:21:32.000Z",
+      "snippet": "58 points · 33 comments on HN"
+    },
+    {
+      "id": "819f28e69b8a",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI",
+      "date": "2026-12-05T09:00:00.000Z",
+      "snippet": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected."
     },
     {
       "id": "b60826091ad0",
@@ -24,7 +152,7 @@
       "url": "https://andonlabs.com/evals/mmm-bench",
       "source": "Hacker News",
       "date": "2026-12-05T01:02:50.000Z",
-      "snippet": "195 points · 118 comments on HN"
+      "snippet": "275 points · 190 comments on HN"
     },
     {
       "id": "dde2fffd59d4",
@@ -64,7 +192,7 @@
       "url": "https://artificialanalysis.ai/models/minimax-m4",
       "source": "Hacker News",
       "date": "2026-12-04T20:35:27.000Z",
-      "snippet": "72 points · 32 comments on HN"
+      "snippet": "75 points · 38 comments on HN"
     },
     {
       "id": "bc43c86f3078",
@@ -80,7 +208,7 @@
       "url": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
       "source": "Hacker News",
       "date": "2026-12-04T19:20:57.000Z",
-      "snippet": "54 points · 70 comments on HN"
+      "snippet": "56 points · 74 comments on HN"
     },
     {
       "id": "b8ef15878878",
@@ -112,7 +240,7 @@
       "url": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
       "source": "Hacker News",
       "date": "2026-12-04T16:33:53.000Z",
-      "snippet": "223 points · 126 comments on HN"
+      "snippet": "236 points · 136 comments on HN"
     },
     {
       "id": "28b623dd60bf",
@@ -120,7 +248,7 @@
       "url": "https://an.dywa.ng/ecc.html",
       "source": "Hacker News",
       "date": "2026-12-04T16:00:11.000Z",
-      "snippet": "955 points · 639 comments on HN"
+      "snippet": "989 points · 674 comments on HN"
     },
     {
       "id": "9d2088865661",
@@ -144,7 +272,7 @@
       "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
       "source": "Hacker News",
       "date": "2026-12-04T13:35:38.000Z",
-      "snippet": "605 points · 341 comments on HN"
+      "snippet": "619 points · 352 comments on HN"
     },
     {
       "id": "dfd920e06629",
@@ -160,7 +288,7 @@
       "url": "https://news.ycombinator.com/item?id=50760079",
       "source": "Hacker News",
       "date": "2026-12-04T12:52:27.000Z",
-      "snippet": "78 points · 102 comments on HN"
+      "snippet": "86 points · 110 comments on HN"
     },
     {
       "id": "d344f882119e",
@@ -176,7 +304,7 @@
       "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
       "source": "Hacker News",
       "date": "2026-12-04T07:24:44.000Z",
-      "snippet": "630 points · 421 comments on HN"
+      "snippet": "709 points · 480 comments on HN"
     },
     {
       "id": "0f95fa92ee4c",
@@ -184,7 +312,7 @@
       "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble",
       "source": "Hacker News",
       "date": "2026-12-04T04:14:12.000Z",
-      "snippet": "364 points · 339 comments on HN"
+      "snippet": "371 points · 347 comments on HN"
     },
     {
       "id": "d7c31a933606",
@@ -192,7 +320,7 @@
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "source": "Hacker News",
       "date": "2026-12-04T02:12:12.000Z",
-      "snippet": "997 points · 244 comments on HN"
+      "snippet": "1024 points · 247 comments on HN"
     },
     {
       "id": "6adc200fb4c4",
@@ -200,7 +328,7 @@
       "url": "https://drawsolve.com/blog/building-with-ai",
       "source": "Hacker News",
       "date": "2026-12-04T00:55:48.000Z",
-      "snippet": "855 points · 472 comments on HN"
+      "snippet": "873 points · 487 comments on HN"
     },
     {
       "id": "8b6fa013cae6",
@@ -264,7 +392,7 @@
       "url": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
       "source": "Hacker News",
       "date": "2026-12-03T20:58:47.000Z",
-      "snippet": "263 points · 241 comments on HN"
+      "snippet": "264 points · 242 comments on HN"
     },
     {
       "id": "868471174bd5",
@@ -304,7 +432,7 @@
       "url": "https://bfl.ai/blog/flux-3-1",
       "source": "Hacker News",
       "date": "2026-12-03T18:30:20.000Z",
-      "snippet": "185 points · 76 comments on HN"
+      "snippet": "187 points · 77 comments on HN"
     },
     {
       "id": "fedddc22261c",
@@ -376,7 +504,7 @@
       "url": "https://github.com/MiniMax-AI/MiniMax-M4",
       "source": "Hacker News",
       "date": "2026-12-03T15:52:34.000Z",
-      "snippet": "564 points · 204 comments on HN"
+      "snippet": "567 points · 204 comments on HN"
     },
     {
       "id": "01e04018a78a",
@@ -416,7 +544,7 @@
       "url": "https://mistral.ai/news/mistral-crash-dynamics/",
       "source": "Hacker News",
       "date": "2026-12-03T14:02:25.000Z",
-      "snippet": "176 points · 17 comments on HN"
+      "snippet": "176 points · 19 comments on HN"
     },
     {
       "id": "cf4c73d79350",
@@ -440,7 +568,7 @@
       "url": "https://ai-killchain.airwars.org",
       "source": "Hacker News",
       "date": "2026-12-03T08:18:38.000Z",
-      "snippet": "546 points · 457 comments on HN"
+      "snippet": "547 points · 464 comments on HN"
     },
     {
       "id": "66a22631f353",
@@ -480,7 +608,7 @@
       "url": "https://www.tomshardware.com/tech-industry/data-centers/iran-threatens-to-attack-ai-data-centers-disgruntled-us-residents-send-addresses-to-facilities-to-target-users-pitch-sites-in-texas-arizona-ohio-and-louisiana",
       "source": "Hacker News",
       "date": "2026-12-03T00:23:12.000Z",
-      "snippet": "55 points · 24 comments on HN"
+      "snippet": "55 points · 25 comments on HN"
     },
     {
       "id": "902bface9520",
@@ -488,7 +616,7 @@
       "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
       "source": "Hacker News",
       "date": "2026-12-02T21:26:00.000Z",
-      "snippet": "1000 points · 237 comments on HN"
+      "snippet": "1004 points · 238 comments on HN"
     },
     {
       "id": "757b7357537d",
@@ -513,134 +641,6 @@
       "source": "OpenAI",
       "date": "2026-12-02T20:00:00.000Z",
       "snippet": "The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack."
-    },
-    {
-      "id": "4dbdfaaab6ef",
-      "title": "Perplexity caught an autonomous AI hacker trying to steal tokens",
-      "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
-      "source": "TechCrunch",
-      "date": "2026-12-02T19:29:16.000Z",
-      "snippet": "The cyberattack targeting Perplexity was carried out using an open source harness called Cairn, similar to the widely used Artex hacking tool."
-    },
-    {
-      "id": "291160505e8d",
-      "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
-      "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
-      "source": "Ars Technica",
-      "date": "2026-12-02T19:21:36.000Z",
-      "snippet": "Google's voice models are finally getting the Gemini 4 treatment."
-    },
-    {
-      "id": "1386aadd75d8",
-      "title": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
-      "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
-      "source": "The Verge",
-      "date": "2026-12-02T19:01:43.000Z",
-      "snippet": "Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation. As part of this update, Google is rolling out a \"proactive vi"
-    },
-    {
-      "id": "8aac28745f51",
-      "title": "AI adoption is an org design problem",
-      "url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
-      "source": "Hacker News",
-      "date": "2026-12-02T18:22:32.000Z",
-      "snippet": "197 points · 177 comments on HN"
-    },
-    {
-      "id": "ba3b08d2791f",
-      "title": "The end of freelance web development",
-      "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
-      "source": "Hacker News",
-      "date": "2026-12-02T18:00:41.000Z",
-      "snippet": "628 points · 519 comments on HN"
-    },
-    {
-      "id": "aaac71966cd9",
-      "title": "Gemini 4 Live and Gemini 4 Live Translate",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-      "source": "Hacker News",
-      "date": "2026-12-02T17:13:01.000Z",
-      "snippet": "133 points · 24 comments on HN"
-    },
-    {
-      "id": "330b02c20bd8",
-      "title": "We moved 1.7 TB off pgvector to our own Rust search engine",
-      "url": "https://circleback.ai/blog/moving-meeting-search-off-postgres-and-pgvector",
-      "source": "Hacker News",
-      "date": "2026-12-02T17:05:49.000Z",
-      "snippet": "71 points · 34 comments on HN"
-    },
-    {
-      "id": "63473067b999",
-      "title": "AI software factories still need human help, says Sonar CEO Tariq Shaukat",
-      "url": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/",
-      "source": "TechCrunch",
-      "date": "2026-12-02T17:02:00.000Z",
-      "snippet": "\"At least for the foreseeable future, there's a huge role for human beings in making sure the coding agent has the right information and the right context.\""
-    },
-    {
-      "id": "28c6317fa244",
-      "title": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
-      "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
-      "source": "TechCrunch",
-      "date": "2026-12-02T16:55:23.000Z",
-      "snippet": "In his 12-hour closed-door testimony, Huang admitted to chip diversion to China. He also testified that JD Vance had pressured Nvidia's board to reinstate him."
-    },
-    {
-      "id": "78563b746a68",
-      "title": "SubQSavant: 4M Context Window LLM",
-      "url": "https://subq.ai/",
-      "source": "Hacker News",
-      "date": "2026-12-02T16:21:27.000Z",
-      "snippet": "64 points · 15 comments on HN"
-    },
-    {
-      "id": "18bf94fcbac6",
-      "title": "AI 'prepping' for the medium term",
-      "url": "https://anil.recoil.org/notes/ai-prepping",
-      "source": "Hacker News",
-      "date": "2026-12-02T16:04:33.000Z",
-      "snippet": "162 points · 186 comments on HN"
-    },
-    {
-      "id": "757639fcc211",
-      "title": "Instagram cracks down on undisclosed realistic AI-generated content",
-      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
-      "source": "TechCrunch",
-      "date": "2026-12-02T16:00:00.000Z",
-      "snippet": "AI-generated content that could be mistaken for an authentic photo needs to have an AI disclosure, the company says."
-    },
-    {
-      "id": "d34106b09ab5",
-      "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",
-      "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
-      "source": "The Verge",
-      "date": "2026-12-02T16:00:00.000Z",
-      "snippet": "Meta is introducing new rules to help Instagram and Facebook users avoid seeing AI fakes in their feed that haven't been clearly labeled. In new changes announced today, Meta says its expanding AI labeling requirements t"
-    },
-    {
-      "id": "5124a3a671b1",
-      "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
-      "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
-      "source": "Hacker News",
-      "date": "2026-12-02T14:48:05.000Z",
-      "snippet": "243 points · 273 comments on HN"
-    },
-    {
-      "id": "073df83ef782",
-      "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
-      "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
-      "source": "TechCrunch",
-      "date": "2026-12-02T14:35:00.000Z",
-      "snippet": "OpenAI is also updating ChatGPT mobile app's design with a tab for dots."
-    },
-    {
-      "id": "13a779a92103",
-      "title": "Objections to \"AI\"",
-      "url": "https://eugenrochko.com/robots",
-      "source": "Hacker News",
-      "date": "2026-12-02T14:34:39.000Z",
-      "snippet": "497 points · 723 comments on HN"
     }
   ]
 }
