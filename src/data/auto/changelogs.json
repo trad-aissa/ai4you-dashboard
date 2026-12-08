@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-07T18:26:43.130Z",
+  "updated": "2026-12-08T17:39:24.614Z",
   "claude-code": [
+    {
+      "version": "2.1.339",
+      "date": null,
+      "bullets": [
+        "Added Haiku 5.5 to <code>/model</code> on Bedrock, Vertex and Foundry",
+        "Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy",
+        "Added a &quot;don't ask again&quot; choice to the &quot;This session belongs to another account&quot; dialog, and <code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code> to turn the dialog off (anthropics/claude-code#113656)",
+        "Added Remote Control, <code>/background</code> and <code>/fork</code> to Code Mode",
+        "Added View live output to running commands in Remote Control sessions",
+        "Added a warning that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it",
+        "Added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to Anthropic directly or through a gateway",
+        "Mods: Added messages, tools and a <code>from</code> option to <code>$.model.complete</code> and <code>$.model.stream</code>; <code>from</code> continues a conversation from its cached prefix",
+        "Self-hosted runner: Added a startup warning when the host config can't be copied; fix the cause before you next update",
+        "Fixed worktrees being removed although work had just been saved in them, a workflow was running in them, or the session was launched in them",
+        "Fixed Edit rewriting every line ending in files that mix CRLF and LF",
+        "Fixed a partly shown reply disappearing when the connection drops and Claude can't finish it",
+        "Fixed the first message after a pause, or after resuming a session, occasionally being sent twice and counted twice toward usage",
+        "Fixed <code>/btw</code> after a break making your next message pay for the whole conversation again; it now follows <code>promptCacheTtl</code>, not <code>subagentPromptCacheTtl</code>",
+        "Fixed recurring scheduled tasks skipping a run after a resume or restart, and firing extra times on <code>*/11</code> and <code>*/55</code> minute schedules",
+        "Fixed conversations not being saved on encrypted Linux home folders when the project path is long",
+        "Fixed text that you paste, dictate or type in Japanese, Chinese or Korean at a permission prompt being lost: it now goes to your message",
+        "Fixed Ctrl+C and Ctrl+D doing nothing at permission prompts, in MCP server forms and in <code>claude setup-token</code>: pressed twice, they now cancel or exit",
+        "Fixed more menus, lists and forms ignoring keys and clicks just after they open, and background sessions on Windows doing the same",
+        "Fixed a multi-line paste being sent line by line when a slow connection interrupts it",
+        "Fixed Page Up skipping messages in a fullscreen session reopened after a compaction",
+        "Fixed the mouse wheel scrolling lists and panels that the pointer isn't over in fullscreen",
+        "Fixed a middle click pasting twice in fullscreen in the VS Code and JetBrains terminals on Linux",
+        "Fixed Ctrl+B not moving a command to the background when pressed in the command's first seconds",
+        "Fixed usage limit warnings that came too early on phones, and that never came in the terminal for Team and Enterprise members whose usage credits won't cover them",
+        "Fixed numeric environment variables dropping a unit: <code>64k</code> now means 64000, and durations like <code>60s</code> are ignored instead of read as 60",
+        "Fixed <code>~</code> not being expanded in some flags written with <code>=</code>, such as <code>--settings=~/settings.json</code> and <code>--debug-file=~/debug.log</code>",
+        "Fixed <code>/add-dir</code>, <code>/cd</code> and <code>/export</code> not accepting a quoted or dragged-in path",
+        "Fixed <code>CLAUDE.md</code> imports of Markdown files not loading when a comma or period follows, and <code>@agent-name</code> mentions being ignored when a period follows",
+        "Fixed the external editor not opening on macOS and Linux when <code>$EDITOR</code> or <code>$VISUAL</code> contains quotes"
+      ]
+    },
     {
       "version": "2.1.337",
       "date": null,
@@ -831,45 +867,65 @@
         "[Code Review] Fixed the Code Review admin section hiding its repositories and switches after a failed refresh of the repository list",
         "[Code Review] Improved the Code Review admin section to retry the first load and show one Try again banner when it still fails"
       ]
-    },
-    {
-      "version": "2.1.309",
-      "date": null,
-      "bullets": [
-        "Fixed sandboxed Bash commands on macOS and Linux running the shell's startup files outside the sandbox before each command",
-        "Fixed macOS sandbox <code>denyWrite</code> glob patterns not applying at a path's real location when the pattern's folder is reached through a symlink",
-        "Fixed sandboxed commands and auto-accepted edits being able to modify the MCP config file passed with <code>--mcp-config</code>",
-        "Fixed a disabled MCP server being reconnected by a later permission prompt in print and SDK sessions",
-        "Fixed the Bash permission check trusting a variable set by a command whose redirect can fail to open",
-        "Fixed Bash permission checks not prompting for some compound commands that change directory before running git when the <code>cd</code> is wrapped or prefixed, as they do for a plain <code>cd</code>",
-        "Fixed an <code>Edit(path)</code> deny rule not blocking a Bash redirect to that path in some commands that also held a subshell",
-        "Fixed worktree-isolated sessions accepting some locale-prefixed commands the isolation guard should refuse",
-        "Fixed worktree-isolated sessions on zsh accepting some arithmetic commands that the isolation guard should refuse",
-        "Fixed worktrees and branch checkouts that Claude Code creates so they ignore git replace refs, as its other git operations already do",
-        "Fixed profile store write protection not applying when the config directory is reached through a symlink",
-        "Fixed sessions compacting repeatedly after reading files under a very large nested CLAUDE.md; a nested CLAUDE.md over the size limit now loads only its start",
-        "Fixed ctrl+enter (send now) only queuing a message when pressed before the response had started, and restarting a prompt's hooks while leaving the message queued when pressed while those hooks were running",
-        "Fixed key-bound slash commands running in the shell from <code>!</code> mode",
-        "Fixed ctrl+o not showing messages from other agents and sessions that are still waiting to be delivered; they now appear in full under the transcript, marked as waiting",
-        "Fixed long tool output previews being cut through an emoji, leaving session transcripts that <code>jq</code> could not parse",
-        "Fixed Read reporting &quot;File does not exist&quot; for PDF page ranges in Linux sandboxes that share the parent's <code>/proc</code>",
-        "Fixed messages from a Claude Desktop-hosted session sometimes being lost when its connection refreshed",
-        "Fixed features missing from Claude Code sessions in the Claude desktop app when the terminal on the same computer was signed in to a different account or organization",
-        "Fixed the <code>claude remote-control</code> status line showing <code>HEAD</code> as the branch for a folder that is not in a git repository",
-        "Fixed split-pane agent teammates not inheriting the tool deny and <code>--tools</code> rules given on the leader's command line",
-        "Fixed sessions renamed with <code>/rename</code> appearing to other sessions under a generated name after a VS Code window reload or a non-interactive <code>--resume</code>",
-        "Fixed the <code>/rewind</code> list showing &quot;No code changes&quot; for a turn that changed checkpointed files through <code>/code-review --fix</code>, a subagent or a shell command",
-        "Fixed <code>/privacy-settings</code> showing an out-of-date &quot;Help improve our AI models&quot; value; it now also says when the setting can't be fetched",
-        "Fixed feedback saying &quot;try again later&quot; when your organization does not accept feedback; it now shows the server's reason and where to report a bug",
-        "Fixed oversized /feedback reports failing instead of being resent without the transcript",
-        "Fixed a skill in an <code>--add-dir</code> folder being unreachable when another skill already held its name; it is now offered as <code>:</code>",
-        "Fixed <code>/verify</code> and <code>/code-review</code> not finding a nested package's own skill when its files were changed from the shell",
-        "Fixed the /claude-api skill saying that <code>ant beta:worker poll --on-work</code> passes trace context to the command",
-        "Fixed the /claude-api skill's C# tracing setup missing spans from the cloud platform clients"
-      ]
     }
   ],
   "codex": [
+    {
+      "version": "0.176.0-alpha.43",
+      "date": "2026-12-08T16:45:47.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.43"
+      ]
+    },
+    {
+      "version": "0.176.0-alpha.42",
+      "date": "2026-12-08T14:00:05.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.42"
+      ]
+    },
+    {
+      "version": "0.176.0-alpha.41",
+      "date": "2026-12-08T12:09:01.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.41"
+      ]
+    },
+    {
+      "version": "0.176.0-alpha.40",
+      "date": "2026-12-08T08:06:30.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.40"
+      ]
+    },
+    {
+      "version": "0.176.0-alpha.39",
+      "date": "2026-12-08T04:11:42.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.39"
+      ]
+    },
+    {
+      "version": "0.176.0-alpha.38",
+      "date": "2026-12-08T01:13:03.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.38"
+      ]
+    },
+    {
+      "version": "0.176.0-alpha.37",
+      "date": "2026-12-07T22:36:11.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.37"
+      ]
+    },
+    {
+      "version": "0.176.0-alpha.36",
+      "date": "2026-12-07T20:20:11.000Z",
+      "bullets": [
+        "Release 0.176.0-alpha.36"
+      ]
+    },
     {
       "version": "0.176.0-alpha.35",
       "date": "2026-12-07T14:10:42.000Z",
@@ -952,62 +1008,6 @@
       "date": "2026-12-06T04:45:04.000Z",
       "bullets": [
         "Release 0.176.0-alpha.24"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.23",
-      "date": "2026-12-06T02:32:13.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.23"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.22",
-      "date": "2026-12-06T00:56:11.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.22"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.21",
-      "date": "2026-12-05T20:46:36.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.21"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.20",
-      "date": "2026-12-05T17:35:50.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.20"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.19",
-      "date": "2026-12-05T17:07:45.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.19"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.18",
-      "date": "2026-12-05T14:29:44.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.18"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.17",
-      "date": "2026-12-05T12:14:51.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.17"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.16",
-      "date": "2026-12-05T06:07:03.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.16"
       ]
     }
   ]
