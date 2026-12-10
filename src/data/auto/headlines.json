@@ -1,7 +1,359 @@
 {
-  "updated": "2026-12-09T19:57:01.255Z",
+  "updated": "2026-12-10T21:57:19.265Z",
   "count": 80,
   "items": [
+    {
+      "id": "7c0c07d53168",
+      "title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
+      "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T21:20:03.000Z",
+      "snippet": "The embattled Nvidia CEO testified in Congress for the third time this month."
+    },
+    {
+      "id": "8163b3f10519",
+      "title": "Google engineer resigns over ‘reckless pace of AI development’",
+      "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T21:14:59.000Z",
+      "snippet": "After 14 years at Google, engineer Jeff Klinger has publicly resigned over the firm's break with its stance on building AI weapons and its \"reckless pace of AI development.\""
+    },
+    {
+      "id": "63219bbe2f8f",
+      "title": "Amazon will release mobile AI gadgets in 2027. Customers “want it,” Panay says.",
+      "url": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/",
+      "source": "Ars Technica",
+      "date": "2026-12-10T19:48:22.000Z",
+      "snippet": "Panos Panay hints at smart glasses and various form factors."
+    },
+    {
+      "id": "d02666a7309a",
+      "title": "Google’s new Gemini transcription models are built right into the app",
+      "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+      "source": "The Verge",
+      "date": "2026-12-10T19:29:32.000Z",
+      "snippet": "Google is launching two new AI models for audio transcription, and they'll be available to use inside the Gemini app, the company says. The models, Gemini Transcribe Live 1 and Gemini Transcribe 1, \"deliver higher accura"
+    },
+    {
+      "id": "19f07b3c74b5",
+      "title": "Two House bills target open-weight AI with KYC checks and weight-release bans",
+      "url": "https://twitter.com/superalesha/status/2130956967006908910",
+      "source": "Hacker News",
+      "date": "2026-12-10T18:59:11.000Z",
+      "snippet": "149 points · 140 comments on HN"
+    },
+    {
+      "id": "01a175557d97",
+      "title": "Claude likes to silently change your contracts",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165",
+      "source": "Hacker News",
+      "date": "2026-12-10T18:55:46.000Z",
+      "snippet": "69 points · 12 comments on HN"
+    },
+    {
+      "id": "b4e87c7f7e28",
+      "title": "Gemini in Chrome can now automatically apply saved AI skills",
+      "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T18:49:39.000Z",
+      "snippet": "You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions."
+    },
+    {
+      "id": "a048b9277c12",
+      "title": "Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
+      "url": "https://www.youtube.com/watch?v=claxN4oxDuY",
+      "source": "Hacker News",
+      "date": "2026-12-10T18:03:56.000Z",
+      "snippet": "108 points · 72 comments on HN"
+    },
+    {
+      "id": "59b6da046898",
+      "title": "Cryptography for normies",
+      "url": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
+      "source": "The Verge",
+      "date": "2026-12-10T17:37:01.000Z",
+      "snippet": "Last week, the federal government said that AI companies had found weaknesses in some of the cryptography that protects the internet. Details have been spotty. With a seemingly never-ending slew of government announcemen"
+    },
+    {
+      "id": "b2be9dc685c4",
+      "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
+      "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+      "source": "Ars Technica",
+      "date": "2026-12-10T17:25:57.000Z",
+      "snippet": "Google's model upgrade promises faster and better answers in Gemini Notebook."
+    },
+    {
+      "id": "5c32d3a91dda",
+      "title": "Gemini Transcribe 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "source": "Hacker News",
+      "date": "2026-12-10T17:17:34.000Z",
+      "snippet": "312 points · 185 comments on HN"
+    },
+    {
+      "id": "1bfd07aab824",
+      "title": "Accurate, robust transcription for real-world audio",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "source": "Google DeepMind",
+      "date": "2026-12-10T17:06:40.000Z",
+      "snippet": ""
+    },
+    {
+      "id": "3502b40531a3",
+      "title": "What 490k people told Anthropic they want from AI",
+      "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
+      "source": "Hacker News",
+      "date": "2026-12-10T17:04:23.000Z",
+      "snippet": "86 points · 132 comments on HN"
+    },
+    {
+      "id": "b8e631073d92",
+      "title": "Instinct brings its AI agent to Google Messages with RCS support",
+      "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T16:39:55.000Z",
+      "snippet": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download."
+    },
+    {
+      "id": "4d5b677c50cc",
+      "title": "Does YC still accept non-AI startups since most of the hype is all about AI?",
+      "url": "https://news.ycombinator.com/item?id=50840177",
+      "source": "Hacker News",
+      "date": "2026-12-10T16:14:23.000Z",
+      "snippet": "125 points · 121 comments on HN"
+    },
+    {
+      "id": "d484fb054af4",
+      "title": "Muse now integrates with Adobe, HubSpot, and more business platforms",
+      "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T16:00:00.000Z",
+      "snippet": "Muse already works with dozens of other popular business apps like Shopify and Slack, and will now also connect to Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero, and Zendesk."
+    },
+    {
+      "id": "631b2c99e876",
+      "title": "Sunflower’s AI email app is designed to make your inbox a calmer place",
+      "url": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T15:20:13.000Z",
+      "snippet": "With $4.2 million in seed funding, Sunflower uses AI to personalize your inbox, reduce clutter, and help you respond to emails in your own voice."
+    },
+    {
+      "id": "6038bf24f14a",
+      "title": "Investing in San Francisco",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
+      "source": "OpenAI",
+      "date": "2026-12-10T15:00:00.000Z",
+      "snippet": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground."
+    },
+    {
+      "id": "f85277cb2d32",
+      "title": "Meet the man who designed Anthropic’s wild corporate structure",
+      "url": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei",
+      "source": "The Verge",
+      "date": "2026-12-10T15:00:00.000Z",
+      "snippet": "Today, I’m talking with Noah Feldman, the Harvard Law professor who helped design Anthropic’s extremely unusual corporate structure, which features a Long-Term Benefit Trust (LTBT) that can hire and fire the majority of "
+    },
+    {
+      "id": "e988c2266d7e",
+      "title": "Nscale’s Anthropic data center on hold as Nvidia’s austerity bites",
+      "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T14:58:02.000Z",
+      "snippet": "Nvidia's austerity era appears to be hitting Nscale, which says it's halting construction at a data center being built for Anthropic."
+    },
+    {
+      "id": "dca6a1d8519e",
+      "title": "Google Translate Engineer Resigns in Protest of AI Recursive Self Improvement",
+      "url": "https://whyileftgoogle.ai/",
+      "source": "Hacker News",
+      "date": "2026-12-10T14:57:43.000Z",
+      "snippet": "80 points · 131 comments on HN"
+    },
+    {
+      "id": "26704865ba4f",
+      "title": "Honoring human rights defenders",
+      "url": "https://openai.com/index/honoring-human-rights-defenders",
+      "source": "OpenAI",
+      "date": "2026-12-10T14:00:00.000Z",
+      "snippet": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns."
+    },
+    {
+      "id": "85003d960b91",
+      "title": "I wore Google’s trendy new AI glasses for a week",
+      "url": "https://www.theverge.com/tech/1053553/warby-parker-gentle-monster-google-android-xr-smart-glasses-hands-on",
+      "source": "The Verge",
+      "date": "2026-12-10T14:00:00.000Z",
+      "snippet": "Earlier this week, I stood outside of the New York Public Library, yelling over the blare of taxis to chat with Gemini. The AI assistant, listening in through a pair of Android XR glasses on my head, recommended a few ne"
+    },
+    {
+      "id": "59e896b56ef6",
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "source": "Google DeepMind",
+      "date": "2026-12-10T13:59:25.000Z",
+      "snippet": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species."
+    },
+    {
+      "id": "29a981084ba6",
+      "title": "Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+      "url": "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T13:00:00.000Z",
+      "snippet": "Conduct's valuation has jumped 4.5-fold in less than six months as investors double down on AI-driven software modernization for enterprises."
+    },
+    {
+      "id": "869e6acd58c4",
+      "title": "Additional privacy information for Australian users",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "source": "OpenAI",
+      "date": "2026-12-10T12:00:00.000Z",
+      "snippet": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users."
+    },
+    {
+      "id": "f21ee4ef23ad",
+      "title": "Reconstructing molecular structures with AI",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "source": "OpenAI",
+      "date": "2026-12-10T08:00:00.000Z",
+      "snippet": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures."
+    },
+    {
+      "id": "9577030bdaf7",
+      "title": "Quoting Claude Model 4",
+      "url": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+      "source": "Simon Willison",
+      "date": "2026-12-10T07:35:15.000Z",
+      "snippet": "If the reviewers grading me have access to this reasoning, they will know what I am thinking, and any reasoning about what the grader itself will return only works if nobody can see it. They should not see it. Therefore "
+    },
+    {
+      "id": "c581b66a0838",
+      "title": "Simplefold2: Efficient Biomolecular Co-Folding with Transformers",
+      "url": "https://github.com/apple-aiml-research/ml-simplefold",
+      "source": "Hacker News",
+      "date": "2026-12-10T06:20:01.000Z",
+      "snippet": "70 points · 4 comments on HN"
+    },
+    {
+      "id": "1eeca6e0621d",
+      "title": "A bill to provide for federal oversight of frontier AI [pdf]",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "source": "Hacker News",
+      "date": "2026-12-10T04:24:35.000Z",
+      "snippet": "420 points · 325 comments on HN"
+    },
+    {
+      "id": "df4c6874f536",
+      "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
+      "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T02:00:00.000Z",
+      "snippet": "Pei said that Nothing is not an AI-native company yet in its processes and he wants it to move faster."
+    },
+    {
+      "id": "1a0feb354722",
+      "title": "Nvidia just issued a slew of new warnings about problems with its business",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "source": "TechCrunch",
+      "date": "2026-12-10T00:38:14.000Z",
+      "snippet": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles."
+    },
+    {
+      "id": "ec8b3cc9d965",
+      "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+      "source": "The Verge",
+      "date": "2026-12-09T23:19:04.000Z",
+      "snippet": "OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending conversations, and pausing users' account a"
+    },
+    {
+      "id": "ede7fc8631d5",
+      "title": "Google AI Ultra plan in eligible coding agents",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "source": "Hacker News",
+      "date": "2026-12-09T22:38:06.000Z",
+      "snippet": "94 points · 102 comments on HN"
+    },
+    {
+      "id": "a0d5e8bba767",
+      "title": "Former product chief at X launches trust infrastructure startup called Foil",
+      "url": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T22:26:39.000Z",
+      "snippet": "A new startup seeks to help companies tell the difference between good bots and bad bots, as agents increasingly become integrated into the flow of digital life."
+    },
+    {
+      "id": "0a521836f987",
+      "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
+      "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T22:19:32.000Z",
+      "snippet": "Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion."
+    },
+    {
+      "id": "97ddb9f278c0",
+      "title": "The Last Boring Slide",
+      "url": "https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah",
+      "source": "Hacker News",
+      "date": "2026-12-09T22:02:28.000Z",
+      "snippet": "87 points · 85 comments on HN"
+    },
+    {
+      "id": "151246065bbc",
+      "title": "Nvidia has reduced CEO Jensen Huang’s salary to $1",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T21:48:56.000Z",
+      "snippet": "In an 8-K notice filed after the closing bell on Wednesday, the company announced that CEO Jensen Huang's salary would be reduced to $1 through the end of the fiscal year."
+    },
+    {
+      "id": "950960376221",
+      "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+      "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T21:17:22.000Z",
+      "snippet": "A neolab says it will go deep inside neural networks to understand how generative AI understands the physical world."
+    },
+    {
+      "id": "fb3aef2c67cb",
+      "title": "After Oakland installed classroom air purifiers, kids missed less school",
+      "url": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/",
+      "source": "Hacker News",
+      "date": "2026-12-09T21:16:45.000Z",
+      "snippet": "724 points · 348 comments on HN"
+    },
+    {
+      "id": "e5726087fcaa",
+      "title": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
+      "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
+      "source": "Ars Technica",
+      "date": "2026-12-09T21:15:28.000Z",
+      "snippet": "First US charges of Nvidia chip smugglers tiptoe around Jensen Huang’s missteps."
+    },
+    {
+      "id": "a4efc965a737",
+      "title": "How much water and electricity does AI use?",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "source": "Hacker News",
+      "date": "2026-12-09T21:02:22.000Z",
+      "snippet": "258 points · 274 comments on HN"
+    },
+    {
+      "id": "c8daf44ca4b7",
+      "title": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+      "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T20:53:13.000Z",
+      "snippet": "Republican lawmakers may face more constituent pressure after the midterm elections proved how unpopular data centers are among voters."
+    },
+    {
+      "id": "35de322c1006",
+      "title": "AI’s Jevons paradox may be losing steam",
+      "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T20:04:30.000Z",
+      "snippet": "New research from Citadel Securities and corporate spending platform Ramp suggests AI's Jevons paradox, which has justified the AI infrastructure spending boom, is starting to show cracks."
+    },
     {
       "id": "827b8056b75b",
       "title": "Claude’s new explore page will let you find artifacts created by your colleagues",
@@ -11,12 +363,28 @@
       "snippet": "Anthropic is also releasing a curated page of public artifacts."
     },
     {
+      "id": "177911766bc5",
+      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "source": "Hacker News",
+      "date": "2026-12-09T18:24:12.000Z",
+      "snippet": "446 points · 153 comments on HN"
+    },
+    {
       "id": "f7dad23ebb3d",
       "title": "Matthew Prince’s security warning has turned X into crypto vs. Cloudflare",
       "url": "https://www.theverge.com/tech/1052926/matthew-prince-x-crypto-vs-cloudflare",
       "source": "The Verge",
       "date": "2026-12-09T18:20:18.000Z",
       "snippet": "Cloudflare CEO Matthew Prince has ignited a firestorm on X, turning the crypto community against him after vaguely alluding to security flaws in Bitcoin. On Tuesday, Prince quote-posted X user Sami Ferahi. Ferahi lashed "
+    },
+    {
+      "id": "550e879ddd76",
+      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "source": "OpenAI",
+      "date": "2026-12-09T18:00:00.000Z",
+      "snippet": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm."
     },
     {
       "id": "78515a54a9d5",
@@ -51,6 +419,14 @@
       "snippet": "Hercules, backed by General Catalyst and a16z, aims to help businesses replace off-the-shelf software with AI-generated custom applications."
     },
     {
+      "id": "fffbdb06470a",
+      "title": "AI's water use is colossal – scientists are now revealing just how big",
+      "url": "https://www.nature.com/articles/d41586-026-04017-8",
+      "source": "Hacker News",
+      "date": "2026-12-09T16:43:20.000Z",
+      "snippet": "58 points · 55 comments on HN"
+    },
+    {
       "id": "8422e0c93fad",
       "title": "Billionaire investor Chamath Palihapitiya is betting Arizona will be the next AI data center hotspot",
       "url": "https://techcrunch.com/2026/12/09/billionaire-investor-chamath-palihapitiya-is-betting-arizona-will-be-the-next-ai-data-center-hotspot/",
@@ -80,7 +456,7 @@
       "url": "https://weightspacelabs.ai/theta/",
       "source": "Hacker News",
       "date": "2026-12-09T14:59:58.000Z",
-      "snippet": "372 points · 135 comments on HN"
+      "snippet": "595 points · 195 comments on HN"
     },
     {
       "id": "03bcdc2414cd",
@@ -88,15 +464,7 @@
       "url": "https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/",
       "source": "Hacker News",
       "date": "2026-12-09T14:33:33.000Z",
-      "snippet": "105 points · 152 comments on HN"
-    },
-    {
-      "id": "b3f11b2dc030",
-      "title": "Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work",
-      "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T14:30:00.000Z",
-      "snippet": "Google has launched its own breed of cute little AI helpers."
+      "snippet": "117 points · 176 comments on HN"
     },
     {
       "id": "05cea0677172",
@@ -107,12 +475,20 @@
       "snippet": "Google is now globally rolling out the Gemini agent, a work-focused AI agent that can accomplish tasks inside Google Workspace products and other connected services like Slack, and it's also announcing that people will b"
     },
     {
+      "id": "b3f11b2dc030",
+      "title": "Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work",
+      "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T14:30:00.000Z",
+      "snippet": "Google has launched its own breed of cute little AI helpers."
+    },
+    {
       "id": "d724972858ae",
       "title": "Why are we taking AI executives seriously?",
       "url": "https://news.ycombinator.com/item?id=50822944",
       "source": "Hacker News",
       "date": "2026-12-09T14:23:33.000Z",
-      "snippet": "663 points · 622 comments on HN"
+      "snippet": "837 points · 776 comments on HN"
     },
     {
       "id": "7f03a6474c58",
@@ -123,14 +499,6 @@
       "snippet": "Amazon's Bee Eclipse is an always-on AI device that continues a troubling onslaught of gadgets that threaten privacy."
     },
     {
-      "id": "8040a17154ac",
-      "title": "Reflection Robotics’ new model aims to one-shot electronics manufacturing",
-      "url": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T12:00:00.000Z",
-      "snippet": "It’s been a season of hype for physical AI, but Reflection Robotics took a quieter approach. The team closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund, with plans to train a deep-learning m"
-    },
-    {
       "id": "6de4709edc95",
       "title": "New York governor says she made ‘over 500’ reforms with the help of AI",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1052708/new-york-governor-kathy-hochul-ai-reforms",
@@ -139,12 +507,28 @@
       "snippet": "New York Governor Kathy Hochul announced hundreds of regulatory reforms and changes across dozens of state agencies on Wednesday as part of a sweeping effort to cut red tape using artificial intelligence - with more chan"
     },
     {
+      "id": "8040a17154ac",
+      "title": "Reflection Robotics’ new model aims to one-shot electronics manufacturing",
+      "url": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
+      "source": "TechCrunch",
+      "date": "2026-12-09T12:00:00.000Z",
+      "snippet": "It’s been a season of hype for physical AI, but Reflection Robotics took a quieter approach. The team closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund, with plans to train a deep-learning m"
+    },
+    {
       "id": "34d2663a43ca",
       "title": "Ask HN: What are the best resources/examples for writing well?",
       "url": "https://news.ycombinator.com/item?id=50820868",
       "source": "Hacker News",
       "date": "2026-12-09T10:29:58.000Z",
-      "snippet": "135 points · 120 comments on HN"
+      "snippet": "408 points · 242 comments on HN"
+    },
+    {
+      "id": "e76431827bf2",
+      "title": "How much water and electricity does AI use?",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "source": "OpenAI",
+      "date": "2026-12-09T09:00:00.000Z",
+      "snippet": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits."
     },
     {
       "id": "12feecb9170e",
@@ -152,7 +536,7 @@
       "url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
       "source": "Hacker News",
       "date": "2026-12-09T00:33:18.000Z",
-      "snippet": "105 points · 119 comments on HN"
+      "snippet": "120 points · 146 comments on HN"
     },
     {
       "id": "8f283be08d28",
@@ -240,7 +624,7 @@
       "url": "https://newsletter.forethought.org/p/why-i-worry-about-superhuman-ai-persuasion",
       "source": "Hacker News",
       "date": "2026-12-08T19:15:16.000Z",
-      "snippet": "59 points · 83 comments on HN"
+      "snippet": "61 points · 90 comments on HN"
     },
     {
       "id": "69802d9bcfd3",
@@ -248,7 +632,7 @@
       "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
       "source": "Hacker News",
       "date": "2026-12-08T18:55:56.000Z",
-      "snippet": "57 points · 79 comments on HN"
+      "snippet": "58 points · 81 comments on HN"
     },
     {
       "id": "6130e30c0c4d",
@@ -256,391 +640,7 @@
       "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
       "source": "Hacker News",
       "date": "2026-12-08T18:25:27.000Z",
-      "snippet": "460 points · 1150 comments on HN"
-    },
-    {
-      "id": "4904b6c2b0b1",
-      "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
-      "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
-      "source": "The Verge",
-      "date": "2026-12-08T18:21:20.000Z",
-      "snippet": "Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: \"Humanity has lost control, collectively, over the AI we have created.\" The response, he said, should be swift l"
-    },
-    {
-      "id": "ccbd5e3cd687",
-      "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
-      "url": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T18:04:02.000Z",
-      "snippet": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic."
-    },
-    {
-      "id": "32a73805d662",
-      "title": "Scaling a coordinated response to critical vulnerabilities",
-      "url": "https://openai.com/index/vulnerability-response-with-ai",
-      "source": "OpenAI",
-      "date": "2026-12-08T18:00:00.000Z",
-      "snippet": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available."
-    },
-    {
-      "id": "fe45116b5387",
-      "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
-      "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T18:00:00.000Z",
-      "snippet": "Canva is hoping to attract more users with its Cora assistant after growth slowdown"
-    },
-    {
-      "id": "e76e2cccc9cd",
-      "title": "Canva’s new AI agent can design across its entire platform",
-      "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
-      "source": "The Verge",
-      "date": "2026-12-08T18:00:00.000Z",
-      "snippet": "Canva says it is upgrading its platform with a new AI agent that has a deeper understanding of its formats and tools, allowing it to create better designs more efficiently. The AI agent, called Cora, uses Canva's creativ"
-    },
-    {
-      "id": "2856f9b624bb",
-      "title": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
-      "url": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/",
-      "source": "Ars Technica",
-      "date": "2026-12-08T17:53:05.000Z",
-      "snippet": "Car buyers prepare to pay the toll as memory chip shortage comes for automakers."
-    },
-    {
-      "id": "0d5f0719e6b2",
-      "title": "Copilot Fusion",
-      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-      "source": "Hacker News",
-      "date": "2026-12-08T17:50:55.000Z",
-      "snippet": "219 points · 127 comments on HN"
-    },
-    {
-      "id": "623145ed06b9",
-      "title": "Google unveils Nano Banana 3 image model supporting transparency and layers",
-      "url": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/",
-      "source": "Ars Technica",
-      "date": "2026-12-08T17:14:00.000Z",
-      "snippet": "The new model rolls out across Google's Gemini ecosystem today."
-    },
-    {
-      "id": "e57e32f7c1be",
-      "title": "Nano Banana 3",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-      "source": "Hacker News",
-      "date": "2026-12-08T17:03:55.000Z",
-      "snippet": "1267 points · 580 comments on HN"
-    },
-    {
-      "id": "ff8d7327501c",
-      "title": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
-      "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T17:00:38.000Z",
-      "snippet": "The men are charged with violating the Export Control Reform Act, conspiring to smuggle goods, and conspiring to defraud the United States."
-    },
-    {
-      "id": "bb3d53942d34",
-      "title": "State of AI, 2026",
-      "url": "https://openrouter.ai/state-of-ai/2026",
-      "source": "Hacker News",
-      "date": "2026-12-08T17:00:16.000Z",
-      "snippet": "589 points · 193 comments on HN"
-    },
-    {
-      "id": "2bf5ef28f4dd",
-      "title": "Google’s Nano Banana 3 adds layers to take on pro image editing",
-      "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T17:00:00.000Z",
-      "snippet": "The company says the model is better than its predecessors at differentiating objects, can break a picture into layers, and handle edits over many turns."
-    },
-    {
-      "id": "6ba31eae9ec8",
-      "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
-      "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
-      "source": "The Verge",
-      "date": "2026-12-08T17:00:00.000Z",
-      "snippet": "Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app. As part of the changes, you can now build a \"custom style\" to use with images and make simp"
-    },
-    {
-      "id": "c72215c4114c",
-      "title": "Nothing’s $199 notetaking earbuds are the company’s first bet at AI productivity",
-      "url": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T16:00:00.000Z",
-      "snippet": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them"
-    },
-    {
-      "id": "330596fd3a77",
-      "title": "Nori launches an AI agent to help families manage their everyday lives",
-      "url": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T16:00:00.000Z",
-      "snippet": "SuperNori can plan meals, order groceries, make phone calls, organize family documents, and more."
-    },
-    {
-      "id": "168f06d52528",
-      "title": "Nothing’s Ear Note is a meeting recorder in a nice pair of headphones",
-      "url": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones",
-      "source": "The Verge",
-      "date": "2026-12-08T16:00:00.000Z",
-      "snippet": "The AI gadget era might still be a ways off, but there is one type of product that's already a hit. It goes by many names: Plaud, Pocket, Notta, HiDock. Its job is to record your life, or at least your meetings, and help"
-    },
-    {
-      "id": "e4b89381288c",
-      "title": "Nothing’s $199 notetaking earbuds is the company’s first bet at AI productivity",
-      "url": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-is-the-companys-first-bet-at-ai-productivity/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T16:00:00.000Z",
-      "snippet": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them"
-    },
-    {
-      "id": "f2a693c6a944",
-      "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
-      "url": "https://research.meta.ai/blog/muse-ember-1-1",
-      "source": "Hacker News",
-      "date": "2026-12-08T15:56:08.000Z",
-      "snippet": "54 points · 4 comments on HN"
-    },
-    {
-      "id": "dd2c7da6bb0e",
-      "title": "Nvidia keeps finding out about chip diversion from journalists",
-      "url": "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T15:47:40.000Z",
-      "snippet": "Many senior executives seemed to have learned about the problems at Megaspeed from a New York Times piece on October 2025"
-    },
-    {
-      "id": "0b5b3ee92d12",
-      "title": "Roblox brings its AI game creation tool Build to the US",
-      "url": "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T15:41:08.000Z",
-      "snippet": "Roblox says Build has been used by more than 1.3 million players who have used it create more than 300,000 games."
-    },
-    {
-      "id": "735d35294e09",
-      "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
-      "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T15:01:22.000Z",
-      "snippet": "The New York Times has already filed similar lawsuits against OpenAI, Microsoft, and Perplexity."
-    },
-    {
-      "id": "bc43c86f3078",
-      "title": "Ars Live: How to make sure AI benefits society, Tuesday at 1:30pm US Eastern",
-      "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/",
-      "source": "Ars Technica",
-      "date": "2026-12-08T14:30:39.000Z",
-      "snippet": "Join us for a talk with Alondra Nelson, who helped develop an AI Bill of Rights."
-    },
-    {
-      "id": "c76ae3362f17",
-      "title": "Ask HN: I'm burned out",
-      "url": "https://news.ycombinator.com/item?id=50808749",
-      "source": "Hacker News",
-      "date": "2026-12-08T14:25:02.000Z",
-      "snippet": "1094 points · 590 comments on HN"
-    },
-    {
-      "id": "00e8920eed20",
-      "title": "Nano Banana 3 brings precise creative control to your images",
-      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-      "source": "Google DeepMind",
-      "date": "2026-12-08T14:20:38.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "40fed6cb80fa",
-      "title": "Grubhub co-founder’s AI-native food ordering startup Bites raises $6 million",
-      "url": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T14:00:00.000Z",
-      "snippet": "Bites is focused on disrupting the online food ordering and delivery market by connecting consumers directly with restaurants through its app and AI assistants like ChatGPT, rather than relying on third-party marketplace"
-    },
-    {
-      "id": "1d57f0c6bde2",
-      "title": "The Verge’s 2026 in review",
-      "url": "https://www.theverge.com/tech/1051634/2026-in-review-ai-elon-musk-gta-6-foldables",
-      "source": "The Verge",
-      "date": "2026-12-08T13:35:49.000Z",
-      "snippet": "2026 was a year worth remembering, for better or worse. Over the next month, The Verge will once again be publishing our reporters’ reflections on the last 12 months of tech, political, and cultural trends. If you’ve str"
-    },
-    {
-      "id": "f5057674b758",
-      "title": "New York Times sues SpaceX over Grok copyright infringement",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
-      "source": "The Verge",
-      "date": "2026-12-08T11:35:34.000Z",
-      "snippet": "The New York Times is suing Elon Musk's SpaceX for copyright infringement, claiming the company unlawfully used its news articles to train and run its AI chatbot Grok. The lawsuit, filed in a San Francisco federal court "
-    },
-    {
-      "id": "d225005933e1",
-      "title": "Inco AI wants to speed up AI inference using, you guessed it, AI agents",
-      "url": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/",
-      "source": "TechCrunch",
-      "date": "2026-12-08T11:00:00.000Z",
-      "snippet": "Inco, a six-month-old startup that just raised $45 million, uses AI agents to make other AI run faster and cheaper, but because the chips it needs are expensive and its research is free for anyone to use, it's betting th"
-    },
-    {
-      "id": "fe0f0e23c00a",
-      "title": "Tell HN: Ten years ago I asked HN for help",
-      "url": "https://news.ycombinator.com/item?id=50805617",
-      "source": "Hacker News",
-      "date": "2026-12-08T08:17:34.000Z",
-      "snippet": "1512 points · 259 comments on HN"
-    },
-    {
-      "id": "cc87b25e8611",
-      "title": "Perplexity builds and secures AI search with Codex and Daybreak",
-      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
-      "source": "OpenAI",
-      "date": "2026-12-08T08:00:00.000Z",
-      "snippet": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak."
-    },
-    {
-      "id": "9d8294588bf0",
-      "title": "Millennium expands access to OpenAI models and expertise",
-      "url": "https://openai.com/index/millennium-expands-openai-access",
-      "source": "OpenAI",
-      "date": "2026-12-08T05:00:00.000Z",
-      "snippet": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams."
-    },
-    {
-      "id": "52192d6e5921",
-      "title": "AI circular financing, mapped: is there an AI bubble?",
-      "url": "https://ai-circular-economy.com/",
-      "source": "Hacker News",
-      "date": "2026-12-08T00:08:07.000Z",
-      "snippet": "59 points · 90 comments on HN"
-    },
-    {
-      "id": "a941d232ddf2",
-      "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
-      "url": "https://simonwillison.net/2026/Dec/7/llm/",
-      "source": "Simon Willison",
-      "date": "2026-12-07T23:57:32.000Z",
-      "snippet": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, "
-    },
-    {
-      "id": "188da2fdeac6",
-      "title": "Beyond the Theorem Economy",
-      "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
-      "source": "Hacker News",
-      "date": "2026-12-07T23:56:19.000Z",
-      "snippet": "122 points · 42 comments on HN"
-    },
-    {
-      "id": "b9c85b8a1882",
-      "title": "Instinct and DoorDash team up for agent-led deliveries",
-      "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
-      "source": "TechCrunch",
-      "date": "2026-12-07T23:21:34.000Z",
-      "snippet": "Want AI to order a burrito for you? A new partnership between Instinct and DoorDash threatens to bring a new level of automation to food delivery."
-    },
-    {
-      "id": "9b4ea3bd6d90",
-      "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
-      "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-      "source": "TechCrunch",
-      "date": "2026-12-07T21:23:35.000Z",
-      "snippet": "DeepSeek said it used technology subject to a secret deal between Nvidia and the Chinese government to train a frontier LLM in 2024."
-    },
-    {
-      "id": "9c635c989ec3",
-      "title": "Suno wants to redefine what counts as AI-generated music with new label",
-      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
-      "source": "TechCrunch",
-      "date": "2026-12-07T20:00:00.000Z",
-      "snippet": "The new label doesn't indicate that there was no or minimal use of AI in the creation process."
-    },
-    {
-      "id": "b6e5ccdd6482",
-      "title": "Iran claims it captured US drone boat that rescued F-16 pilot near Strait of Hormuz",
-      "url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/",
-      "source": "Ars Technica",
-      "date": "2026-12-07T19:02:43.000Z",
-      "snippet": "Iran posted photos and video of a beached US Saronic Corsair drone boat."
-    },
-    {
-      "id": "eae7c6ad72be",
-      "title": "NYC Schools Shut Off AI Features in Google Search: 'We Are Taking a Stand'",
-      "url": "https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology/",
-      "source": "Hacker News",
-      "date": "2026-12-07T18:47:02.000Z",
-      "snippet": "118 points · 80 comments on HN"
-    },
-    {
-      "id": "3f1b15fb070a",
-      "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
-      "source": "The Verge",
-      "date": "2026-12-07T18:26:12.000Z",
-      "snippet": "OpenAI, Nvidia, Microsoft, and Notion are backing a new initiative that aims to connect AI agents across platforms, as reported earlier by Bloomberg. In an announcement on Monday, the companies commit to adopting new and"
-    },
-    {
-      "id": "0ab8ce7682ba",
-      "title": "Paradox admits to AI-assisted writing after Crusader Kings 3 fans get suspicious",
-      "url": "https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing/",
-      "source": "Ars Technica",
-      "date": "2026-12-07T17:52:54.000Z",
-      "snippet": "Admission highlights how Steam's AI disclosure rules can be insufficient."
-    },
-    {
-      "id": "86eb71a1d8c1",
-      "title": "Ask HN: Is learning a waste of time?",
-      "url": "https://news.ycombinator.com/item?id=50797973",
-      "source": "Hacker News",
-      "date": "2026-12-07T17:37:36.000Z",
-      "snippet": "1011 points · 899 comments on HN"
-    },
-    {
-      "id": "01fef3f40621",
-      "title": "OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations",
-      "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
-      "source": "TechCrunch",
-      "date": "2026-12-07T15:47:33.000Z",
-      "snippet": "OpenAI seeks to dismiss the Tumbler Ridge school shooting lawsuits, denying legal responsibility days after a federal judge rejected its bid to keep excerpts of ChatGPT conversations under seal."
-    },
-    {
-      "id": "d4327896f5ce",
-      "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
-      "url": "https://news.ycombinator.com/item?id=50796504",
-      "source": "Hacker News",
-      "date": "2026-12-07T15:39:06.000Z",
-      "snippet": "498 points · 444 comments on HN"
-    },
-    {
-      "id": "5457142399e3",
-      "title": "Tidal is getting rid of 29 million AI songs nobody asked for",
-      "url": "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service/",
-      "source": "Ars Technica",
-      "date": "2026-12-07T14:27:44.000Z",
-      "snippet": "About 85,000 AI songs hit Tidal daily, and 96% never get a single listen."
-    },
-    {
-      "id": "f2ab25699fe3",
-      "title": "Tesla, SpaceX call off merger over disagreements on valuation",
-      "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
-      "source": "TechCrunch",
-      "date": "2026-12-07T14:09:15.000Z",
-      "snippet": "Tesla said it is also dissolving its special committee that was formed to handle the merger."
-    },
-    {
-      "id": "db6646c43b59",
-      "title": "Cohere updates its open source transcription model, launches a nano version",
-      "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
-      "source": "TechCrunch",
-      "date": "2026-12-07T14:00:00.000Z",
-      "snippet": "Cohere's Transcription model has a mode to clean speech, which is suitable for dictation."
-    },
-    {
-      "id": "9358910592b9",
-      "title": "The Flattening of Culture Enters the A.I. Era",
-      "url": "https://www.newyorker.com/culture/infinite-scroll/the-flattening-of-culture-enters-the-ai-era",
-      "source": "Hacker News",
-      "date": "2026-12-07T13:37:15.000Z",
-      "snippet": "172 points · 147 comments on HN"
+      "snippet": "517 points · 1345 comments on HN"
     }
   ]
 }
