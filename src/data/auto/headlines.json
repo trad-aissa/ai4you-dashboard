@@ -1,14 +1,118 @@
 {
-  "updated": "2026-12-11T22:51:58.193Z",
+  "updated": "2026-12-12T21:32:53.481Z",
   "count": 80,
   "items": [
     {
+      "id": "1092c7a737a3",
+      "title": "Google may have paused its work with data labeling startup Mercor",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "source": "TechCrunch",
+      "date": "2026-12-12T20:50:56.000Z",
+      "snippet": "The news is ostensibly unrelated to accusations about Mercor's business in China."
+    },
+    {
+      "id": "1221b6ac4231",
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "source": "The Verge",
+      "date": "2026-12-12T19:13:02.000Z",
+      "snippet": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessm"
+    },
+    {
+      "id": "2f46df91b6db",
+      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "source": "TechCrunch",
+      "date": "2026-12-12T18:00:00.000Z",
+      "snippet": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety."
+    },
+    {
+      "id": "77edadc1211c",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "source": "TechCrunch",
+      "date": "2026-12-12T17:27:55.000Z",
+      "snippet": "OpenAI reportedly missed most of its revenue targets in November."
+    },
+    {
+      "id": "be3cd8a1227f",
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "source": "The Verge",
+      "date": "2026-12-12T17:24:57.000Z",
+      "snippet": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed"
+    },
+    {
+      "id": "c4d283eb6713",
+      "title": "AI fan films have none of their low-budget predecessors’ human charm",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "source": "The Verge",
+      "date": "2026-12-12T12:00:00.000Z",
+      "snippet": "Most of this year's bigger AI \"films\" like Odysseus: The Fall have just been pale imitations of studio blockbusters. They've been sloppy, but you could see how their creators were trying to mimic the look and feel of pro"
+    },
+    {
+      "id": "d59d804c32f9",
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "source": "Hacker News",
+      "date": "2026-12-12T06:09:21.000Z",
+      "snippet": "644 points · 187 comments on HN"
+    },
+    {
+      "id": "02690a331a4e",
+      "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
+      "url": "https://eraofai.org/",
+      "source": "Hacker News",
+      "date": "2026-12-12T01:34:36.000Z",
+      "snippet": "95 points · 38 comments on HN"
+    },
+    {
+      "id": "cc07113791c6",
+      "title": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
+      "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+      "source": "TechCrunch",
+      "date": "2026-12-12T00:11:21.000Z",
+      "snippet": "Hyprlabs, the company co-founded by Tim Kentley-Klay, says it's committed to a business model that eliminates delivery fees for customers."
+    },
+    {
+      "id": "9d66665f419c",
+      "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+      "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+      "source": "Simon Willison",
+      "date": "2026-12-11T23:52:35.000Z",
+      "snippet": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLi"
+    },
+    {
+      "id": "1c8aad50fffc",
+      "title": "Google’s SynthID Detector is checking for C2PA metadata now",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+      "source": "The Verge",
+      "date": "2026-12-11T23:13:05.000Z",
+      "snippet": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach"
+    },
+    {
+      "id": "43cc46385e18",
+      "title": "AI is about to bestow income inequality we've never seen before",
+      "url": "https://www.theguardian.com/technology/2026/dec/11/ai-income-inequality-economy",
+      "source": "Hacker News",
+      "date": "2026-12-11T22:36:40.000Z",
+      "snippet": "66 points · 39 comments on HN"
+    },
+    {
+      "id": "cdb713280ca9",
+      "title": "GPT-6.3 Astra",
+      "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "source": "Simon Willison",
+      "date": "2026-12-11T22:30:41.000Z",
+      "snippet": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one. OpenAI's self-reported benchmarks are strong: On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neo"
+    },
+    {
       "id": "8176e92ea46f",
-      "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost/Task",
+      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
       "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
       "source": "Hacker News",
       "date": "2026-12-11T21:12:51.000Z",
-      "snippet": "57 points · 16 comments on HN"
+      "snippet": "491 points · 225 comments on HN"
     },
     {
       "id": "258b5fbced17",
@@ -35,6 +139,14 @@
       "snippet": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Now, instead of using tools that broke motion and sound into "
     },
     {
+      "id": "1de5fb7e3d22",
+      "title": "Tell HN: Stripe closed our account, keeping $226k we added to Global Payouts",
+      "url": "https://news.ycombinator.com/item?id=50855370",
+      "source": "Hacker News",
+      "date": "2026-12-11T16:34:39.000Z",
+      "snippet": "55 points · 19 comments on HN"
+    },
+    {
       "id": "cae27a30d7f7",
       "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
       "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
@@ -56,15 +168,15 @@
       "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
       "source": "TechCrunch",
       "date": "2026-12-11T15:59:27.000Z",
-      "snippet": "\"I don't know if it's criminal activity or just incredible neglience,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\""
+      "snippet": "\"I don't know if it's criminal activity or just incredible negligence,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\""
     },
     {
       "id": "76cf2a922ea1",
-      "title": "Ask HN: Technical Books for Learning AI?",
+      "title": "Ask HN: Technical books for learning AI?",
       "url": "https://news.ycombinator.com/item?id=50854831",
       "source": "Hacker News",
       "date": "2026-12-11T15:57:15.000Z",
-      "snippet": "76 points · 70 comments on HN"
+      "snippet": "344 points · 139 comments on HN"
     },
     {
       "id": "34b91454b0bc",
@@ -88,7 +200,7 @@
       "url": "https://cryptography-letter.ai",
       "source": "Hacker News",
       "date": "2026-12-11T13:13:34.000Z",
-      "snippet": "292 points · 75 comments on HN"
+      "snippet": "536 points · 163 comments on HN"
     },
     {
       "id": "2e75e39e5d59",
@@ -112,7 +224,7 @@
       "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
       "source": "Hacker News",
       "date": "2026-12-11T12:28:05.000Z",
-      "snippet": "1718 points · 842 comments on HN"
+      "snippet": "2070 points · 999 comments on HN"
     },
     {
       "id": "27d1cb96a513",
@@ -120,7 +232,7 @@
       "url": "https://www.anthropic.com/news/risk-report-updates",
       "source": "Hacker News",
       "date": "2026-12-11T09:13:04.000Z",
-      "snippet": "119 points · 105 comments on HN"
+      "snippet": "125 points · 110 comments on HN"
     },
     {
       "id": "c5732a93a8de",
@@ -136,7 +248,7 @@
       "url": "https://openface.co/",
       "source": "Hacker News",
       "date": "2026-12-11T08:57:01.000Z",
-      "snippet": "819 points · 164 comments on HN"
+      "snippet": "979 points · 185 comments on HN"
     },
     {
       "id": "63f70c8cec8d",
@@ -148,11 +260,11 @@
     },
     {
       "id": "abb26cd63179",
-      "title": "How to Make Real Pixel Art Games with AI",
+      "title": "How to make real pixel art games with AI",
       "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
       "source": "Hacker News",
       "date": "2026-12-11T06:19:26.000Z",
-      "snippet": "240 points · 161 comments on HN"
+      "snippet": "243 points · 166 comments on HN"
     },
     {
       "id": "f41254cd83eb",
@@ -160,7 +272,7 @@
       "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
       "source": "Hacker News",
       "date": "2026-12-11T05:00:21.000Z",
-      "snippet": "1075 points · 186 comments on HN"
+      "snippet": "1137 points · 200 comments on HN"
     },
     {
       "id": "eccf946fc529",
@@ -168,7 +280,7 @@
       "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
       "source": "Hacker News",
       "date": "2026-12-11T02:39:54.000Z",
-      "snippet": "913 points · 474 comments on HN"
+      "snippet": "966 points · 498 comments on HN"
     },
     {
       "id": "55e4423f9010",
@@ -184,7 +296,7 @@
       "url": "https://github.com/BaaRai/ARTEX",
       "source": "Hacker News",
       "date": "2026-12-11T00:31:36.000Z",
-      "snippet": "192 points · 75 comments on HN"
+      "snippet": "210 points · 78 comments on HN"
     },
     {
       "id": "e9e709dd7903",
@@ -248,7 +360,7 @@
       "url": "https://twitter.com/superalesha/status/2130956967006908910",
       "source": "Hacker News",
       "date": "2026-12-10T18:59:11.000Z",
-      "snippet": "212 points · 195 comments on HN"
+      "snippet": "216 points · 197 comments on HN"
     },
     {
       "id": "01a175557d97",
@@ -256,7 +368,7 @@
       "url": "https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165",
       "source": "Hacker News",
       "date": "2026-12-10T18:55:46.000Z",
-      "snippet": "95 points · 24 comments on HN"
+      "snippet": "96 points · 24 comments on HN"
     },
     {
       "id": "b4e87c7f7e28",
@@ -272,7 +384,7 @@
       "url": "https://www.youtube.com/watch?v=claxN4oxDuY",
       "source": "Hacker News",
       "date": "2026-12-10T18:03:56.000Z",
-      "snippet": "127 points · 88 comments on HN"
+      "snippet": "128 points · 88 comments on HN"
     },
     {
       "id": "59b6da046898",
@@ -296,7 +408,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
       "source": "Hacker News",
       "date": "2026-12-10T17:17:34.000Z",
-      "snippet": "577 points · 293 comments on HN"
+      "snippet": "587 points · 295 comments on HN"
     },
     {
       "id": "1bfd07aab824",
@@ -312,7 +424,7 @@
       "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
       "source": "Hacker News",
       "date": "2026-12-10T17:04:23.000Z",
-      "snippet": "95 points · 154 comments on HN"
+      "snippet": "95 points · 157 comments on HN"
     },
     {
       "id": "1d5347e76d90",
@@ -320,7 +432,7 @@
       "url": "https://news.ycombinator.com/item?id=50840628",
       "source": "Hacker News",
       "date": "2026-12-10T16:47:56.000Z",
-      "snippet": "80 points · 46 comments on HN"
+      "snippet": "81 points · 48 comments on HN"
     },
     {
       "id": "b8e631073d92",
@@ -336,7 +448,7 @@
       "url": "https://news.ycombinator.com/item?id=50840177",
       "source": "Hacker News",
       "date": "2026-12-10T16:14:23.000Z",
-      "snippet": "150 points · 147 comments on HN"
+      "snippet": "154 points · 149 comments on HN"
     },
     {
       "id": "d484fb054af4",
@@ -384,7 +496,15 @@
       "url": "https://whyileftgoogle.ai/",
       "source": "Hacker News",
       "date": "2026-12-10T14:57:43.000Z",
-      "snippet": "93 points · 153 comments on HN"
+      "snippet": "94 points · 155 comments on HN"
+    },
+    {
+      "id": "bca9a6b04a02",
+      "title": "Understanding your code matters more then ever",
+      "url": "https://wasp.sh/blog/2026/12/03/should-you-read-ai-code",
+      "source": "Hacker News",
+      "date": "2026-12-10T14:51:31.000Z",
+      "snippet": "51 points · 13 comments on HN"
     },
     {
       "id": "26704865ba4f",
@@ -448,7 +568,7 @@
       "url": "https://github.com/apple-aiml-research/ml-simplefold",
       "source": "Hacker News",
       "date": "2026-12-10T06:20:01.000Z",
-      "snippet": "73 points · 5 comments on HN"
+      "snippet": "74 points · 5 comments on HN"
     },
     {
       "id": "1eeca6e0621d",
@@ -456,7 +576,7 @@
       "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
       "source": "Hacker News",
       "date": "2026-12-10T04:24:35.000Z",
-      "snippet": "444 points · 348 comments on HN"
+      "snippet": "448 points · 354 comments on HN"
     },
     {
       "id": "df4c6874f536",
@@ -488,7 +608,7 @@
       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
       "source": "Hacker News",
       "date": "2026-12-09T22:38:06.000Z",
-      "snippet": "94 points · 107 comments on HN"
+      "snippet": "95 points · 107 comments on HN"
     },
     {
       "id": "a0d5e8bba767",
@@ -521,126 +641,6 @@
       "source": "TechCrunch",
       "date": "2026-12-09T21:48:56.000Z",
       "snippet": "In an 8-K notice filed after the closing bell on Wednesday, the company announced that CEO Jensen Huang's salary would be reduced to $1 through the end of the fiscal year."
-    },
-    {
-      "id": "950960376221",
-      "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
-      "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T21:17:22.000Z",
-      "snippet": "A neolab says it will go deep inside neural networks to understand how generative AI understands the physical world."
-    },
-    {
-      "id": "fb3aef2c67cb",
-      "title": "After Oakland installed classroom air purifiers, kids missed less school",
-      "url": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/",
-      "source": "Hacker News",
-      "date": "2026-12-09T21:16:45.000Z",
-      "snippet": "739 points · 368 comments on HN"
-    },
-    {
-      "id": "e5726087fcaa",
-      "title": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
-      "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
-      "source": "Ars Technica",
-      "date": "2026-12-09T21:15:28.000Z",
-      "snippet": "First US charges of Nvidia chip smugglers tiptoe around Jensen Huang’s missteps."
-    },
-    {
-      "id": "a4efc965a737",
-      "title": "How much water and electricity does AI use?",
-      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
-      "source": "Hacker News",
-      "date": "2026-12-09T21:02:22.000Z",
-      "snippet": "263 points · 283 comments on HN"
-    },
-    {
-      "id": "c8daf44ca4b7",
-      "title": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
-      "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T20:53:13.000Z",
-      "snippet": "Republican lawmakers may face more constituent pressure after the midterm elections proved how unpopular data centers are among voters."
-    },
-    {
-      "id": "35de322c1006",
-      "title": "AI’s Jevons paradox may be losing steam",
-      "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T20:04:30.000Z",
-      "snippet": "New research from Citadel Securities and corporate spending platform Ramp suggests AI's Jevons paradox, which has justified the AI infrastructure spending boom, is starting to show cracks."
-    },
-    {
-      "id": "827b8056b75b",
-      "title": "Claude’s new explore page will let you find artifacts created by your colleagues",
-      "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T19:00:00.000Z",
-      "snippet": "Anthropic is also releasing a curated page of public artifacts."
-    },
-    {
-      "id": "177911766bc5",
-      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
-      "source": "Hacker News",
-      "date": "2026-12-09T18:24:12.000Z",
-      "snippet": "460 points · 157 comments on HN"
-    },
-    {
-      "id": "f7dad23ebb3d",
-      "title": "Matthew Prince’s security warning has turned X into crypto vs. Cloudflare",
-      "url": "https://www.theverge.com/tech/1052926/matthew-prince-x-crypto-vs-cloudflare",
-      "source": "The Verge",
-      "date": "2026-12-09T18:20:18.000Z",
-      "snippet": "Cloudflare CEO Matthew Prince has ignited a firestorm on X, turning the crypto community against him after vaguely alluding to security flaws in Bitcoin. On Tuesday, Prince quote-posted X user Sami Ferahi. Ferahi lashed "
-    },
-    {
-      "id": "550e879ddd76",
-      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
-      "source": "OpenAI",
-      "date": "2026-12-09T18:00:00.000Z",
-      "snippet": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm."
-    },
-    {
-      "id": "78515a54a9d5",
-      "title": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
-      "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T17:50:19.000Z",
-      "snippet": "The expansion will put Muse in front of more people in a format that already feels familiar to them — a messaging app — rather than requiring them to download a separate application just to run the AI assistant."
-    },
-    {
-      "id": "6567bd8cced0",
-      "title": "ChatGPT is once again Apple’s most downloaded free iPhone app in the US",
-      "url": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T17:47:47.000Z",
-      "snippet": "ChatGPT was followed by Google Gemini, TikTok, WhatsApp, Google, Threads, YouTube, Instagram, Gmail, and CapCut."
-    },
-    {
-      "id": "3db4b79d8fba",
-      "title": "The transition to post-quantum cryptography is urgent but confusing",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing",
-      "source": "The Verge",
-      "date": "2026-12-09T17:34:17.000Z",
-      "snippet": "The security of much of the internet rests on the assumption that some mathematical problems are just too hard to solve. But between the NSA releasing guidance about the need to \"immediately accelerate the transition to "
-    },
-    {
-      "id": "ad7824c4b950",
-      "title": "Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses",
-      "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T17:00:00.000Z",
-      "snippet": "Hercules, backed by General Catalyst and a16z, aims to help businesses replace off-the-shelf software with AI-generated custom applications."
-    },
-    {
-      "id": "fffbdb06470a",
-      "title": "AI's water use is colossal – scientists are now revealing just how big",
-      "url": "https://www.nature.com/articles/d41586-026-04017-8",
-      "source": "Hacker News",
-      "date": "2026-12-09T16:43:20.000Z",
-      "snippet": "59 points · 57 comments on HN"
     }
   ]
 }

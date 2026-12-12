@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T22:51:58.193Z",
+  "updated": "2026-12-12T21:32:53.481Z",
   "claude-code": [
     {
       "version": "2.1.346",
@@ -875,6 +875,27 @@
   ],
   "codex": [
     {
+      "version": "0.178.0-alpha.5",
+      "date": "2026-12-12T20:04:12.000Z",
+      "bullets": [
+        "Release 0.178.0-alpha.5"
+      ]
+    },
+    {
+      "version": "0.178.0-alpha.4",
+      "date": "2026-12-12T17:32:19.000Z",
+      "bullets": [
+        "Release 0.178.0-alpha.4"
+      ]
+    },
+    {
+      "version": "0.177.3",
+      "date": "2026-12-11T23:26:08.000Z",
+      "bullets": [
+        "- GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276) - Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. (#67276) Full Changelog: https://github.com/openai/codex/compare/rust-v0.177.1...rust-v0.177.3"
+      ]
+    },
+    {
       "version": "0.177.1",
       "date": "2026-12-11T05:52:49.000Z",
       "bullets": [
@@ -993,27 +1014,6 @@
       "date": "2026-12-09T20:29:58.000Z",
       "bullets": [
         "Release 0.176.0-alpha.10.1"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.44",
-      "date": "2026-12-08T19:36:00.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.44"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.43",
-      "date": "2026-12-08T16:45:47.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.43"
-      ]
-    },
-    {
-      "version": "0.176.0-alpha.42",
-      "date": "2026-12-08T14:00:05.000Z",
-      "bullets": [
-        "Release 0.176.0-alpha.42"
       ]
     }
   ]
