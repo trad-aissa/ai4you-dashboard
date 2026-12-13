@@ -1,7 +1,71 @@
 {
-  "updated": "2026-12-12T21:32:53.481Z",
+  "updated": "2026-12-13T20:53:49.703Z",
   "count": 80,
   "items": [
+    {
+      "id": "602f3ea3b04b",
+      "title": "Claude users’ biggest request is AI safety",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "source": "TechCrunch",
+      "date": "2026-12-13T19:33:17.000Z",
+      "snippet": "Anthropic asked 490,074 Claude and Claude Code users about how AI has affected their lives and what they want from the company."
+    },
+    {
+      "id": "d80592ee5eb6",
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "source": "Hacker News",
+      "date": "2026-12-13T19:06:06.000Z",
+      "snippet": "150 points · 132 comments on HN"
+    },
+    {
+      "id": "9509cdd83ffc",
+      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "source": "Hacker News",
+      "date": "2026-12-13T18:47:49.000Z",
+      "snippet": "61 points · 29 comments on HN"
+    },
+    {
+      "id": "392619e752cb",
+      "title": "There’s more to the AI viking slop that’s circulating the internet",
+      "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
+      "source": "TechCrunch",
+      "date": "2026-12-13T16:00:00.000Z",
+      "snippet": "These videos echo Viking-inspired imagery that lingers around far-right political movements."
+    },
+    {
+      "id": "4d64bf9561c2",
+      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "source": "TechCrunch",
+      "date": "2026-12-13T15:00:00.000Z",
+      "snippet": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks."
+    },
+    {
+      "id": "421169943485",
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "source": "Hacker News",
+      "date": "2026-12-12T21:18:38.000Z",
+      "snippet": "94 points · 21 comments on HN"
+    },
+    {
+      "id": "e321464927af",
+      "title": "AI has cracked Russia's doomsday radio, the most famous numbers station",
+      "url": "https://100toolkit.com/blog/uvb-76/",
+      "source": "Hacker News",
+      "date": "2026-12-12T21:12:56.000Z",
+      "snippet": "57 points · 21 comments on HN"
+    },
+    {
+      "id": "838f173754f3",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "source": "Hacker News",
+      "date": "2026-12-12T21:00:02.000Z",
+      "snippet": "202 points · 164 comments on HN"
+    },
     {
       "id": "1092c7a737a3",
       "title": "Google may have paused its work with data labeling startup Mercor",
@@ -17,6 +81,14 @@
       "source": "The Verge",
       "date": "2026-12-12T19:13:02.000Z",
       "snippet": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessm"
+    },
+    {
+      "id": "c916c64f99f3",
+      "title": "Show HN: Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
+      "url": "https://github.com/tuct/alpstuga-esphome",
+      "source": "Hacker News",
+      "date": "2026-12-12T18:35:46.000Z",
+      "snippet": "119 points · 47 comments on HN"
     },
     {
       "id": "2f46df91b6db",
@@ -43,6 +115,14 @@
       "snippet": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed"
     },
     {
+      "id": "21cc8ca3bcda",
+      "title": "Show HN: No Slop UI",
+      "url": "https://no-slop-ui.dev/",
+      "source": "Hacker News",
+      "date": "2026-12-12T12:34:40.000Z",
+      "snippet": "193 points · 129 comments on HN"
+    },
+    {
       "id": "c4d283eb6713",
       "title": "AI fan films have none of their low-budget predecessors’ human charm",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
@@ -56,7 +136,7 @@
       "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
       "source": "Hacker News",
       "date": "2026-12-12T06:09:21.000Z",
-      "snippet": "644 points · 187 comments on HN"
+      "snippet": "756 points · 212 comments on HN"
     },
     {
       "id": "02690a331a4e",
@@ -64,7 +144,7 @@
       "url": "https://eraofai.org/",
       "source": "Hacker News",
       "date": "2026-12-12T01:34:36.000Z",
-      "snippet": "95 points · 38 comments on HN"
+      "snippet": "99 points · 42 comments on HN"
     },
     {
       "id": "cc07113791c6",
@@ -96,7 +176,7 @@
       "url": "https://www.theguardian.com/technology/2026/dec/11/ai-income-inequality-economy",
       "source": "Hacker News",
       "date": "2026-12-11T22:36:40.000Z",
-      "snippet": "66 points · 39 comments on HN"
+      "snippet": "69 points · 41 comments on HN"
     },
     {
       "id": "cdb713280ca9",
@@ -112,7 +192,7 @@
       "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
       "source": "Hacker News",
       "date": "2026-12-11T21:12:51.000Z",
-      "snippet": "491 points · 225 comments on HN"
+      "snippet": "520 points · 242 comments on HN"
     },
     {
       "id": "258b5fbced17",
@@ -144,7 +224,7 @@
       "url": "https://news.ycombinator.com/item?id=50855370",
       "source": "Hacker News",
       "date": "2026-12-11T16:34:39.000Z",
-      "snippet": "55 points · 19 comments on HN"
+      "snippet": "61 points · 23 comments on HN"
     },
     {
       "id": "cae27a30d7f7",
@@ -176,7 +256,7 @@
       "url": "https://news.ycombinator.com/item?id=50854831",
       "source": "Hacker News",
       "date": "2026-12-11T15:57:15.000Z",
-      "snippet": "344 points · 139 comments on HN"
+      "snippet": "364 points · 154 comments on HN"
     },
     {
       "id": "34b91454b0bc",
@@ -200,7 +280,7 @@
       "url": "https://cryptography-letter.ai",
       "source": "Hacker News",
       "date": "2026-12-11T13:13:34.000Z",
-      "snippet": "536 points · 163 comments on HN"
+      "snippet": "566 points · 168 comments on HN"
     },
     {
       "id": "2e75e39e5d59",
@@ -224,7 +304,7 @@
       "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
       "source": "Hacker News",
       "date": "2026-12-11T12:28:05.000Z",
-      "snippet": "2070 points · 999 comments on HN"
+      "snippet": "2089 points · 1010 comments on HN"
     },
     {
       "id": "27d1cb96a513",
@@ -232,7 +312,7 @@
       "url": "https://www.anthropic.com/news/risk-report-updates",
       "source": "Hacker News",
       "date": "2026-12-11T09:13:04.000Z",
-      "snippet": "125 points · 110 comments on HN"
+      "snippet": "126 points · 110 comments on HN"
     },
     {
       "id": "c5732a93a8de",
@@ -248,7 +328,7 @@
       "url": "https://openface.co/",
       "source": "Hacker News",
       "date": "2026-12-11T08:57:01.000Z",
-      "snippet": "979 points · 185 comments on HN"
+      "snippet": "998 points · 183 comments on HN"
     },
     {
       "id": "63f70c8cec8d",
@@ -264,7 +344,7 @@
       "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
       "source": "Hacker News",
       "date": "2026-12-11T06:19:26.000Z",
-      "snippet": "243 points · 166 comments on HN"
+      "snippet": "246 points · 166 comments on HN"
     },
     {
       "id": "f41254cd83eb",
@@ -272,7 +352,7 @@
       "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
       "source": "Hacker News",
       "date": "2026-12-11T05:00:21.000Z",
-      "snippet": "1137 points · 200 comments on HN"
+      "snippet": "1157 points · 201 comments on HN"
     },
     {
       "id": "eccf946fc529",
@@ -280,7 +360,7 @@
       "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
       "source": "Hacker News",
       "date": "2026-12-11T02:39:54.000Z",
-      "snippet": "966 points · 498 comments on HN"
+      "snippet": "979 points · 505 comments on HN"
     },
     {
       "id": "55e4423f9010",
@@ -296,7 +376,7 @@
       "url": "https://github.com/BaaRai/ARTEX",
       "source": "Hacker News",
       "date": "2026-12-11T00:31:36.000Z",
-      "snippet": "210 points · 78 comments on HN"
+      "snippet": "212 points · 79 comments on HN"
     },
     {
       "id": "e9e709dd7903",
@@ -360,7 +440,7 @@
       "url": "https://twitter.com/superalesha/status/2130956967006908910",
       "source": "Hacker News",
       "date": "2026-12-10T18:59:11.000Z",
-      "snippet": "216 points · 197 comments on HN"
+      "snippet": "218 points · 198 comments on HN"
     },
     {
       "id": "01a175557d97",
@@ -368,7 +448,7 @@
       "url": "https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165",
       "source": "Hacker News",
       "date": "2026-12-10T18:55:46.000Z",
-      "snippet": "96 points · 24 comments on HN"
+      "snippet": "96 points · 25 comments on HN"
     },
     {
       "id": "b4e87c7f7e28",
@@ -408,7 +488,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
       "source": "Hacker News",
       "date": "2026-12-10T17:17:34.000Z",
-      "snippet": "587 points · 295 comments on HN"
+      "snippet": "587 points · 297 comments on HN"
     },
     {
       "id": "1bfd07aab824",
@@ -424,7 +504,7 @@
       "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
       "source": "Hacker News",
       "date": "2026-12-10T17:04:23.000Z",
-      "snippet": "95 points · 157 comments on HN"
+      "snippet": "97 points · 157 comments on HN"
     },
     {
       "id": "1d5347e76d90",
@@ -432,7 +512,7 @@
       "url": "https://news.ycombinator.com/item?id=50840628",
       "source": "Hacker News",
       "date": "2026-12-10T16:47:56.000Z",
-      "snippet": "81 points · 48 comments on HN"
+      "snippet": "81 points · 50 comments on HN"
     },
     {
       "id": "b8e631073d92",
@@ -448,7 +528,7 @@
       "url": "https://news.ycombinator.com/item?id=50840177",
       "source": "Hacker News",
       "date": "2026-12-10T16:14:23.000Z",
-      "snippet": "154 points · 149 comments on HN"
+      "snippet": "156 points · 149 comments on HN"
     },
     {
       "id": "d484fb054af4",
@@ -504,7 +584,7 @@
       "url": "https://wasp.sh/blog/2026/12/03/should-you-read-ai-code",
       "source": "Hacker News",
       "date": "2026-12-10T14:51:31.000Z",
-      "snippet": "51 points · 13 comments on HN"
+      "snippet": "55 points · 14 comments on HN"
     },
     {
       "id": "26704865ba4f",
@@ -561,86 +641,6 @@
       "source": "Simon Willison",
       "date": "2026-12-10T07:35:15.000Z",
       "snippet": "If the reviewers grading me have access to this reasoning, they will know what I am thinking, and any reasoning about what the grader itself will return only works if nobody can see it. They should not see it. Therefore "
-    },
-    {
-      "id": "c581b66a0838",
-      "title": "Simplefold2: Efficient Biomolecular Co-Folding with Transformers",
-      "url": "https://github.com/apple-aiml-research/ml-simplefold",
-      "source": "Hacker News",
-      "date": "2026-12-10T06:20:01.000Z",
-      "snippet": "74 points · 5 comments on HN"
-    },
-    {
-      "id": "1eeca6e0621d",
-      "title": "A bill to provide for federal oversight of frontier AI [pdf]",
-      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
-      "source": "Hacker News",
-      "date": "2026-12-10T04:24:35.000Z",
-      "snippet": "448 points · 354 comments on HN"
-    },
-    {
-      "id": "df4c6874f536",
-      "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
-      "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
-      "source": "TechCrunch",
-      "date": "2026-12-10T02:00:00.000Z",
-      "snippet": "Pei said that Nothing is not an AI-native company yet in its processes and he wants it to move faster."
-    },
-    {
-      "id": "1a0feb354722",
-      "title": "Nvidia just issued a slew of new warnings about problems with its business",
-      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
-      "source": "TechCrunch",
-      "date": "2026-12-10T00:38:14.000Z",
-      "snippet": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles."
-    },
-    {
-      "id": "ec8b3cc9d965",
-      "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
-      "source": "The Verge",
-      "date": "2026-12-09T23:19:04.000Z",
-      "snippet": "OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending conversations, and pausing users' account a"
-    },
-    {
-      "id": "ede7fc8631d5",
-      "title": "Google AI Ultra plan in eligible coding agents",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-      "source": "Hacker News",
-      "date": "2026-12-09T22:38:06.000Z",
-      "snippet": "95 points · 107 comments on HN"
-    },
-    {
-      "id": "a0d5e8bba767",
-      "title": "Former product chief at X launches trust infrastructure startup called Foil",
-      "url": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T22:26:39.000Z",
-      "snippet": "A new startup seeks to help companies tell the difference between good bots and bad bots, as agents increasingly become integrated into the flow of digital life."
-    },
-    {
-      "id": "0a521836f987",
-      "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
-      "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T22:19:32.000Z",
-      "snippet": "Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion."
-    },
-    {
-      "id": "97ddb9f278c0",
-      "title": "The Last Boring Slide",
-      "url": "https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah",
-      "source": "Hacker News",
-      "date": "2026-12-09T22:02:28.000Z",
-      "snippet": "89 points · 85 comments on HN"
-    },
-    {
-      "id": "151246065bbc",
-      "title": "Nvidia has reduced CEO Jensen Huang’s salary to $1",
-      "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
-      "source": "TechCrunch",
-      "date": "2026-12-09T21:48:56.000Z",
-      "snippet": "In an 8-K notice filed after the closing bell on Wednesday, the company announced that CEO Jensen Huang's salary would be reduced to $1 through the end of the fiscal year."
     }
   ]
 }
