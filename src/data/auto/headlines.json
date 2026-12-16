@@ -1,7 +1,143 @@
 {
-  "updated": "2026-12-16T01:53:42.640Z",
+  "updated": "2026-12-16T16:41:23.455Z",
   "count": 80,
   "items": [
+    {
+      "id": "49d14c1f92e5",
+      "title": "Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "source": "Hacker News",
+      "date": "2026-12-16T16:03:28.000Z",
+      "snippet": "127 points · 55 comments on HN"
+    },
+    {
+      "id": "486cd75f8f63",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "source": "Google DeepMind",
+      "date": "2026-12-16T16:00:35.000Z",
+      "snippet": ""
+    },
+    {
+      "id": "418de61b1f0c",
+      "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+      "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+      "source": "Hacker News",
+      "date": "2026-12-16T15:54:59.000Z",
+      "snippet": "104 points · 22 comments on HN"
+    },
+    {
+      "id": "09e0afba4943",
+      "title": "Ramp’s valuation nearly doubles in six months with $3B raise",
+      "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
+      "source": "TechCrunch",
+      "date": "2026-12-16T15:54:58.000Z",
+      "snippet": "Ramp is raising $3 billion at a $78 billion valuation, its third fundraise this year, to expand its financial operations platform and growing suite of AI tools."
+    },
+    {
+      "id": "abd11cb3bd40",
+      "title": "Photoshop and Lightroom will let you disable generative AI",
+      "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
+      "source": "The Verge",
+      "date": "2026-12-16T15:45:27.000Z",
+      "snippet": "After increasingly cramming generative AI into its Creative Cloud apps, Adobe is now giving users the ability to block them entirely. The company is introducing a new setting that turns off \"all generative AI features in"
+    },
+    {
+      "id": "389fc7a5346d",
+      "title": "Meta adds teen safety features, including 15-minute break reminders, after $18B settlement",
+      "url": "https://techcrunch.com/2026/12/16/meta-adds-teen-safety-features-including-15-minute-break-reminders-after-18b-settlement/",
+      "source": "TechCrunch",
+      "date": "2026-12-16T15:34:04.000Z",
+      "snippet": "Meta will also limit teens to two hours of usage across Instagram and Facebook starting next year."
+    },
+    {
+      "id": "df2fb08c2cf3",
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "source": "TechCrunch",
+      "date": "2026-12-16T14:00:00.000Z",
+      "snippet": "Adobe's new setting will turn off features like Generative Fill. The move follows complaints from photographers over AI editing tools and concerns about the authenticity of their images."
+    },
+    {
+      "id": "c08d0e268cda",
+      "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+      "source": "The Verge",
+      "date": "2026-12-16T13:13:06.000Z",
+      "snippet": "Four states are suing some of the world's biggest AI companies, including OpenAI, Anthropic, Google, Meta, and SpaceX, in an attempt to stop the development of increasingly powerful AI models that they say pose a threat "
+    },
+    {
+      "id": "3e457bc6400d",
+      "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+      "source": "The Verge",
+      "date": "2026-12-16T13:00:00.000Z",
+      "snippet": "I'm usually averse to talking to technology when a reasonable alternative exists. But having used ChatGPT's Skydive voice control mode for a bit, I'm completely rethinking that stance. It's quick and almost eerie how goo"
+    },
+    {
+      "id": "cae0bbd1e356",
+      "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
+      "source": "Ars Technica",
+      "date": "2026-12-16T12:15:53.000Z",
+      "snippet": "Kansas man fighting Airbnb faces sanctions over his AI use."
+    },
+    {
+      "id": "91d0dd82b0c3",
+      "title": "AI shopping is glitchy, messy, and maybe great for business",
+      "url": "https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism",
+      "source": "The Verge",
+      "date": "2026-12-16T12:00:00.000Z",
+      "snippet": "The spirit of enterprise was alive and well in September 1916 at a new grocery store in Memphis, Tennessee. There, at the opening of the first Piggly Wiggly, a novel way to shop was introduced: Customers walked the aisle"
+    },
+    {
+      "id": "7f51f50a057e",
+      "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+      "source": "Hacker News",
+      "date": "2026-12-16T11:02:32.000Z",
+      "snippet": "542 points · 324 comments on HN"
+    },
+    {
+      "id": "66d967dc2143",
+      "title": "Ask HN: Is the mood tense?",
+      "url": "https://news.ycombinator.com/item?id=50914832",
+      "source": "Hacker News",
+      "date": "2026-12-16T04:20:38.000Z",
+      "snippet": "90 points · 95 comments on HN"
+    },
+    {
+      "id": "bdbf3bef2122",
+      "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+      "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "source": "TechCrunch",
+      "date": "2026-12-16T03:42:00.000Z",
+      "snippet": "Muse app will be available only on iOS in India at launch"
+    },
+    {
+      "id": "8d286c5d2a39",
+      "title": "AI attack tools are making margin calls on tech debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "source": "Hacker News",
+      "date": "2026-12-16T03:26:39.000Z",
+      "snippet": "397 points · 245 comments on HN"
+    },
+    {
+      "id": "1cdae8f4375c",
+      "title": "Can AI models think creatively? Scientists fed them fake universes to find out",
+      "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
+      "source": "Hacker News",
+      "date": "2026-12-16T01:02:34.000Z",
+      "snippet": "84 points · 112 comments on HN"
+    },
+    {
+      "id": "bab42aca1526",
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "source": "OpenAI",
+      "date": "2026-12-16T00:00:00.000Z",
+      "snippet": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation."
+    },
     {
       "id": "003613e8777d",
       "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
@@ -48,7 +184,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
       "source": "Hacker News",
       "date": "2026-12-15T22:07:20.000Z",
-      "snippet": "182 points · 62 comments on HN"
+      "snippet": "550 points · 162 comments on HN"
     },
     {
       "id": "44f12bb84cfa",
@@ -56,7 +192,7 @@
       "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
       "source": "Hacker News",
       "date": "2026-12-15T21:57:34.000Z",
-      "snippet": "66 points · 117 comments on HN"
+      "snippet": "353 points · 399 comments on HN"
     },
     {
       "id": "940236a6ee9b",
@@ -88,7 +224,7 @@
       "url": "https://news.ycombinator.com/item?id=50910683",
       "source": "Hacker News",
       "date": "2026-12-15T21:02:43.000Z",
-      "snippet": "182 points · 104 comments on HN"
+      "snippet": "278 points · 135 comments on HN"
     },
     {
       "id": "14dc9c220960",
@@ -120,7 +256,7 @@
       "url": "https://blog.comma.ai/openpilot1.0/",
       "source": "Hacker News",
       "date": "2026-12-15T19:14:36.000Z",
-      "snippet": "591 points · 227 comments on HN"
+      "snippet": "1038 points · 383 comments on HN"
     },
     {
       "id": "4afa42db7b1f",
@@ -152,7 +288,7 @@
       "url": "https://www.theregister.com/ai-and-ml/2026/12/14/meta-is-ripping-books-apart-to-scan-them-in-a-desperate-bid-to-catch-up-with-ai-competitors/5316523",
       "source": "Hacker News",
       "date": "2026-12-15T18:44:36.000Z",
-      "snippet": "56 points · 59 comments on HN"
+      "snippet": "65 points · 61 comments on HN"
     },
     {
       "id": "48433b39df14",
@@ -160,7 +296,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
       "source": "Hacker News",
       "date": "2026-12-15T18:36:08.000Z",
-      "snippet": "73 points · 69 comments on HN"
+      "snippet": "124 points · 121 comments on HN"
     },
     {
       "id": "797e8d8a0662",
@@ -187,20 +323,20 @@
       "snippet": "The DeepMind team believes Lyria 4 can be an element of your creative expression."
     },
     {
-      "id": "3234257a61f6",
-      "title": "The judgement bubble",
-      "url": "https://openai.com/index/the-judgement-bubble",
-      "source": "OpenAI",
-      "date": "2026-12-15T18:00:00.000Z",
-      "snippet": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI."
-    },
-    {
       "id": "4474ad40f155",
       "title": "Dynamic Weird Machine Programming",
       "url": "https://openai.com/index/dynamic-weird-machine-programming",
       "source": "OpenAI",
       "date": "2026-12-15T18:00:00.000Z",
       "snippet": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought."
+    },
+    {
+      "id": "3234257a61f6",
+      "title": "The judgement bubble",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "source": "OpenAI",
+      "date": "2026-12-15T18:00:00.000Z",
+      "snippet": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI."
     },
     {
       "id": "c082269cff0e",
@@ -240,7 +376,7 @@
       "url": "https://news.ycombinator.com/item?id=50906074",
       "source": "Hacker News",
       "date": "2026-12-15T15:26:14.000Z",
-      "snippet": "572 points · 422 comments on HN"
+      "snippet": "642 points · 456 comments on HN"
     },
     {
       "id": "09d7cfbf636a",
@@ -248,7 +384,7 @@
       "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
       "source": "Hacker News",
       "date": "2026-12-15T15:13:59.000Z",
-      "snippet": "91 points · 55 comments on HN"
+      "snippet": "95 points · 58 comments on HN"
     },
     {
       "id": "809a3077f821",
@@ -264,7 +400,7 @@
       "url": "https://news.ycombinator.com/item?id=50905886",
       "source": "Hacker News",
       "date": "2026-12-15T15:10:39.000Z",
-      "snippet": "91 points · 48 comments on HN"
+      "snippet": "126 points · 58 comments on HN"
     },
     {
       "id": "f95f531be0eb",
@@ -344,7 +480,7 @@
       "url": "https://nu-mcp.nubank.com.br/?lang=en",
       "source": "Hacker News",
       "date": "2026-12-15T01:24:02.000Z",
-      "snippet": "125 points · 60 comments on HN"
+      "snippet": "131 points · 64 comments on HN"
     },
     {
       "id": "aa83af113eb3",
@@ -408,7 +544,7 @@
       "url": "https://twitter.com/paulg/status/2132515722815316160",
       "source": "Hacker News",
       "date": "2026-12-14T18:25:33.000Z",
-      "snippet": "325 points · 547 comments on HN"
+      "snippet": "331 points · 572 comments on HN"
     },
     {
       "id": "568ba423a4c2",
@@ -448,7 +584,7 @@
       "url": "https://github.com/gradiated/grad",
       "source": "Hacker News",
       "date": "2026-12-14T17:25:06.000Z",
-      "snippet": "221 points · 27 comments on HN"
+      "snippet": "225 points · 28 comments on HN"
     },
     {
       "id": "1bea0156f764",
@@ -488,7 +624,7 @@
       "url": "https://news.ycombinator.com/item?id=50891739",
       "source": "Hacker News",
       "date": "2026-12-14T15:50:47.000Z",
-      "snippet": "82 points · 45 comments on HN"
+      "snippet": "83 points · 45 comments on HN"
     },
     {
       "id": "2e3ba022543b",
@@ -505,142 +641,6 @@
       "source": "The Verge",
       "date": "2026-12-14T15:27:04.000Z",
       "snippet": "Meta aimed to avoid book piracy concerns when training its AI models by purchasing millions of physical copies and running them through industrial scanners - potentially destroying them in the process, according to a rep"
-    },
-    {
-      "id": "64ce207dcb95",
-      "title": "Algorithmic wage experiments destabilize nursing",
-      "url": "https://ainowinstitute.org/publications/research/same-gig-different-pay",
-      "source": "Hacker News",
-      "date": "2026-12-14T15:22:01.000Z",
-      "snippet": "222 points · 242 comments on HN"
-    },
-    {
-      "id": "c9dcbd0168e7",
-      "title": "Show HN: Pomar – Small, fast compiling, system programming language",
-      "url": "https://bbodi.github.io/pomarlang/",
-      "source": "Hacker News",
-      "date": "2026-12-14T15:18:16.000Z",
-      "snippet": "64 points · 76 comments on HN"
-    },
-    {
-      "id": "764fda784ae2",
-      "title": "Stack Overflow’s boss insists it isn’t dying",
-      "url": "https://www.theverge.com/podcast/1049447/stack-overflow-ceo-prashanth-chandrasekar-ai-coding-agents-claude-code-codex",
-      "source": "The Verge",
-      "date": "2026-12-14T15:00:00.000Z",
-      "snippet": "Today, I’m talking with Stack Overflow CEO Prashanth Chandrasekar. It’s Prasanth’s third time on the show, and it’s fair to say our conversations about what Stack Overflow is and who it’s for have been radically differen"
-    },
-    {
-      "id": "b0864f3f4110",
-      "title": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50890747",
-      "source": "Hacker News",
-      "date": "2026-12-14T14:50:12.000Z",
-      "snippet": "669 points · 750 comments on HN"
-    },
-    {
-      "id": "7ca84078edc6",
-      "title": "DeepSeek v4.1 Flash 1214 after an hour of use",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-      "source": "Hacker News",
-      "date": "2026-12-14T13:59:18.000Z",
-      "snippet": "186 points · 79 comments on HN"
-    },
-    {
-      "id": "cbcbf5576f1b",
-      "title": "Radio ga ga replaces screens with analog dials and e-ink display for AI audio",
-      "url": "https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/",
-      "source": "Hacker News",
-      "date": "2026-12-14T12:20:10.000Z",
-      "snippet": "73 points · 50 comments on HN"
-    },
-    {
-      "id": "6dd2adaed787",
-      "title": "DeepSeek-v4.1-Flash-1214 weights are out",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "source": "Hacker News",
-      "date": "2026-12-14T12:06:02.000Z",
-      "snippet": "79 points · 18 comments on HN"
-    },
-    {
-      "id": "c1ef8c1715ff",
-      "title": "AI vultures devour remains of bankrupt companies and feast on employee data",
-      "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
-      "source": "Ars Technica",
-      "date": "2026-12-14T12:00:59.000Z",
-      "snippet": "FTC urged to stop sketchy bankruptcy sales as Google prepares to buy Spirit data."
-    },
-    {
-      "id": "763f7b94f118",
-      "title": "Preserving human understanding in the age of superintelligence",
-      "url": "https://openai.com/index/preserving-human-understanding",
-      "source": "OpenAI",
-      "date": "2026-12-14T12:00:00.000Z",
-      "snippet": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement."
-    },
-    {
-      "id": "7034b28fb1e1",
-      "title": "How AI is impacting Math 55 at Harvard",
-      "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa",
-      "source": "Hacker News",
-      "date": "2026-12-14T06:52:28.000Z",
-      "snippet": "105 points · 122 comments on HN"
-    },
-    {
-      "id": "1a4e79a5012f",
-      "title": "Young viewers are losing interest in AI-made content",
-      "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
-      "source": "Hacker News",
-      "date": "2026-12-14T01:37:28.000Z",
-      "snippet": "583 points · 814 comments on HN"
-    },
-    {
-      "id": "e7d1442e1656",
-      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-      "source": "OpenAI",
-      "date": "2026-12-14T00:00:00.000Z",
-      "snippet": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes."
-    },
-    {
-      "id": "9c6dcac455d4",
-      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-      "source": "OpenAI",
-      "date": "2026-12-14T00:00:00.000Z",
-      "snippet": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production."
-    },
-    {
-      "id": "b14c2b6f4293",
-      "title": "How teams across MIXI build software with Codex",
-      "url": "https://openai.com/business/customer-stories/mixi-codex",
-      "source": "OpenAI",
-      "date": "2026-12-14T00:00:00.000Z",
-      "snippet": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week."
-    },
-    {
-      "id": "4a0a41ce2c9f",
-      "title": "Kaiser nurses set to strike over AI",
-      "url": "https://fox40.com/news/california-connection/kaiser-permanente-nurses-strike-ai/",
-      "source": "Hacker News",
-      "date": "2026-12-13T22:58:35.000Z",
-      "snippet": "51 points · 31 comments on HN"
-    },
-    {
-      "id": "ae819e39d3f5",
-      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-      "source": "Simon Willison",
-      "date": "2026-12-13T22:16:51.000Z",
-      "snippet": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'l"
-    },
-    {
-      "id": "8f5741f38e62",
-      "title": "In 2027, Apple could launch smart glasses and so many iPhones",
-      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/",
-      "source": "TechCrunch",
-      "date": "2026-12-13T21:51:05.000Z",
-      "snippet": "Apple will mark the 20-year anniversary of the iPhone with a barrage of new products."
     }
   ]
 }
