@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-18T11:58:14.131Z",
+  "updated": "2026-12-19T11:29:00.836Z",
   "claude-code": [
+    {
+      "version": "2.1.353",
+      "date": null,
+      "bullets": [
+        "Skills from MCP servers are now generally available",
+        "Added <code>earlier_results</code> to <code>claude -p --output-format json</code>: the answers of earlier turns, when background work starts another turn",
+        "Added <code>ctrl+x d</code> to deny a blocked site or command and go on to the next prompt",
+        "Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set <code>CLAUDE_CODE_IMAGE_THUMBNAILS=0</code> to turn them off",
+        "Added tooltips that show a link's address on hover in fullscreen, except on third-party providers",
+        "Added a hand pointer over buttons and links in fullscreen in Ghostty, kitty and foot, except on third-party providers",
+        "Added retirement warnings for Claude Opus 4.1, which retires on Bedrock on January 8, 2027 and was retired on Vertex on September 14, 2026; use <code>/model</code> to switch",
+        "Added a Claude in Chrome section to <code>claude doctor</code> that shows when your organization's policy disables it and names the policy key",
+        "Added <code>claude doctor</code> warnings on macOS and Linux for Windows-style sandbox paths in your own settings, and for a managed <code>sandbox.enabled: false</code> that turns off your own sandbox setting",
+        "Mods: Added an <code>{ asApp: true }</code> option to <code>$.mcp.call</code>, to call MCP tools marked app-only (<code>_meta.ui.visibility: [&quot;app&quot;]</code>), which stay hidden from the model",
+        "Fixed an invalid managed <code>sandbox</code> value, such as <code>false</code>, turning the sandbox on and blocking all sites on macOS (regression in 2.1.352)",
+        "Fixed a plugin's settings, secrets and data being deleted before managed <code>pluginRedirects</code> could move the plugin, when its old marketplace stopped listing it and <code>forceRemoveDeletedPlugins</code> was on",
+        "Fixed subagents starting in an empty folder after the folder Claude Code was started in is renamed or removed (regression in 2.1.348)",
+        "Fixed <code>--teleport</code> refusing to switch to a cloud session's branch after a push from elsewhere, such as GitHub's Update branch: it now takes the session's own last commit (regression in 2.1.348)",
+        "Fixed <code>find</code> commands in the Bash tool that use both <code>-prune</code> and <code>-delete</code> deleting files in the pruned folder (macOS and Linux); such commands are now refused",
+        "Fixed <code>/rewind</code> overwriting or deleting files that only the previous conversation edited, after <code>/resume</code> into a conversation with no checkpoints",
+        "Fixed <code>/rewind</code> restoring the wrong text on macOS and Windows after resuming a compacted session without a restart, and, in resumed sessions, skipping files changed by a prompt you had taken back",
+        "Fixed Claude overwriting your saved edits to a small file after you @-mentioned other lines of it, and to a Jupyter notebook that you saved while Claude was reading it",
+        "Fixed <code>claude purge</code> deleting memory and other files shared with a similarly named project (it now leaves and lists them), and skipping some subfolders' sessions",
+        "Fixed sandboxed commands losing the end of an HTTPS download when the server closes the connection first, as it does for Python's <code>urllib</code> (anthropics/claude-code#99650)",
+        "Fixed a queued message, a background task's report or an active <code>/goal</code> restarting work you had stopped, on Bedrock, Vertex and Foundry, or with telemetry off",
+        "Fixed background commands being stopped when the terminal is closed while a session is still moving to the background",
+        "Fixed Claude missing finished background commands and agent results when you stop background agents with Ctrl+X Ctrl+K",
+        "Fixed <code>claude -p</code> and the SDK returning an empty result when a reply switched to a fallback model partway through",
+        "Fixed <code>structured_output</code> missing from <code>claude -p --output-format json --json-schema</code> when background work or another session's message started a later turn",
+        "Fixed every later message in a conversation failing with an API error after Claude made a tool call with very deeply nested input",
+        "Fixed every turn failing with a 400 error when the system prompt was only whitespace",
+        "Fixed Claude writing made-up tool calls and test results when all tools are turned off with <code>--tools &quot;&quot;</code>",
+        "Fixed Claude being told you refused every queued tool call when you said No to one, and, in the desktop app and VS Code, that you refused a running call when you denied another",
+        "Fixed tool calls that Claude put after a short <code>sleep</code> or Playwright's <code>browser_wait_for</code> running before the wait ended, which could show Claude a stale page or file"
+      ]
+    },
     {
       "version": "2.1.352",
       "date": null,
@@ -806,45 +842,23 @@
         "Fixed <code>/model</code> saying that your organization restricts a model when Claude Code could not check that, for example with no network",
         "Fixed &quot;Sign in with your Console account&quot; in <code>/login</code> replacing your existing login when you pressed Esc right after the browser step"
       ]
-    },
-    {
-      "version": "2.1.323",
-      "date": null,
-      "bullets": [
-        "Added Code Mode, an experimental opt-in in which Claude writes JavaScript to call its tools; see https://code.claude.com/docs/en/code-mode to turn it on, or to turn it off for an organization",
-        "Added <code>engines[&quot;claude-code&quot;]</code> to <code>plugin.json</code>: plugins outside their stated Claude Code version range are not installed, updated or loaded, and install and update pick the newest version that fits",
-        "Added type checking of a plugin's TypeScript hooks module to <code>claude plugin validate</code>; each finding is a warning, and <code>--strict</code> fails on it",
-        "Added to <code>claude plugin validate</code> the <code>$</code> nouns a mod's <code>engine.create</code> hook adds, withholds or replaces",
-        "Added support for <code>CLAUDE_CODE_AUTO_MODE_MODEL</code> in managed settings for Claude Desktop sessions on third-party providers (takes effect once Claude Desktop includes this version)",
-        "Added an options menu (stop, switch to usage credits, upgrade) when a model needs usage credits that are turned off or used up",
-        "Added a progress heartbeat every 30 seconds while hooks run long in <code>claude -p</code> and SDK sessions, so a host such as Claude Desktop won't end the turn as hung (once it includes this version)",
-        "Added <code>.docx</code> support to Artifact tool asset uploads",
-        "Added a <code>/diff to close</code> hint to the diff panel, and the keys that focus and close a panel to the <code>?</code> shortcut guide",
-        "Added a start-up warning for Bash allow rules with a <code>*</code> in a variable's value, such as <code>Bash(PORT=* npm run dev)</code>",
-        "Added a warning when a plugin's language server can't start, naming the server and what to check",
-        "Added a one-time startup notice naming <code>CLAUDE_CODE_PERFORCE_MODE</code> when Perforce settings are found and the mode is off",
-        "Added <code>CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES</code> (available since 2.1.318): set it to <code>1</code> to turn off subagent progress summaries and the requests that write them (anthropics/claude-code#86879)",
-        "Added <code>CLAUDE_CODE_RESUME_HINT_COMMAND</code>, which a program that starts Claude Code can set to have the exit hint name its own resume command",
-        "Added <code>unsetOptionCount</code> to the <code>claude plugin install --json</code> result: how many <code>userConfig</code> options are not yet set",
-        "Added <code>isPromptCovered</code> to the props a mod's pane is drawn with, telling it when a dialog or a field above the prompt covers the prompt",
-        "Fixed running <code>/compact</code> again, or after a command such as <code>/context</code>, summarizing away a message that Claude had not answered yet",
-        "Fixed a resumed session joining your next message to an old interrupted message that was not resumed",
-        "Fixed a memory spike at the next prompt after Claude changed a very large file",
-        "Fixed a setting saved in a running session undoing a hand edit made to <code>settings.json</code> moments earlier; a settings file you delete during a session now stays deleted",
-        "Fixed <code>claude plugin</code> commands and <code>claude mcp list</code> signing you out of a Console profile when they ended while the token was being renewed",
-        "Fixed Edit and Bash running out of memory on certain <code>/proc</code> files, and Edit hanging or running out of memory on devices and named pipes",
-        "Fixed Claude Code failing to start, or to clear stored credentials at sign-out, when saving its configuration file failed with &quot;Out of memory&quot;",
-        "Fixed requests sent without streaming failing on errors that streamed requests recover from, such as a rejected image, thinking block or beta header",
-        "Fixed <code>ExitWorktree</code>, the worktree exit dialog and <code>/resume</code> leaving the session in the wrong folder when the folder the shell was in before entering the worktree had been deleted",
-        "Fixed accents and other combining marks sometimes landing left of the text, leaving stale copies on screen, or silently disappearing when text wraps",
-        "Fixed the last key of a key chord, such as Enter in ctrl+x enter, acting on a dialog's text field when the chord's own action isn't available there",
-        "Fixed <code>ps</code> processes piling up when the process listing Claude Code runs before stopping a command takes too long",
-        "Fixed subagent transcripts and large tool results being saved apart from the session's transcript after entering a worktree created by a <code>WorktreeCreate</code> hook or belonging to a nested repository",
-        "Fixed a session on a named Anthropic profile moving to another sign-in when <code>/fork</code>, the Left arrow or <code>--bg</code> continued it in the background; reopen any session that was open during the update"
-      ]
     }
   ],
   "codex": [
+    {
+      "version": "0.180.0-alpha.8",
+      "date": "2026-12-18T22:17:00.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.8"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.7",
+      "date": "2026-12-18T17:34:19.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.7"
+      ]
+    },
     {
       "version": "0.180.0-alpha.5",
       "date": "2026-12-18T04:19:12.000Z",
@@ -978,20 +992,6 @@
       "date": "2026-12-12T20:04:12.000Z",
       "bullets": [
         "Release 0.178.0-alpha.5"
-      ]
-    },
-    {
-      "version": "0.178.0-alpha.4",
-      "date": "2026-12-12T17:32:19.000Z",
-      "bullets": [
-        "Release 0.178.0-alpha.4"
-      ]
-    },
-    {
-      "version": "0.177.3",
-      "date": "2026-12-11T23:26:08.000Z",
-      "bullets": [
-        "- GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276) - Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. (#67276) Full Changelog: https://github.com/openai/codex/compare/rust-v0.177.1...rust-v0.177.3"
       ]
     }
   ]
