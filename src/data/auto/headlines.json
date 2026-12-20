@@ -1,14 +1,110 @@
 {
-  "updated": "2026-12-19T11:29:00.836Z",
+  "updated": "2026-12-20T11:37:59.503Z",
   "count": 80,
   "items": [
+    {
+      "id": "23904829fbf7",
+      "title": "Cancel Claude and Keep AI Research Open",
+      "url": "https://dumpclaude.com/",
+      "source": "Hacker News",
+      "date": "2026-12-19T21:29:21.000Z",
+      "snippet": "263 points · 63 comments on HN"
+    },
+    {
+      "id": "ec58ed4a7e9c",
+      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "source": "TechCrunch",
+      "date": "2026-12-19T20:43:28.000Z",
+      "snippet": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”"
+    },
+    {
+      "id": "a064e7997338",
+      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "source": "TechCrunch",
+      "date": "2026-12-19T20:05:57.000Z",
+      "snippet": "Anthropic said, \"We expect this approach to be unpopular.\""
+    },
+    {
+      "id": "e9db5f52764e",
+      "title": "Young people fear AI taking their jobs. Mounting evidence suggests they're right",
+      "url": "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/",
+      "source": "Hacker News",
+      "date": "2026-12-19T20:04:52.000Z",
+      "snippet": "67 points · 24 comments on HN"
+    },
+    {
+      "id": "d28a5b66f5ed",
+      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+      "url": "https://news.ycombinator.com/item?id=50968901",
+      "source": "Hacker News",
+      "date": "2026-12-19T19:18:21.000Z",
+      "snippet": "713 points · 124 comments on HN"
+    },
+    {
+      "id": "a2d178f96f64",
+      "title": "It's Time to Declaude",
+      "url": "https://twitter.com/ylecun/status/2134295429923676256",
+      "source": "Hacker News",
+      "date": "2026-12-19T18:51:14.000Z",
+      "snippet": "181 points · 7 comments on HN"
+    },
+    {
+      "id": "dbac23fc743d",
+      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "source": "Hacker News",
+      "date": "2026-12-19T18:29:30.000Z",
+      "snippet": "1514 points · 473 comments on HN"
+    },
+    {
+      "id": "53b45cb5c6bf",
+      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "source": "Hacker News",
+      "date": "2026-12-19T17:41:33.000Z",
+      "snippet": "83 points · 9 comments on HN"
+    },
+    {
+      "id": "51792dbb7157",
+      "title": "Google releases an open-source tool that reduces coding agent token usage",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "source": "Hacker News",
+      "date": "2026-12-19T16:58:16.000Z",
+      "snippet": "106 points · 31 comments on HN"
+    },
+    {
+      "id": "62ac0a4ffafc",
+      "title": "The year AI got better, and the backlash got worse",
+      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "source": "The Verge",
+      "date": "2026-12-19T15:00:00.000Z",
+      "snippet": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to age"
+    },
+    {
+      "id": "e6d959b1ae83",
+      "title": "Of course AI can’t make GTA VI",
+      "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+      "source": "The Verge",
+      "date": "2026-12-19T14:00:00.000Z",
+      "snippet": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge techn"
+    },
+    {
+      "id": "628588c4c4ef",
+      "title": "Our favorite Installer things of 2026",
+      "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+      "source": "The Verge",
+      "date": "2026-12-19T13:00:00.000Z",
+      "snippet": "Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you're new here, welcome, stay warm, and also you can read all the old editions at the Installer homepage.) This we"
+    },
     {
       "id": "1e81f7a864f1",
       "title": "Expanding our safeguards on AI research",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "source": "Hacker News",
       "date": "2026-12-19T01:45:19.000Z",
-      "snippet": "540 points · 569 comments on HN"
+      "snippet": "783 points · 798 comments on HN"
     },
     {
       "id": "0767f447e2de",
@@ -16,7 +112,7 @@
       "url": "https://dev.meta.ai/models/muse-video",
       "source": "Hacker News",
       "date": "2026-12-19T01:23:13.000Z",
-      "snippet": "108 points · 80 comments on HN"
+      "snippet": "115 points · 91 comments on HN"
     },
     {
       "id": "2cdcfbd5f187",
@@ -59,12 +155,20 @@
       "snippet": "Lawsuit: Chatbot called parents “emotional vampires,” told girl to “secure your freedom.”"
     },
     {
+      "id": "81b07066ee10",
+      "title": "AIs Shouldn't Be Landlords",
+      "url": "https://sydneywingender.com/posts/ais-shouldn-t-be-landlords/",
+      "source": "Hacker News",
+      "date": "2026-12-18T21:42:04.000Z",
+      "snippet": "52 points · 34 comments on HN"
+    },
+    {
       "id": "c0c7f0abf1ca",
       "title": "Muse Glimmer 1.5",
       "url": "https://dev.meta.ai/models/muse-glimmer",
       "source": "Hacker News",
       "date": "2026-12-18T21:24:54.000Z",
-      "snippet": "575 points · 177 comments on HN"
+      "snippet": "750 points · 242 comments on HN"
     },
     {
       "id": "d62a01499d2c",
@@ -80,7 +184,7 @@
       "url": "https://twitter.com/NeelNanda5/status/2134011578966216936",
       "source": "Hacker News",
       "date": "2026-12-18T20:30:37.000Z",
-      "snippet": "150 points · 234 comments on HN"
+      "snippet": "160 points · 251 comments on HN"
     },
     {
       "id": "056f282c45ab",
@@ -88,7 +192,7 @@
       "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
       "source": "Hacker News",
       "date": "2026-12-18T18:16:57.000Z",
-      "snippet": "115 points · 62 comments on HN"
+      "snippet": "121 points · 64 comments on HN"
     },
     {
       "id": "964c096dc983",
@@ -112,7 +216,7 @@
       "url": "https://news.ycombinator.com/item?id=50954030",
       "source": "Hacker News",
       "date": "2026-12-18T16:59:32.000Z",
-      "snippet": "177 points · 241 comments on HN"
+      "snippet": "197 points · 271 comments on HN"
     },
     {
       "id": "a733323c217d",
@@ -128,7 +232,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
       "source": "Hacker News",
       "date": "2026-12-18T16:33:12.000Z",
-      "snippet": "719 points · 584 comments on HN"
+      "snippet": "818 points · 669 comments on HN"
     },
     {
       "id": "2eef5e54d0f9",
@@ -137,6 +241,14 @@
       "source": "TechCrunch",
       "date": "2026-12-18T16:00:00.000Z",
       "snippet": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing."
+    },
+    {
+      "id": "b699aefa9262",
+      "title": "Notes from atop the A.I. summit",
+      "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
+      "source": "Hacker News",
+      "date": "2026-12-18T13:52:39.000Z",
+      "snippet": "287 points · 183 comments on HN"
     },
     {
       "id": "2d01740fb775",
@@ -152,7 +264,7 @@
       "url": "https://news.ycombinator.com/item?id=50950472",
       "source": "Hacker News",
       "date": "2026-12-18T12:25:18.000Z",
-      "snippet": "350 points · 144 comments on HN"
+      "snippet": "376 points · 172 comments on HN"
     },
     {
       "id": "7937d54a3be5",
@@ -168,7 +280,7 @@
       "url": "https://theintercept.com/2026/11/18/ai-strikes-project-maven-civilian-deaths/",
       "source": "Hacker News",
       "date": "2026-12-18T09:50:47.000Z",
-      "snippet": "72 points · 41 comments on HN"
+      "snippet": "75 points · 43 comments on HN"
     },
     {
       "id": "d7ed07e784d4",
@@ -176,7 +288,7 @@
       "url": "https://hamel.dev/blog/posts/benchmarks/",
       "source": "Hacker News",
       "date": "2026-12-18T08:44:07.000Z",
-      "snippet": "528 points · 188 comments on HN"
+      "snippet": "545 points · 194 comments on HN"
     },
     {
       "id": "d7e1ba763c15",
@@ -288,7 +400,7 @@
       "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
       "source": "Hacker News",
       "date": "2026-12-17T21:33:07.000Z",
-      "snippet": "142 points · 212 comments on HN"
+      "snippet": "142 points · 221 comments on HN"
     },
     {
       "id": "6ee19beacb8e",
@@ -320,7 +432,7 @@
       "url": "https://whiteboard.build/",
       "source": "Hacker News",
       "date": "2026-12-17T19:35:30.000Z",
-      "snippet": "62 points · 34 comments on HN"
+      "snippet": "67 points · 37 comments on HN"
     },
     {
       "id": "4dbfecb42e16",
@@ -352,7 +464,7 @@
       "url": "https://mistral.ai/news/mistral-5/",
       "source": "Hacker News",
       "date": "2026-12-17T18:33:57.000Z",
-      "snippet": "1655 points · 392 comments on HN"
+      "snippet": "1686 points · 396 comments on HN"
     },
     {
       "id": "76c0668f7fa6",
@@ -448,7 +560,7 @@
       "url": "https://opencode.ai/changelog/v2.6.0",
       "source": "Hacker News",
       "date": "2026-12-17T15:01:06.000Z",
-      "snippet": "1029 points · 617 comments on HN"
+      "snippet": "1035 points · 627 comments on HN"
     },
     {
       "id": "0fefa541990c",
@@ -472,7 +584,7 @@
       "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
       "source": "Hacker News",
       "date": "2026-12-17T13:40:46.000Z",
-      "snippet": "172 points · 499 comments on HN"
+      "snippet": "182 points · 517 comments on HN"
     },
     {
       "id": "beea060f0914",
@@ -496,7 +608,7 @@
       "url": "https://news.ycombinator.com/item?id=50934336",
       "source": "Hacker News",
       "date": "2026-12-17T11:44:23.000Z",
-      "snippet": "68 points · 110 comments on HN"
+      "snippet": "70 points · 112 comments on HN"
     },
     {
       "id": "5305cc29dec7",
@@ -504,7 +616,7 @@
       "url": "https://news.ycombinator.com/item?id=50933107",
       "source": "Hacker News",
       "date": "2026-12-17T09:18:12.000Z",
-      "snippet": "751 points · 350 comments on HN"
+      "snippet": "756 points · 352 comments on HN"
     },
     {
       "id": "1602d01abd2f",
@@ -529,118 +641,6 @@
       "source": "TechCrunch",
       "date": "2026-12-17T00:21:58.000Z",
       "snippet": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own"
-    },
-    {
-      "id": "3bf7f4bcfffb",
-      "title": "PerfectTed is making AI everyone’s advantage",
-      "url": "https://openai.com/business/customer-stories/perfectted",
-      "source": "OpenAI",
-      "date": "2026-12-17T00:00:00.000Z",
-      "snippet": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand."
-    },
-    {
-      "id": "3d0c313841b4",
-      "title": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
-      "url": "https://news.ycombinator.com/item?id=50927980",
-      "source": "Hacker News",
-      "date": "2026-12-16T23:44:46.000Z",
-      "snippet": "2496 points · 1082 comments on HN"
-    },
-    {
-      "id": "7ae2946bb0aa",
-      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-      "url": "https://wisdomtable.ai/",
-      "source": "Hacker News",
-      "date": "2026-12-16T23:02:25.000Z",
-      "snippet": "504 points · 152 comments on HN"
-    },
-    {
-      "id": "d475ccd61a36",
-      "title": "Google launches Titanium, its first dedicated frontier cyber model",
-      "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
-      "source": "TechCrunch",
-      "date": "2026-12-16T22:01:11.000Z",
-      "snippet": "Google's first dedicated frontier cyber model boasts significant powers and was used to help researchers uncover zero-day vulnerabilities in critical systems, the company says."
-    },
-    {
-      "id": "c958c4d0f87e",
-      "title": "State AGs say they don’t need new laws to rein in frontier AI",
-      "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
-      "source": "TechCrunch",
-      "date": "2026-12-16T20:48:54.000Z",
-      "snippet": "Four state attorneys general are invoking long-standing negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for lawmakers to pass new safety legislation."
-    },
-    {
-      "id": "9762098f81f1",
-      "title": "The unfolding Jensen Huang scandal: a timeline",
-      "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
-      "source": "TechCrunch",
-      "date": "2026-12-16T20:40:00.000Z",
-      "snippet": "Our updated timeline of what's occurred since Nvidia co-founder and CEO Jensen Huang's resignation and reinstatement."
-    },
-    {
-      "id": "24e793dbe03a",
-      "title": "Muse arrives on Meta AI glasses in the US",
-      "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
-      "source": "TechCrunch",
-      "date": "2026-12-16T20:38:07.000Z",
-      "snippet": "The upgrade will let wearers access Muse's connected apps and services, continue conversations across devices, and use a custom wake word."
-    },
-    {
-      "id": "a71bd5054116",
-      "title": "Muse Ember 1.1",
-      "url": "https://dev.meta.ai/models/muse-ember",
-      "source": "Hacker News",
-      "date": "2026-12-16T20:31:53.000Z",
-      "snippet": "227 points · 91 comments on HN"
-    },
-    {
-      "id": "d1fc53980de8",
-      "title": "You have to be disagreeable to use AI well",
-      "url": "https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/",
-      "source": "Hacker News",
-      "date": "2026-12-16T20:28:57.000Z",
-      "snippet": "57 points · 15 comments on HN"
-    },
-    {
-      "id": "05865f2fd7b5",
-      "title": "Gemini Live 1 and Gemini Live Duplex 1",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-      "source": "Hacker News",
-      "date": "2026-12-16T20:07:25.000Z",
-      "snippet": "362 points · 142 comments on HN"
-    },
-    {
-      "id": "1b0d3f6ab7d7",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "source": "Google DeepMind",
-      "date": "2026-12-16T20:03:38.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "c819d0ec6775",
-      "title": "Cyera, a cybersecurity startup focused on agent safety, raises $1B",
-      "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
-      "source": "TechCrunch",
-      "date": "2026-12-16T19:13:34.000Z",
-      "snippet": "Cyera, which sells a software platform designed to help companies monitor and approve agent behavior, is now valued at $20 billion."
-    },
-    {
-      "id": "29f276b729dc",
-      "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
-      "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
-      "source": "Ars Technica",
-      "date": "2026-12-16T18:47:34.000Z",
-      "snippet": "US tech firms found Russian recruiters using their AI and social media tools."
-    },
-    {
-      "id": "ea7daf6e72e1",
-      "title": "You can talk to Muse on Meta’s AI smart glasses now",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-      "source": "The Verge",
-      "date": "2026-12-16T18:30:00.000Z",
-      "snippet": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name. Meta says you can use it on compatible glasses for things like setting a"
     }
   ]
 }
