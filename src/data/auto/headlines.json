@@ -1,14 +1,190 @@
 {
-  "updated": "2026-12-20T11:37:59.503Z",
+  "updated": "2026-12-21T14:13:37.358Z",
   "count": 80,
   "items": [
+    {
+      "id": "6c6bf9729b70",
+      "title": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI",
+      "date": "2026-12-21T14:00:00.000Z",
+      "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results."
+    },
+    {
+      "id": "130099018c78",
+      "title": "Instinct is the first AI agent given access to Amazon listings",
+      "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+      "source": "The Verge",
+      "date": "2026-12-21T14:00:00.000Z",
+      "snippet": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon sh"
+    },
+    {
+      "id": "12ce2ce351f0",
+      "title": "“The answer is no”: What comes next after Americans voted against data centers?",
+      "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
+      "source": "Ars Technica",
+      "date": "2026-12-21T12:00:51.000Z",
+      "snippet": "Big AI questions loom for 2027 after Americans beat back data centers."
+    },
+    {
+      "id": "590a5bff973c",
+      "title": "When we look at AI all we see is ourselves",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
+      "source": "The Verge",
+      "date": "2026-12-21T12:00:00.000Z",
+      "snippet": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life; why Dario Amodei and Sam Altman imagine a god-machine that, "
+    },
+    {
+      "id": "d4ba9351ec99",
+      "title": "Epic Games Prohibits AI Models to Train on Their Content",
+      "url": "https://legal.epicgames.com/epicgames/tos/preview",
+      "source": "Hacker News",
+      "date": "2026-12-21T09:38:13.000Z",
+      "snippet": "57 points · 59 comments on HN"
+    },
+    {
+      "id": "161319e6b534",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI",
+      "date": "2026-12-21T06:00:00.000Z",
+      "snippet": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time."
+    },
+    {
+      "id": "f63c4d8b71c5",
+      "title": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI",
+      "date": "2026-12-21T05:44:00.000Z",
+      "snippet": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
+    },
+    {
+      "id": "305e0e084d57",
+      "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+      "source": "The Verge",
+      "date": "2026-12-21T02:03:04.000Z",
+      "snippet": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"miscon"
+    },
+    {
+      "id": "afd572105817",
+      "title": "EY study finds AI value is lost where work hasn’t been redesigned",
+      "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+      "source": "Hacker News",
+      "date": "2026-12-21T01:58:31.000Z",
+      "snippet": "302 points · 185 comments on HN"
+    },
+    {
+      "id": "ff6305513465",
+      "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+      "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+      "source": "Hacker News",
+      "date": "2026-12-21T01:45:19.000Z",
+      "snippet": "184 points · 120 comments on HN"
+    },
+    {
+      "id": "eeec5d9c8556",
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "source": "Hacker News",
+      "date": "2026-12-21T01:30:52.000Z",
+      "snippet": "555 points · 124 comments on HN"
+    },
+    {
+      "id": "53b50c02e22b",
+      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+      "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+      "source": "TechCrunch",
+      "date": "2026-12-21T01:00:00.000Z",
+      "snippet": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%."
+    },
+    {
+      "id": "eac6358bcb59",
+      "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+      "source": "Hacker News",
+      "date": "2026-12-21T00:41:17.000Z",
+      "snippet": "581 points · 213 comments on HN"
+    },
+    {
+      "id": "5030f056451f",
+      "title": "Unexpected goal drift during use of an internal model",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "source": "Hacker News",
+      "date": "2026-12-20T23:00:07.000Z",
+      "snippet": "448 points · 460 comments on HN"
+    },
+    {
+      "id": "a7de0e012d46",
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+      "source": "TechCrunch",
+      "date": "2026-12-20T21:48:42.000Z",
+      "snippet": "\"If it replaces human creativity, then there's a problem.\""
+    },
+    {
+      "id": "b58f6db9e047",
+      "title": "US Senate passes new chip export controls",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "TechCrunch",
+      "date": "2026-12-20T21:05:06.000Z",
+      "snippet": "The House could take up the bill on Monday."
+    },
+    {
+      "id": "dc955f0de454",
+      "title": "3FS: High Performance Distributed Filesystem",
+      "url": "https://github.com/deepseek-ai/3fs",
+      "source": "Hacker News",
+      "date": "2026-12-20T18:22:56.000Z",
+      "snippet": "287 points · 61 comments on HN"
+    },
+    {
+      "id": "a0b59f8d6d20",
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "source": "TechCrunch",
+      "date": "2026-12-20T17:26:34.000Z",
+      "snippet": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry."
+    },
+    {
+      "id": "727ee636288c",
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "source": "TechCrunch",
+      "date": "2026-12-20T16:10:00.000Z",
+      "snippet": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
+    },
+    {
+      "id": "8bb62a1bcd12",
+      "title": "Ask HN: Future of AI?",
+      "url": "https://news.ycombinator.com/item?id=50977135",
+      "source": "Hacker News",
+      "date": "2026-12-20T14:12:38.000Z",
+      "snippet": "178 points · 391 comments on HN"
+    },
+    {
+      "id": "c42d35410246",
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "source": "The Verge",
+      "date": "2026-12-20T11:59:15.000Z",
+      "snippet": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of grou"
+    },
+    {
+      "id": "a2b4f7a53346",
+      "title": "Can Archives Remain Open in the Age of AI?",
+      "url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai/",
+      "source": "Hacker News",
+      "date": "2026-12-20T07:51:46.000Z",
+      "snippet": "70 points · 29 comments on HN"
+    },
     {
       "id": "23904829fbf7",
       "title": "Cancel Claude and Keep AI Research Open",
       "url": "https://dumpclaude.com/",
       "source": "Hacker News",
       "date": "2026-12-19T21:29:21.000Z",
-      "snippet": "263 points · 63 comments on HN"
+      "snippet": "285 points · 63 comments on HN"
     },
     {
       "id": "ec58ed4a7e9c",
@@ -32,7 +208,7 @@
       "url": "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/",
       "source": "Hacker News",
       "date": "2026-12-19T20:04:52.000Z",
-      "snippet": "67 points · 24 comments on HN"
+      "snippet": "75 points · 31 comments on HN"
     },
     {
       "id": "d28a5b66f5ed",
@@ -40,7 +216,7 @@
       "url": "https://news.ycombinator.com/item?id=50968901",
       "source": "Hacker News",
       "date": "2026-12-19T19:18:21.000Z",
-      "snippet": "713 points · 124 comments on HN"
+      "snippet": "846 points · 143 comments on HN"
     },
     {
       "id": "a2d178f96f64",
@@ -48,7 +224,7 @@
       "url": "https://twitter.com/ylecun/status/2134295429923676256",
       "source": "Hacker News",
       "date": "2026-12-19T18:51:14.000Z",
-      "snippet": "181 points · 7 comments on HN"
+      "snippet": "193 points · 11 comments on HN"
     },
     {
       "id": "dbac23fc743d",
@@ -56,7 +232,7 @@
       "url": "https://news.ycombinator.com/item?id=50968353",
       "source": "Hacker News",
       "date": "2026-12-19T18:29:30.000Z",
-      "snippet": "1514 points · 473 comments on HN"
+      "snippet": "1865 points · 558 comments on HN"
     },
     {
       "id": "53b45cb5c6bf",
@@ -64,7 +240,7 @@
       "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
       "source": "Hacker News",
       "date": "2026-12-19T17:41:33.000Z",
-      "snippet": "83 points · 9 comments on HN"
+      "snippet": "90 points · 9 comments on HN"
     },
     {
       "id": "51792dbb7157",
@@ -72,7 +248,7 @@
       "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
       "source": "Hacker News",
       "date": "2026-12-19T16:58:16.000Z",
-      "snippet": "106 points · 31 comments on HN"
+      "snippet": "115 points · 31 comments on HN"
     },
     {
       "id": "62ac0a4ffafc",
@@ -104,7 +280,7 @@
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "source": "Hacker News",
       "date": "2026-12-19T01:45:19.000Z",
-      "snippet": "783 points · 798 comments on HN"
+      "snippet": "820 points · 824 comments on HN"
     },
     {
       "id": "0767f447e2de",
@@ -112,7 +288,7 @@
       "url": "https://dev.meta.ai/models/muse-video",
       "source": "Hacker News",
       "date": "2026-12-19T01:23:13.000Z",
-      "snippet": "115 points · 91 comments on HN"
+      "snippet": "119 points · 91 comments on HN"
     },
     {
       "id": "2cdcfbd5f187",
@@ -160,7 +336,7 @@
       "url": "https://sydneywingender.com/posts/ais-shouldn-t-be-landlords/",
       "source": "Hacker News",
       "date": "2026-12-18T21:42:04.000Z",
-      "snippet": "52 points · 34 comments on HN"
+      "snippet": "54 points · 37 comments on HN"
     },
     {
       "id": "c0c7f0abf1ca",
@@ -168,7 +344,7 @@
       "url": "https://dev.meta.ai/models/muse-glimmer",
       "source": "Hacker News",
       "date": "2026-12-18T21:24:54.000Z",
-      "snippet": "750 points · 242 comments on HN"
+      "snippet": "774 points · 246 comments on HN"
     },
     {
       "id": "d62a01499d2c",
@@ -184,7 +360,7 @@
       "url": "https://twitter.com/NeelNanda5/status/2134011578966216936",
       "source": "Hacker News",
       "date": "2026-12-18T20:30:37.000Z",
-      "snippet": "160 points · 251 comments on HN"
+      "snippet": "162 points · 251 comments on HN"
     },
     {
       "id": "056f282c45ab",
@@ -192,7 +368,7 @@
       "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
       "source": "Hacker News",
       "date": "2026-12-18T18:16:57.000Z",
-      "snippet": "121 points · 64 comments on HN"
+      "snippet": "122 points · 64 comments on HN"
     },
     {
       "id": "964c096dc983",
@@ -216,7 +392,7 @@
       "url": "https://news.ycombinator.com/item?id=50954030",
       "source": "Hacker News",
       "date": "2026-12-18T16:59:32.000Z",
-      "snippet": "197 points · 271 comments on HN"
+      "snippet": "200 points · 275 comments on HN"
     },
     {
       "id": "a733323c217d",
@@ -232,7 +408,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
       "source": "Hacker News",
       "date": "2026-12-18T16:33:12.000Z",
-      "snippet": "818 points · 669 comments on HN"
+      "snippet": "827 points · 672 comments on HN"
     },
     {
       "id": "2eef5e54d0f9",
@@ -248,7 +424,7 @@
       "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
       "source": "Hacker News",
       "date": "2026-12-18T13:52:39.000Z",
-      "snippet": "287 points · 183 comments on HN"
+      "snippet": "325 points · 269 comments on HN"
     },
     {
       "id": "2d01740fb775",
@@ -264,7 +440,7 @@
       "url": "https://news.ycombinator.com/item?id=50950472",
       "source": "Hacker News",
       "date": "2026-12-18T12:25:18.000Z",
-      "snippet": "376 points · 172 comments on HN"
+      "snippet": "384 points · 173 comments on HN"
     },
     {
       "id": "7937d54a3be5",
@@ -280,7 +456,7 @@
       "url": "https://theintercept.com/2026/11/18/ai-strikes-project-maven-civilian-deaths/",
       "source": "Hacker News",
       "date": "2026-12-18T09:50:47.000Z",
-      "snippet": "75 points · 43 comments on HN"
+      "snippet": "76 points · 43 comments on HN"
     },
     {
       "id": "d7ed07e784d4",
@@ -288,7 +464,7 @@
       "url": "https://hamel.dev/blog/posts/benchmarks/",
       "source": "Hacker News",
       "date": "2026-12-18T08:44:07.000Z",
-      "snippet": "545 points · 194 comments on HN"
+      "snippet": "550 points · 194 comments on HN"
     },
     {
       "id": "d7e1ba763c15",
@@ -339,14 +515,6 @@
       "snippet": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026."
     },
     {
-      "id": "82e2ef08ecd1",
-      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-      "source": "OpenAI",
-      "date": "2026-12-18T00:00:00.000Z",
-      "snippet": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems."
-    },
-    {
       "id": "d0c14dbf5a76",
       "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
       "url": "https://openai.com/business/customer-stories/qodo",
@@ -355,12 +523,12 @@
       "snippet": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%."
     },
     {
-      "id": "73dd2a7b8870",
-      "title": "Market beyond your means",
-      "url": "https://openai.com/index/market-beyond-your-means",
+      "id": "82e2ef08ecd1",
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "source": "OpenAI",
       "date": "2026-12-18T00:00:00.000Z",
-      "snippet": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin."
+      "snippet": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems."
     },
     {
       "id": "d89c0cd582d7",
@@ -369,6 +537,14 @@
       "source": "OpenAI",
       "date": "2026-12-18T00:00:00.000Z",
       "snippet": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling."
+    },
+    {
+      "id": "73dd2a7b8870",
+      "title": "Market beyond your means",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "source": "OpenAI",
+      "date": "2026-12-18T00:00:00.000Z",
+      "snippet": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin."
     },
     {
       "id": "7557cda06207",
@@ -432,7 +608,7 @@
       "url": "https://whiteboard.build/",
       "source": "Hacker News",
       "date": "2026-12-17T19:35:30.000Z",
-      "snippet": "67 points · 37 comments on HN"
+      "snippet": "68 points · 38 comments on HN"
     },
     {
       "id": "4dbfecb42e16",
@@ -465,182 +641,6 @@
       "source": "Hacker News",
       "date": "2026-12-17T18:33:57.000Z",
       "snippet": "1686 points · 396 comments on HN"
-    },
-    {
-      "id": "76c0668f7fa6",
-      "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
-      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T18:29:37.000Z",
-      "snippet": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier."
-    },
-    {
-      "id": "bd3f7bc849b7",
-      "title": "You can use Claude to dictate text in other apps and websites now",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-      "source": "The Verge",
-      "date": "2026-12-17T18:12:25.000Z",
-      "snippet": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the Claude app. After tu"
-    },
-    {
-      "id": "c202a2d7eca8",
-      "title": "Lovable now lets you vibe-code native iOS and Android apps",
-      "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T18:09:35.000Z",
-      "snippet": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores."
-    },
-    {
-      "id": "c8730a398a65",
-      "title": "Meta’s Muse wants to be the voice of your app",
-      "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T18:00:31.000Z",
-      "snippet": "The same model powering Muse's voice interactions is now available to developers."
-    },
-    {
-      "id": "c2548b031d4f",
-      "title": "Claude will now let you trigger tasks and write emails by voice",
-      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T18:00:08.000Z",
-      "snippet": "Claude can also now live translate a conversation with another person."
-    },
-    {
-      "id": "e621cbb3e635",
-      "title": "Mistral 5 Flash",
-      "url": "https://docs.mistral.ai/models/mistral-5-flash",
-      "source": "Hacker News",
-      "date": "2026-12-17T17:56:25.000Z",
-      "snippet": "83 points · 10 comments on HN"
-    },
-    {
-      "id": "20d7738e2d90",
-      "title": "Nvidia’s board told to testify publicly about chip smuggling next year",
-      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T17:42:57.000Z",
-      "snippet": "Exasperated lawmakers want more answers about Nvidia's role in alleged AI chip smuggling to China."
-    },
-    {
-      "id": "7379159793ef",
-      "title": "Global post-election report",
-      "url": "https://openai.com/index/global-post-election-report",
-      "source": "OpenAI",
-      "date": "2026-12-17T17:00:00.000Z",
-      "snippet": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems."
-    },
-    {
-      "id": "fbd471c91c49",
-      "title": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
-      "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T17:00:00.000Z",
-      "snippet": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue."
-    },
-    {
-      "id": "4f282129605c",
-      "title": "Mistral 5 Flash and Nano",
-      "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
-      "source": "Hacker News",
-      "date": "2026-12-17T16:05:10.000Z",
-      "snippet": "309 points · 9 comments on HN"
-    },
-    {
-      "id": "5537250a4071",
-      "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
-      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T15:21:16.000Z",
-      "snippet": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs."
-    },
-    {
-      "id": "883d468a9108",
-      "title": "Goodbye Electron: Native desktop and web on Rune",
-      "url": "https://opencode.ai/changelog/v2.6.0",
-      "source": "Hacker News",
-      "date": "2026-12-17T15:01:06.000Z",
-      "snippet": "1035 points · 627 comments on HN"
-    },
-    {
-      "id": "0fefa541990c",
-      "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
-      "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
-      "source": "The Verge",
-      "date": "2026-12-17T15:00:00.000Z",
-      "snippet": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief advisor of the AI Now Institute, an"
-    },
-    {
-      "id": "837108cf9ff0",
-      "title": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
-      "url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T14:30:22.000Z",
-      "snippet": "Commerce Secretary Howard Lutnick testifies before the Senate Banking Committee on the Nvidia scandal as senators press him on why Commerce delayed blacklisting Megaspeed despite four agencies urging action."
-    },
-    {
-      "id": "4412a47eb9d5",
-      "title": "If AI takes all the jobs, what will people do all day?",
-      "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
-      "source": "Hacker News",
-      "date": "2026-12-17T13:40:46.000Z",
-      "snippet": "182 points · 517 comments on HN"
-    },
-    {
-      "id": "beea060f0914",
-      "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
-      "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
-      "source": "The Verge",
-      "date": "2026-12-17T13:30:00.000Z",
-      "snippet": "Over the past few months, financial institutions including Citibank, Bank of America, and JPMorgan Chase have all warned their customers: If you give an AI agent access to your account, don't come crying to us. As users "
-    },
-    {
-      "id": "82b4cc9627bf",
-      "title": "Open models had a moment this year: Here's what you need to know about them.",
-      "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
-      "source": "Ars Technica",
-      "date": "2026-12-17T12:00:05.000Z",
-      "snippet": "Experts explain why open models don’t work quite like open source software."
-    },
-    {
-      "id": "dac9a60bb29d",
-      "title": "Ask HN: Do you notice any change in the quality of software around you?",
-      "url": "https://news.ycombinator.com/item?id=50934336",
-      "source": "Hacker News",
-      "date": "2026-12-17T11:44:23.000Z",
-      "snippet": "70 points · 112 comments on HN"
-    },
-    {
-      "id": "5305cc29dec7",
-      "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
-      "url": "https://news.ycombinator.com/item?id=50933107",
-      "source": "Hacker News",
-      "date": "2026-12-17T09:18:12.000Z",
-      "snippet": "756 points · 352 comments on HN"
-    },
-    {
-      "id": "1602d01abd2f",
-      "title": "How Higgsfield built a fast-growing business around AI video",
-      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T04:53:24.000Z",
-      "snippet": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors."
-    },
-    {
-      "id": "624cc6e8f081",
-      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T01:09:22.000Z",
-      "snippet": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps."
-    },
-    {
-      "id": "5d5f694a8826",
-      "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-      "source": "TechCrunch",
-      "date": "2026-12-17T00:21:58.000Z",
-      "snippet": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own"
     }
   ]
 }
