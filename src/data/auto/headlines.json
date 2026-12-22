@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T13:04:22.325Z",
+  "updated": "2026-12-22T13:06:28.031Z",
   "count": 80,
   "items": [
     {
@@ -25,8 +25,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T06:05:14.000Z",
       "snippet": "",
-      "points": 915,
-      "comments": 247
+      "points": 920,
+      "comments": 248
     },
     {
       "id": "139e0500aea2",
@@ -35,7 +35,7 @@
       "source": "Hacker News",
       "date": "2026-12-22T02:18:16.000Z",
       "snippet": "",
-      "points": 822,
+      "points": 826,
       "comments": 390
     },
     {
@@ -79,7 +79,7 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 543,
+      "points": 544,
       "comments": 83
     },
     {
@@ -145,7 +145,7 @@
       "source": "Hacker News",
       "date": "2026-12-21T19:52:37.000Z",
       "snippet": "",
-      "points": 824,
+      "points": 825,
       "comments": 254
     },
     {
