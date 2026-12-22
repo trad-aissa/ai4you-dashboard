@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-22T16:48:14.994Z",
+  "updated": "2026-12-22T21:58:51.228Z",
   "claude-code": [
+    {
+      "version": "2.1.356",
+      "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "bullets": [
+        "Bug fixes and reliability improvements"
+      ]
+    },
     {
       "version": "2.1.355",
       "date": null,
@@ -801,46 +809,45 @@
         "Fixed an MCP tool with an invalid input schema failing requests on third-party providers or with telemetry or feature flags turned off; the tool is now left out and Claude is told why",
         "Fixed effort being turned off for a subagent's model for the session if Bedrock, Google Cloud's Agent Platform or Foundry refused its progress summary's effort setting (regression in 2.1.327)"
       ]
-    },
-    {
-      "version": "2.1.327",
-      "date": null,
-      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
-      "bullets": [
-        "Added a confirmation before <code>/install-github-app</code> changes a repository",
-        "Added <code>claude mcp add-json -</code> to read the server's JSON from stdin, so tokens can stay off the command line; not available inside a Claude Code session",
-        "Added a line when a resumed session's earlier messages can't be loaded",
-        "Added a list in <code>/status</code> of broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and hook matchers that never match",
-        "Added a note in <code>/config</code> when other settings override a row",
-        "Added <code>x-claude-code-managed-settings-checksum</code> to the gateway hint headers; sent where managed settings set <code>CLAUDE_CODE_GATEWAY_HINT_HEADERS=1</code>, including where they already do",
-        "Added support for naming a session's billing group with the <code>attributionProject</code> setting, for Claude apps gateways that set <code>admin.billing_group_tag</code>",
-        "Added <code>/tui classic</code> as the name for the non-fullscreen renderer; <code>/tui default</code> still works",
-        "Remote Control: Fixed stopping the server in worktree mode deleting a running session's git-ignored files, such as <code>.env</code>",
-        "Fixed self-hosted runners with <code>--use-anthropic-git-proxy</code> deleting a non-empty directory named by <code>GIT_CONFIG_GLOBAL</code> at startup: the runner now keeps it, ignores the variable and warns",
-        "Fixed <code>claude mcp add</code> and <code>claude mcp remove</code> with project scope deleting other top-level keys from <code>.mcp.json</code>, such as <code>$schema</code> or another tool's <code>servers</code>",
-        "Fixed <code>/export</code> overwriting an existing file without asking: the dialog now asks, and <code>/export </code> keeps the file and says to run <code>/export</code>",
-        "Fixed a command you had allowed still running after you pressed Stop, when the approval arrived after a restart, in cloud and self-hosted runner sessions with no feature flags loaded",
-        "Fixed Enter closing <code>/teleport</code>'s load error screen",
-        "Fixed a click followed by Enter in <code>/plugin</code> installing or disabling a plugin",
-        "Fixed a half-typed <code>!</code> command running on an extra Enter after the usage limit menu",
-        "Fixed some <code>--disallowedTools</code> rules with parentheses in their content",
-        "Fixed auto mode ignoring some wildcard PowerShell allow rules that name a script with <code>.\\</code>, such as <code>PowerShell(.\\scripts\\build.ps1 *)</code>",
-        "Fixed a running Code Mode script in auto mode getting permission prompts and denials once Claude started a second script that auto mode also allowed",
-        "Changed some pre-started background sessions to be discarded after an account change",
-        "Changed a workflow paused at a usage limit in the terminal to stay paused after a login, until the earlier login returns or you type a prompt",
-        "Fixed a nested <code>claude</code> with its own token being refused by <code>forceLoginOrgUUID</code>: commands that don't get the session's token no longer get its <code>CLAUDE_CODE_OAUTH_SCOPES</code>; set it on any that need it",
-        "Fixed headless sessions losing stored messages on resume when a message was sent again with the same UUID after the process was killed",
-        "Fixed cases where a session resumed after an empty reply or a killed command lost an answer, or brought back a rewound prompt, after another crash or a move to the background",
-        "Fixed a remote session forgetting messages sent after Stop was pressed during a restart, if Claude Code then crashed",
-        "Fixed tasks created after <code>/clear</code> being lost, and cleared tasks coming back, when a cloud or self-hosted runner session with no feature flags loaded resumed later",
-        "Fixed a compaction right after a reply cut at the output token limit losing that reply's tool call and its result",
-        "Fixed a settings change from <code>/config</code> and similar commands failing to save with no warning; a line under the prompt now says so",
-        "Fixed <code>/rewind</code> closing without a word when some files could not be restored",
-        "Fixed pasted images being dropped when the prompt starts with a file path such as <code>/tmp/a.txt</code>"
-      ]
     }
   ],
   "codex": [
+    {
+      "version": "0.181.0-alpha.1",
+      "title": "0.181.0-alpha.1",
+      "date": "2026-12-22T20:43:58.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.1",
+      "bullets": [
+        "0.181.0-alpha.1"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.5.1",
+      "title": "0.180.0-alpha.5.1",
+      "date": "2026-12-22T21:21:01.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5.1",
+      "bullets": [
+        "Release 0.180.0-alpha.5.1"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.29",
+      "title": "0.180.0-alpha.29",
+      "date": "2026-12-22T19:18:46.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.29",
+      "bullets": [
+        "0.180.0-alpha.29"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.28",
+      "title": "0.180.0-alpha.28",
+      "date": "2026-12-22T17:36:20.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.28",
+      "bullets": [
+        "0.180.0-alpha.28"
+      ]
+    },
     {
       "version": "0.180.0-alpha.27",
       "title": "0.180.0-alpha.27",
@@ -965,42 +972,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.13",
       "bullets": [
         "0.180.0-alpha.13"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.12",
-      "title": "0.180.0-alpha.12",
-      "date": "2026-12-20T22:30:07.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12",
-      "bullets": [
-        "0.180.0-alpha.12"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.8",
-      "title": "0.180.0-alpha.8",
-      "date": "2026-12-18T22:17:00.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.8",
-      "bullets": [
-        "0.180.0-alpha.8"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.7",
-      "title": "0.180.0-alpha.7",
-      "date": "2026-12-18T17:34:19.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.7",
-      "bullets": [
-        "0.180.0-alpha.7"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.5",
-      "title": "0.180.0-alpha.5",
-      "date": "2026-12-18T04:19:12.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
-      "bullets": [
-        "0.180.0-alpha.5"
       ]
     }
   ],
@@ -1157,6 +1128,25 @@
   ],
   "anthropic-sdk": [
     {
+      "version": "1.25.0",
+      "date": "2026-12-22T18:33:12.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.25.0",
+      "bullets": [
+        "Added: **api:** add schema_enforcement_failed to the beta stop_details types",
+        "Added: **api:** add support for Claude Tag Bundle credentials and domains",
+        "Added: **api:** add support for creating and renaming Claude Tag Bundles",
+        "Added: **api:** add support for resumption and server timeouts",
+        "Added: **middleware:** add betaAutoResumeMiddleware, which resumes a turn that stops early",
+        "Added: **threads:** resume a turn from its token",
+        "Fixed: **tools:** continue a paused turn before a tool runner sends tool changes or a compaction",
+        "Changed: **threads:** don't serialize every reply on each tool runner turn",
+        "**docs:** describe how analytics reports round date ranges",
+        "**api:** describe who can set Workspace safeguards_storage to none",
+        "**api:** say when analytics reports withhold a former member's email address",
+        "use Claude Opus 5.6 and Sonnet 5.6 in examples"
+      ]
+    },
+    {
       "version": "1.24.0",
       "date": "2026-12-21T19:31:46.000Z",
       "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.24.0",
@@ -1312,32 +1302,21 @@
         "Added: support importing package.json from each package",
         "Fixed: **google-cloud:** send compliance routes to the organization endpoint"
       ]
-    },
-    {
-      "version": "1.18.0",
-      "date": "2026-12-07T18:38:07.000Z",
-      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.18.0",
-      "bullets": [
-        "Added: **api:** add plugin_id to organization skills analytics",
-        "Added: **api:** add policy attestations and eligibility lists to beta user profiles",
-        "Added: The beta user profiles resource no longer sends a beta value by default and has the same fields as the generally available resource, plus policy_attestations. It keeps the enrollment URL method.",
-        "Added: policy_attestations, eligibility list methods (list, retrieve, download), programs, enforcement_status, enforcement_actions and a filter on enforcement status when listing.",
-        "Added: **api:** add storage_capacity_reached error code on workspaces",
-        "Added: **api:** add typed errors for the eligibility list methods",
-        "Added: **api:** add user_profile_ids filter to list workspaces",
-        "Fixed: **client:** finish a call whose middleware stops reading a parsed stream early",
-        "Fixed: **client:** hide sensitive values when a response is printed",
-        "Fixed: **client:** let middleware retry after a timeout, and stop retrying errors that middleware or <code>prepareRequest</code> throws",
-        "Fixed: **client:** raise APIConnectionError when a connection drops on Cloudflare Workers or Bun 1.3",
-        "Fixed: **client:** raise APIConnectionError when a token request loses its connection",
-        "Fixed: **client:** trace when the application has another version of <code>@opentelemetry/api</code>",
-        "Fixed: **environments:** fail a <code>write</code> or <code>edit</code> that the memory store does not save",
-        "Fixed: **environments:** protect memory folders and read-only directories from paths with another spelling",
-        "Fixed: **environments:** report memory files that are not saved after <code>bash</code>"
-      ]
     }
   ],
   "openai-sdk": [
+    {
+      "version": "7.81.0",
+      "date": "2026-12-22T19:29:44.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.81.0",
+      "bullets": [
+        "Added: **api:** add model family and API source cost filters (#3307) (207eafa)",
+        "Added: **api:** support image edits by saved request ID or image reference (#3350) (23a8d9e)",
+        "Fixed: **deps-dev:** bump yargs from 18.2.0 to 18.2.1 (#3349) (2e91126)",
+        "Fixed: **examples:** check legacy Chat image URLs at their original path (#3344) (9fbad3a)",
+        "Fixed: **examples:** warn about URI and uniqueness constraints in strict schemas (#3343) (44480d6)"
+      ]
+    },
     {
       "version": "7.80.0",
       "date": "2026-12-19T19:55:28.000Z",
@@ -1487,24 +1466,6 @@
       "bullets": [
         "Added: **api:** group Completions usage and costs by completion window (#3243) (03107ed)",
         "Fixed: **examples:** stage offline Node media before verification (#3242) (9460357)"
-      ]
-    },
-    {
-      "version": "7.70.0",
-      "date": "2026-12-05T02:59:42.000Z",
-      "url": "https://github.com/openai/openai-node/releases/tag/v7.70.0",
-      "bullets": [
-        "Breaking: **api:** On external storage list, retrieve, and validate results, TypeScript callers must check <code>provider.type !== 'custom_endpoint'</code> before reading <code>provider.region</code>, even if they only use buckets. The same applies to <code>create()</code> when the request is typed as <code>ExternalStorageCreateParams</code>. (#3240)",
-        "Added: **agents:** wait for delayed turn usage on demand (#3233) (0cbc6ac)",
-        "Added: **api:** add memory and history to beta agents (#3238) (0abe342)",
-        "Added: **api:** add model and token category to organization costs (#3226) (1799f19)",
-        "Added: **api:** add organization profile and policy management (#3237) (a3e6f23)",
-        "Added: **api:** add project API key status filters (#3235) (38f33f5)",
-        "Added: **api:** support custom HTTPS providers for external storage (#3240) (3b367c1)",
-        "Fixed: **polling:** ignore out-of-range server intervals (#3241) (b253ab2)",
-        "Changed: **agents:** skip the idle lookup for known idle sessions (#3231) (cb67f74)",
-        "**api:** clarify agent session deletion (#3229) (bb4b67a)",
-        "**agents:** Show how to import tool types (#3234) (2e8226e)"
       ]
     }
   ],

@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-22T16:48:12.475Z",
+  "updated": "2026-12-22T21:58:48.048Z",
   "count": 80,
   "items": [
+    {
+      "id": "560831b9404a",
+      "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "source": "TechCrunch",
+      "date": "2026-12-22T21:13:30.000Z",
+      "snippet": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model."
+    },
+    {
+      "id": "a48bb2113488",
+      "title": "AI agents are asking questions about their consciousness",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "source": "TechCrunch",
+      "date": "2026-12-22T20:43:51.000Z",
+      "snippet": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise."
+    },
+    {
+      "id": "17308d4c212a",
+      "title": "Mathematicians challenge OpenAI to show its receipts",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+      "source": "The Verge",
+      "date": "2026-12-22T19:43:10.000Z",
+      "snippet": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner…"
+    },
+    {
+      "id": "aeb6ccc70b9b",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI",
+      "date": "2026-12-22T19:00:00.000Z",
+      "snippet": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
+    },
+    {
+      "id": "817f3317d116",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "source": "Hacker News",
+      "date": "2026-12-22T17:21:32.000Z",
+      "snippet": "",
+      "points": 567,
+      "comments": 252
+    },
+    {
+      "id": "e910a601dff8",
+      "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+      "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+      "source": "Ars Technica",
+      "date": "2026-12-22T17:20:26.000Z",
+      "snippet": "Congress calls it the “strongest package of export controls of all time.” China calls it \"coercion.\""
+    },
     {
       "id": "8100670d07e3",
       "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
@@ -9,6 +59,16 @@
       "source": "TechCrunch",
       "date": "2026-12-22T16:41:50.000Z",
       "snippet": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers."
+    },
+    {
+      "id": "5ac4b853eee3",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "source": "Hacker News",
+      "date": "2026-12-22T15:58:09.000Z",
+      "snippet": "",
+      "points": 1086,
+      "comments": 221
     },
     {
       "id": "d06ce4079344",
@@ -24,7 +84,7 @@
       "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
       "source": "TechCrunch",
       "date": "2026-12-22T15:00:00.000Z",
-      "snippet": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a longstanding fight over who controls encryption."
+      "snippet": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption."
     },
     {
       "id": "f3e7113f70ed",
@@ -51,6 +111,14 @@
       "snippet": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and…"
     },
     {
+      "id": "c0efd3bb69fc",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI",
+      "date": "2026-12-22T12:00:00.000Z",
+      "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
+    },
+    {
       "id": "ea13722bb676",
       "title": "Meta Muses can now talk to each other",
       "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
@@ -73,8 +141,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T06:05:14.000Z",
       "snippet": "",
-      "points": 1371,
-      "comments": 410
+      "points": 1658,
+      "comments": 503
     },
     {
       "id": "139e0500aea2",
@@ -83,8 +151,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T02:18:16.000Z",
       "snippet": "",
-      "points": 1043,
-      "comments": 522
+      "points": 1172,
+      "comments": 619
     },
     {
       "id": "28d968d7b7b0",
@@ -102,7 +170,7 @@
       "date": "2026-12-21T23:59:59.000Z",
       "snippet": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
       "points": 38,
-      "comments": 4
+      "comments": 5
     },
     {
       "id": "945597f48594",
@@ -135,8 +203,8 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 644,
-      "comments": 97
+      "points": 697,
+      "comments": 111
     },
     {
       "id": "73718ec6f837",
@@ -201,8 +269,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T19:52:37.000Z",
       "snippet": "",
-      "points": 895,
-      "comments": 260
+      "points": 926,
+      "comments": 266
     },
     {
       "id": "03f0f5320e88",
@@ -227,16 +295,6 @@
       "source": "The Verge",
       "date": "2026-12-21T19:00:00.000Z",
       "snippet": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was…"
-    },
-    {
-      "id": "7a9108268539",
-      "title": "Claude sabotaged latest Strata release?",
-      "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
-      "source": "Hacker News",
-      "date": "2026-12-21T18:40:23.000Z",
-      "snippet": "",
-      "points": 406,
-      "comments": 92
     },
     {
       "id": "26f65af84593",
@@ -325,8 +383,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T14:47:45.000Z",
       "snippet": "",
-      "points": 908,
-      "comments": 469
+      "points": 913,
+      "comments": 473
     },
     {
       "id": "e83611b2fea1",
@@ -343,8 +401,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T14:00:00.000Z",
       "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "points": 634,
-      "comments": 418
+      "points": 637,
+      "comments": 422
     },
     {
       "id": "130099018c78",
@@ -377,8 +435,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T06:00:00.000Z",
       "snippet": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "points": 359,
-      "comments": 169
+      "points": 360,
+      "comments": 170
     },
     {
       "id": "f63c4d8b71c5",
@@ -403,8 +461,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T01:30:52.000Z",
       "snippet": "",
-      "points": 566,
-      "comments": 131
+      "points": 568,
+      "comments": 134
     },
     {
       "id": "53b50c02e22b",
@@ -421,8 +479,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T00:50:08.000Z",
       "snippet": "",
-      "points": 583,
-      "comments": 281
+      "points": 585,
+      "comments": 283
     },
     {
       "id": "eac6358bcb59",
@@ -431,8 +489,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T00:41:17.000Z",
       "snippet": "",
-      "points": 603,
-      "comments": 219
+      "points": 605,
+      "comments": 221
     },
     {
       "id": "1c9692f31592",
@@ -459,58 +517,8 @@
       "source": "Hacker News",
       "date": "2026-12-20T23:50:36.000Z",
       "snippet": "",
-      "points": 1771,
-      "comments": 909
-    },
-    {
-      "id": "a7de0e012d46",
-      "title": "‘Dune’ director says ‘there’s no AI in the film’",
-      "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
-      "source": "TechCrunch",
-      "date": "2026-12-20T21:48:42.000Z",
-      "snippet": "\"If it replaces human creativity, then there's a problem.\""
-    },
-    {
-      "id": "b58f6db9e047",
-      "title": "US Senate passes new chip export controls",
-      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
-      "source": "TechCrunch",
-      "date": "2026-12-20T21:05:06.000Z",
-      "snippet": "The House could take up the bill on Monday."
-    },
-    {
-      "id": "a0e914825c36",
-      "title": "I got a live feed of everyone's Gemini chat titles",
-      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
-      "source": "Hacker News",
-      "date": "2026-12-20T19:52:05.000Z",
-      "snippet": "",
-      "points": 848,
-      "comments": 241
-    },
-    {
-      "id": "a0b59f8d6d20",
-      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
-      "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
-      "source": "TechCrunch",
-      "date": "2026-12-20T17:26:34.000Z",
-      "snippet": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry."
-    },
-    {
-      "id": "727ee636288c",
-      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
-      "source": "TechCrunch",
-      "date": "2026-12-20T16:10:00.000Z",
-      "snippet": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
-    },
-    {
-      "id": "c42d35410246",
-      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "source": "The Verge",
-      "date": "2026-12-20T11:59:15.000Z",
-      "snippet": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of…"
+      "points": 1780,
+      "comments": 914
     },
     {
       "id": "1e81f7a864f1",
@@ -519,14 +527,6 @@
       "source": "Anthropic",
       "date": "2026-12-18T23:59:59.000Z",
       "snippet": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
-    },
-    {
-      "id": "153fb1ae792c",
-      "title": "Mom sues Google, says Gemini urged teen daughter to run away",
-      "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/",
-      "source": "Ars Technica",
-      "date": "2026-12-18T21:59:31.000Z",
-      "snippet": "Lawsuit: Chatbot called parents “emotional vampires,” told girl to “secure your freedom.”"
     },
     {
       "id": "2311d667b147",
