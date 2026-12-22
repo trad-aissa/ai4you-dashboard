@@ -210,8 +210,12 @@ The README's "Where things live" section is updated to match.
 ### Writing
 
 - The first run after 05:00 UTC writes the brief if the day has none.
-- Claude picks 3 to 5 stories. Each gets a title (90 characters at most), a summary (45 words) and
-  "why it matters" (30 words).
+- Claude picks 3 to 5 stories, at most two about the same company. The owner added this limit on
+  2026-12-22, after the first live brief had three stories about Anthropic. Claude identifies the
+  companies each story covers, including in third-party reporting. Code also counts known company
+  blogs and names in headlines, groups Google's two blogs together and checks the limit again after
+  rewrites. Each story gets a title (90 characters at most), a summary (45 words) and "why it matters"
+  (30 words).
 - **A company's claim about itself is written as its claim:** "OpenAI says …". Scores a company
   measured on its own product are described that way. This keeps the site's editorial standard 4.
 - Links, source names and dates come from our data, never from Claude.
@@ -220,16 +224,21 @@ The README's "Where things live" section is updated to match.
 
 ### Checks before publishing
 
-Any one of these drops the story:
+Any one of these stops the story:
 
-1. It has a number that isn't in the source.
+1. It has a number that isn't in the source or omits a reasoning effort setting tied to a percentage.
 2. It copies 12 or more words in a row.
 3. It contains a web address or runs over its length limit.
 4. A second Claude call, which sees only the source and the finished text, finds a statement the
    source doesn't support, or a company's claim stated as plain fact. "Why it matters" may give a
    view but no new facts.
 
-If fewer than 3 stories survive, or Claude refuses, stops early or errors, there is no brief and
+A stopped story gets one second chance (also the owner's decision of 2026-12-22): Claude rewrites it
+from the source and the problem found, and the rewrite must pass all four checks, or the story is
+dropped. A rewrite can't bring another story. If the rewrite itself fails with an error, the brief
+goes out without that story, as long as 3 are left.
+
+If fewer than 3 stories survive, or the initial writing or checking call fails, there is no brief and
 "Most discussed" leads the page. A problem with the brief never blocks the headlines.
 
 A failed try repeats on the next run, up to 3 tries a day. Every try is saved in `brief-log.json`,
@@ -249,8 +258,8 @@ reset every hour and keep spending.
 
 ### Cost
 
-Measured on four real days: $0.37 for a normal day, $0.03 for a quiet one, so about $9 to $11 a month
-with repeats. A normal day reads about 64,000 tokens and writes 2,100. The monthly limit in the
+The four sample days averaged $0.33 per normal attempt and $0.03 for the quiet one. A normal attempt
+read about 73,000 tokens and wrote 2,200. Allow roughly $9 to $11 a month with repeats. The monthly limit in the
 Claude Console is set from that, at about twice the measured month. `brief-log.json` records the cost
 of every try.
 

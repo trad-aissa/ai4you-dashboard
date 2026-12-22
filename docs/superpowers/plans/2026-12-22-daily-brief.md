@@ -404,3 +404,19 @@ Steps 1 and 6 spend money. Steps 4 to 6 change things outside this computer. Eac
 - [ ] **Step 4: Review and pull request.** One fresh reviewer reads the whole branch. Fix what matters. Push, open the pull request, wait for GitHub's checks.
 - [ ] **Step 5: Go live.** The owner creates a key in the Claude Console in its own workspace, with a monthly limit of about twice the measured month, and pastes it into the private card. It becomes the GitHub secret `ANTHROPIC_API_KEY`. Merge.
 - [ ] **Step 6: Start the job by hand and check the live site.** The front page and `/brief/<day>` show the brief, `brief-log.json` has one `written` try with its cost, and a second run that day makes no Claude call.
+
+---
+
+### Task 8: At most two stories per company, and one second chance
+
+Added on 2026-12-22, after the first live brief: the owner chose "Limit + second chance".
+
+**Files:** Modify `scripts/brief.mjs`, `tests/brief.test.mjs`, `tests/write-brief.test.mjs`, `README.md`, the spec.
+
+**Interfaces:**
+- Produces: `attempt.rewritten`, a list of `{ url, reason }` beside `dropped`. `writeBrief` keeps its signature and makes up to 4 calls: write, check, rewrite what failed, check the rewrites.
+
+- [x] **Step 1: Write the failing tests:** the limit with Google's two blogs; a rewrite keeps its story's place; no third chance; our own checks read rewrites too; a rewrite can't bring or change another story; a failed rewrite costs no brief that is good without it.
+- [x] **Step 2: Build it**, then break it on purpose: every break must fail a test.
+- [x] **Step 3: Test it on the four sample days.** The first version counted publishers and missed a benchmark condition. After fixing both, the four-day retest saved one of three rejected drafts. With revised correction instructions, replaying the same drafts and initial verdicts with fresh rewrites and checks saved all three. The final samples contained 0, 5, 5 and 5 stories. All published stories were checked against the source text, no company appeared more than twice per day, and each normal day cost under $0.50.
+- [ ] **Step 4: Marks met:** pull request, GitHub's checks, merge. A mark missed: back to the owner, nothing merged.

@@ -18,11 +18,11 @@ const page = (name) => ({ body: `<nav>Menu</nav><main><p>${long(name)}</p></main
 const story = (name) => ({ title: `Old ${name}`, summary: 'S', why: 'W', source: 'OpenAI', url: `https://example.org/${name}`, date: '2026-12-20T10:00:00.000Z' });
 const brief = (day, name, more = {}) => JSON.stringify({ day, written: `${day}T05:17:00.000Z`, stories: [story(name)], ...more });
 
-const written = { json: { stories: [1, 2, 3].map((post) => ({ post, title: `Story ${'abc'[post - 1]}`, summary: 'A summary.', why: 'A reason.' })) } };
+const written = { json: { stories: [1, 2, 3].map((post) => ({ post, companies: [], title: `Story ${'abc'[post - 1]}`, summary: 'A summary.', why: 'A reason.' })) } };
 const checked = { json: { checks: [1, 2, 3].map((post) => ({ post, verdict: 'ok', reason: '' })) } };
 
 const threePosts = {
-  items: ['a', 'b', 'c'].map((name) => item('OpenAI', name)),
+  items: [item('OpenAI', 'a'), item('Google AI', 'b'), item('Anthropic', 'c')],
   pages: Object.fromEntries(['a', 'b', 'c'].map((name) => [`https://example.org/${name}`, page(name)])),
 };
 
