@@ -184,11 +184,14 @@ try {
               return r.width > 1 && r.height > 1 && !el.closest('.visually-hidden') && !scrollsSideways(el)
                 && (r.left < 16 || r.right > innerWidth - 16);
             }).map((el) => `${el.tagName} "${el.textContent.trim().slice(0, 30)}"`);
-            const toTop = document.getElementById('to-top');
+            const [header, brand, theme] = ['.masthead', '.masthead .brand', '.masthead .theme-switch'].map((selector) => document.querySelector(selector)?.getBoundingClientRect());
             return {
+              headerHeight: header?.height ?? 0,
+              themeBesideLogo: !brand || !theme || (theme.top < brand.bottom && theme.bottom > brand.top),
               overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
               atEdge,
-              toTopShown: !!toTop && getComputedStyle(toTop).display !== 'none',
+              shownThoughHidden: [...document.querySelectorAll('[hidden]')].filter((el) => getComputedStyle(el).display !== 'none')
+                .map((el) => `${el.tagName} "${(el.textContent.trim() || el.ariaLabel || el.id).slice(0, 30)}"`),
               brokenImages: [...document.images]
                 .filter((image) => image.complete && image.naturalWidth === 0)
                 .map((image) => image.currentSrc || image.src),
@@ -197,7 +200,9 @@ try {
           });
           if (layout.overflow > 1) errors.push(`horizontal overflow: ${layout.overflow}px`);
           if (layout.atEdge.length) errors.push(`touches the screen edge: ${layout.atEdge.length} (${layout.atEdge[0]})`);
-          if (layout.toTopShown) errors.push('back-to-top shows before scrolling');
+          for (const el of layout.shownThoughHidden) errors.push(`marked hidden but showing: ${el}`);
+          if (viewport.name === 'desktop' && layout.headerHeight > 64) errors.push(`header is ${layout.headerHeight}px tall, not one row`);
+          if (!layout.themeBesideLogo) errors.push('theme buttons are not beside the logo');
           for (const src of layout.brokenImages) errors.push(`broken image: ${src}`);
 
           const axe = await new AxeBuilder({ page }).analyze();

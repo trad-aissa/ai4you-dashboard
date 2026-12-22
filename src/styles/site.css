@@ -97,7 +97,10 @@
 .theme-switch svg path, .theme-switch svg circle, .theme-switch svg line { stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Without this, any class that sets display brings a hidden element back. */
+[hidden] { display: none !important; }
+/* The padding keeps a linked heading out from under the sticky header. */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--canvas);
@@ -139,10 +142,7 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 60;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
-.masthead .top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 0 12px;
-}
+.masthead .wrap { display: flex; align-items: center; gap: 8px 24px; padding-block: 10px; }
 .masthead .brand {
   font-family: var(--display);
   font-size: 30px; line-height: 1; letter-spacing: -0.015em;
@@ -154,15 +154,10 @@ a { color: inherit; }
 .brand-mark .bm-line { stroke: var(--canvas); }
 .brand-mark .bm-dot { fill: var(--pale-green-fg); }
 .brand-text em { font-style: italic; color: var(--muted); }
-.masthead .meta {
-  font-family: var(--mono); font-size: 11px; color: var(--muted);
-  letter-spacing: 0.08em; text-transform: uppercase;
-  text-align: right;
-}
-.masthead nav { display: flex; align-items: center; gap: 2px; padding: 0 0 10px; flex-wrap: wrap; }
+.masthead nav { display: flex; align-items: center; gap: 2px; }
 .masthead nav a {
   font: 500 13px/1 var(--sans);
-  color: var(--ink); text-decoration: none;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
   padding: 8px 12px; border-radius: 6px;
   transition: background 160ms ease, color 160ms ease;
 }
@@ -777,7 +772,6 @@ body { padding-bottom: 72px; }
   transition: transform 180ms cubic-bezier(0.16,1,0.3,1), opacity 180ms ease;
   opacity: 0.92;
 }
-.to-top[hidden] { display: none; }
 .to-top:hover { transform: translateY(-2px); opacity: 1; }
 .to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .to-top svg { width: 16px; height: 16px; }
@@ -799,6 +793,10 @@ body { padding-bottom: 72px; }
   .lead-grid { grid-template-columns: 1fr; gap: 32px; }
   .tool-cards { grid-template-columns: 1fr 1fr; }
   footer .cols { grid-template-columns: 1fr 1fr; }
+  /* Two rows: logo and theme buttons, then the menu. */
+  html { scroll-padding-top: 124px; }
+  .masthead .wrap { flex-wrap: wrap; }
+  .masthead nav { order: 1; width: 100%; }
 }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 40px); }
@@ -810,18 +808,18 @@ body { padding-bottom: 72px; }
   footer .cols { grid-template-columns: 1fr; gap: 28px; }
   /* The sticky masthead cost 187px here — 22% of a 390x844 phone, on every
      scroll. Static and compact hands that back to the story. */
+  html { scroll-padding-top: 16px; }
   .masthead { position: static; }
-  .masthead .top { align-items: center; gap: 12px; padding: 12px 0 10px; }
-  .masthead .meta { display: none; }  /* date and tagline both repeat below the fold */
+  /* Small enough to share a row with the theme buttons on a 360px phone. */
+  .masthead .wrap { column-gap: 10px; }
+  .masthead .brand { font-size: 24px; gap: 8px; }
+  .brand-mark { width: 26px; height: 26px; }
   .masthead nav {
-    flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px;
-    scrollbar-width: none;
+    overflow-x: auto; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   }
   .masthead nav::-webkit-scrollbar { display: none; }
-  .masthead nav a { white-space: nowrap; }
-  .masthead .theme-switch { margin-left: 8px; flex: none; }
   .briefs-inner { flex-direction: column; gap: 0; }
   .briefs .briefs-label { border-right: none; border-bottom: 1px solid var(--hairline); padding: 12px 0; margin-right: 0; }
   .briefs-track { padding-bottom: 12px; }
