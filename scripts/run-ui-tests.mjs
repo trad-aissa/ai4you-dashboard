@@ -4,9 +4,9 @@ import { createServer } from 'node:http';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 
-const PAGES = ['/', '/news', '/tools', '/learn', '/changelog', '/news/august-2026-model-scorecard', '/about', '/terms', '/best-writing-tools', '/admin'];
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
+  { name: 'tablet', width: 820, height: 1180 },
   { name: 'mobile', width: 390, height: 844 },
 ];
 const MIME = {
@@ -89,6 +89,14 @@ async function mapConcurrent(items, limit, worker) {
   return results;
 }
 
+/** Every public page, straight from the site's own sitemap, plus /admin, which the sitemap leaves out. */
+async function listPages(base) {
+  const response = await fetch(`${base}/sitemap-0.xml`);
+  const pages = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  if (!pages.length) throw new Error(`no pages in ${base}/sitemap-0.xml (HTTP ${response.status})`);
+  return [...pages, '/admin'];
+}
+
 async function requestLink(url, method) {
   const response = await fetch(url, {
     method,
@@ -139,14 +147,18 @@ let browser;
 const failures = [];
 const pageResults = [];
 const discoveredLinks = new Set();
+let totalPageChecks = 0;
 
 try {
+  const pages = await listPages(BASE);
+  totalPageChecks = pages.length * VIEWPORTS.length;
   browser = await chromium.launch();
 
-  for (const viewport of VIEWPORTS) {
-    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+  await Promise.all(VIEWPORTS.map(async (viewport) => {
+    // Without the fade-in, axe sees the whole page instead of only what has scrolled into view.
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
     try {
-      for (const path of PAGES) {
+      await mapConcurrent(pages, 2, async (path) => {
         const page = await context.newPage();
         const errors = [];
         try {
@@ -161,14 +173,31 @@ try {
           const response = await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' }).catch(() => null);
           if (!response || response.status() >= 400) errors.push(`HTTP ${response?.status() ?? 'no response'}`);
 
-          const layout = await page.evaluate(() => ({
-            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-            brokenImages: [...document.images]
-              .filter((image) => image.complete && image.naturalWidth === 0)
-              .map((image) => image.currentSrc || image.src),
-            links: [...document.querySelectorAll('a[href]')].map((anchor) => anchor.getAttribute('href')),
-          }));
+          const layout = await page.evaluate(() => {
+            // Text inside a box that scrolls sideways (tables, code) may leave the screen.
+            const scrollsSideways = (el) => {
+              for (let p = el.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true;
+              return false;
+            };
+            const atEdge = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, input, button)')].filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 1 && r.height > 1 && !el.closest('.visually-hidden') && !scrollsSideways(el)
+                && (r.left < 16 || r.right > innerWidth - 16);
+            }).map((el) => `${el.tagName} "${el.textContent.trim().slice(0, 30)}"`);
+            const toTop = document.getElementById('to-top');
+            return {
+              overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              atEdge,
+              toTopShown: !!toTop && getComputedStyle(toTop).display !== 'none',
+              brokenImages: [...document.images]
+                .filter((image) => image.complete && image.naturalWidth === 0)
+                .map((image) => image.currentSrc || image.src),
+              links: [...document.querySelectorAll('a[href]')].map((anchor) => anchor.getAttribute('href')),
+            };
+          });
           if (layout.overflow > 1) errors.push(`horizontal overflow: ${layout.overflow}px`);
+          if (layout.atEdge.length) errors.push(`touches the screen edge: ${layout.atEdge.length} (${layout.atEdge[0]})`);
+          if (layout.toTopShown) errors.push('back-to-top shows before scrolling');
           for (const src of layout.brokenImages) errors.push(`broken image: ${src}`);
 
           const axe = await new AxeBuilder({ page }).analyze();
@@ -197,11 +226,11 @@ try {
         } finally {
           await page.close();
         }
-      }
+      });
     } finally {
       await context.close();
     }
-  }
+  }));
 
   const internalLinks = [...discoveredLinks].filter((url) => new URL(url).origin === baseOrigin).sort();
   const externalLinks = [...discoveredLinks].filter((url) => new URL(url).origin !== baseOrigin).sort();
@@ -240,7 +269,6 @@ try {
   if (local) await local.close();
 }
 
-const totalPageChecks = PAGES.length * VIEWPORTS.length;
 console.log(`\n${totalPageChecks - pageResults.filter((result) => result.errors.length).length}/${totalPageChecks} page/viewport checks passed`);
 console.log(failures.length ? `${failures.length} total failure(s)` : 'All UI, accessibility, and link audits passed');
 process.exitCode = failures.length ? 1 : 0;

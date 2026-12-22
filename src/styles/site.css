@@ -126,7 +126,8 @@ a { color: inherit; }
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+/* The side space comes from the width, so a section's own padding can't erase it. */
+.wrap { width: min(1104px, 100% - 56px); margin-inline: auto; }
 .wrap--narrow { max-width: 760px; }
 
 ::selection { background: var(--pale-yellow-bg); }
@@ -158,7 +159,7 @@ a { color: inherit; }
   letter-spacing: 0.08em; text-transform: uppercase;
   text-align: right;
 }
-.masthead nav { display: flex; gap: 2px; padding: 0 0 10px; flex-wrap: wrap; }
+.masthead nav { display: flex; align-items: center; gap: 2px; padding: 0 0 10px; flex-wrap: wrap; }
 .masthead nav a {
   font: 500 13px/1 var(--sans);
   color: var(--ink); text-decoration: none;
@@ -401,12 +402,12 @@ a { color: inherit; }
 .feed { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--hairline); }
 .feed-card { border-bottom: 1px solid var(--hairline); padding: 22px 28px 22px 0; }
 .feed-card:nth-child(even) { border-left: 1px solid var(--hairline); padding-left: 28px; }
-.feed-card .card-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.card-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
 .feed-card h3 { font: 600 16.5px/1.35 var(--sans); letter-spacing: -0.012em; margin: 0 0 6px; }
 .feed-card h3 a { text-decoration: none; }
 .feed-card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .feed-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
-.feed-card .card-date { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing:0.04em; }
+.card-date { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing:0.04em; }
 
 .feed-status {
   grid-column: 1 / -1; padding: 40px 20px; text-align: center;
@@ -776,6 +777,7 @@ body { padding-bottom: 72px; }
   transition: transform 180ms cubic-bezier(0.16,1,0.3,1), opacity 180ms ease;
   opacity: 0.92;
 }
+.to-top[hidden] { display: none; }
 .to-top:hover { transform: translateY(-2px); opacity: 1; }
 .to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .to-top svg { width: 16px; height: 16px; }
@@ -799,7 +801,7 @@ body { padding-bottom: 72px; }
   footer .cols { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
-  .wrap { padding: 0 20px; }
+  .wrap { width: calc(100% - 40px); }
   .feed { grid-template-columns: 1fr; }
   .feed-card:nth-child(even) { border-left: none; padding-left: 0; }
   .feed-card { padding-right: 0; }
