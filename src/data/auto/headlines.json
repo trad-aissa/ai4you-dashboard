@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-22T08:30:11.733Z",
+  "updated": "2026-12-22T13:04:22.325Z",
   "count": 80,
   "items": [
+    {
+      "id": "ea13722bb676",
+      "title": "Meta Muses can now talk to each other",
+      "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+      "source": "The Verge",
+      "date": "2026-12-22T10:41:22.000Z",
+      "snippet": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and…"
+    },
+    {
+      "id": "454545459dca",
+      "title": "AI in science: 5 existential questions, answered",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "source": "MIT Technology Review",
+      "date": "2026-12-22T10:00:00.000Z",
+      "snippet": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts…"
+    },
+    {
+      "id": "c20d3e997716",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "source": "Hacker News",
+      "date": "2026-12-22T06:05:14.000Z",
+      "snippet": "",
+      "points": 915,
+      "comments": 247
+    },
     {
       "id": "139e0500aea2",
       "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
@@ -9,8 +35,18 @@
       "source": "Hacker News",
       "date": "2026-12-22T02:18:16.000Z",
       "snippet": "",
-      "points": 560,
-      "comments": 211
+      "points": 822,
+      "comments": 390
+    },
+    {
+      "id": "ab58cf1a1316",
+      "title": "Updating Claude’s constitution",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "source": "Anthropic",
+      "date": "2026-12-21T23:59:59.000Z",
+      "snippet": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
+      "points": 37,
+      "comments": 3
     },
     {
       "id": "945597f48594",
@@ -29,16 +65,6 @@
       "snippet": "We’re publishing two technical reports on our process for alignment. One provides an overview of our alignment training methods, and the other describes our alignment evaluations."
     },
     {
-      "id": "ab58cf1a1316",
-      "title": "Updating Claude’s constitution",
-      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-      "source": "Anthropic",
-      "date": "2026-12-21T23:59:59.000Z",
-      "snippet": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-      "points": 34,
-      "comments": 3
-    },
-    {
       "id": "02568edd5c6a",
       "title": "Piloting a speed limit on AI self-improvement",
       "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
@@ -53,8 +79,8 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 390,
-      "comments": 65
+      "points": 543,
+      "comments": 83
     },
     {
       "id": "73718ec6f837",
@@ -119,8 +145,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T19:52:37.000Z",
       "snippet": "",
-      "points": 687,
-      "comments": 245
+      "points": 824,
+      "comments": 254
     },
     {
       "id": "03f0f5320e88",
@@ -153,8 +179,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T18:40:23.000Z",
       "snippet": "",
-      "points": 403,
-      "comments": 89
+      "points": 405,
+      "comments": 92
     },
     {
       "id": "26f65af84593",
@@ -243,8 +269,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T14:47:45.000Z",
       "snippet": "",
-      "points": 887,
-      "comments": 461
+      "points": 900,
+      "comments": 468
     },
     {
       "id": "e83611b2fea1",
@@ -261,8 +287,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T14:00:00.000Z",
       "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "points": 622,
-      "comments": 407
+      "points": 628,
+      "comments": 416
     },
     {
       "id": "130099018c78",
@@ -295,8 +321,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T06:00:00.000Z",
       "snippet": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "points": 356,
-      "comments": 166
+      "points": 358,
+      "comments": 169
     },
     {
       "id": "f63c4d8b71c5",
@@ -321,8 +347,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T01:30:52.000Z",
       "snippet": "",
-      "points": 565,
-      "comments": 130
+      "points": 566,
+      "comments": 131
     },
     {
       "id": "53b50c02e22b",
@@ -339,8 +365,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T00:50:08.000Z",
       "snippet": "",
-      "points": 578,
-      "comments": 276
+      "points": 580,
+      "comments": 280
     },
     {
       "id": "eac6358bcb59",
@@ -367,7 +393,7 @@
       "source": "OpenAI",
       "date": "2026-12-21T00:00:00.000Z",
       "snippet": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "points": 25,
+      "points": 26,
       "comments": 0
     },
     {
@@ -377,8 +403,8 @@
       "source": "Hacker News",
       "date": "2026-12-20T23:50:36.000Z",
       "snippet": "",
-      "points": 1734,
-      "comments": 903
+      "points": 1754,
+      "comments": 908
     },
     {
       "id": "a7de0e012d46",
@@ -421,16 +447,6 @@
       "source": "TechCrunch",
       "date": "2026-12-20T16:10:00.000Z",
       "snippet": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
-    },
-    {
-      "id": "293a93e68933",
-      "title": "Block Anthropic traffic from your websites",
-      "url": "https://github.com/LEXUGE/robotic",
-      "source": "Hacker News",
-      "date": "2026-12-20T12:37:23.000Z",
-      "snippet": "",
-      "points": 1640,
-      "comments": 653
     },
     {
       "id": "c42d35410246",
@@ -495,14 +511,6 @@
       "source": "TechCrunch",
       "date": "2026-12-18T23:43:27.000Z",
       "snippet": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him."
-    },
-    {
-      "id": "2fe628f83eba",
-      "title": "ChatGPT’s Skydive voice control is now on Windows",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
-      "source": "The Verge",
-      "date": "2026-12-18T23:04:08.000Z",
-      "snippet": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive "
     },
     {
       "id": "153fb1ae792c",
@@ -615,14 +623,6 @@
       "source": "MIT Technology Review",
       "date": "2026-12-16T13:30:00.000Z",
       "snippet": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders are reassessing that…"
-    },
-    {
-      "id": "466db88afb32",
-      "title": "Making data security an advantage in the AI era",
-      "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
-      "source": "MIT Technology Review",
-      "date": "2026-12-16T13:00:00.000Z",
-      "snippet": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming…"
     },
     {
       "id": "003613e8777d",
