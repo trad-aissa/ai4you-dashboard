@@ -1,7 +1,23 @@
 {
-  "updated": "2026-12-22T15:02:26.577Z",
+  "updated": "2026-12-22T16:48:12.475Z",
   "count": 80,
   "items": [
+    {
+      "id": "8100670d07e3",
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "source": "TechCrunch",
+      "date": "2026-12-22T16:41:50.000Z",
+      "snippet": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers."
+    },
+    {
+      "id": "d06ce4079344",
+      "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+      "source": "TechCrunch",
+      "date": "2026-12-22T15:45:15.000Z",
+      "snippet": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family."
+    },
     {
       "id": "bb5b5535dff8",
       "title": "Are we in the middle of the next crypto war?",
@@ -57,8 +73,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T06:05:14.000Z",
       "snippet": "",
-      "points": 1184,
-      "comments": 330
+      "points": 1371,
+      "comments": 410
     },
     {
       "id": "139e0500aea2",
@@ -67,8 +83,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T02:18:16.000Z",
       "snippet": "",
-      "points": 944,
-      "comments": 456
+      "points": 1043,
+      "comments": 522
     },
     {
       "id": "28d968d7b7b0",
@@ -85,8 +101,8 @@
       "source": "Anthropic",
       "date": "2026-12-21T23:59:59.000Z",
       "snippet": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-      "points": 37,
-      "comments": 3
+      "points": 38,
+      "comments": 4
     },
     {
       "id": "945597f48594",
@@ -119,8 +135,8 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 596,
-      "comments": 94
+      "points": 644,
+      "comments": 97
     },
     {
       "id": "73718ec6f837",
@@ -185,8 +201,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T19:52:37.000Z",
       "snippet": "",
-      "points": 857,
-      "comments": 256
+      "points": 895,
+      "comments": 260
     },
     {
       "id": "03f0f5320e88",
@@ -309,7 +325,7 @@
       "source": "Hacker News",
       "date": "2026-12-21T14:47:45.000Z",
       "snippet": "",
-      "points": 902,
+      "points": 908,
       "comments": 469
     },
     {
@@ -327,8 +343,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T14:00:00.000Z",
       "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "points": 631,
-      "comments": 417
+      "points": 634,
+      "comments": 418
     },
     {
       "id": "130099018c78",
@@ -361,7 +377,7 @@
       "source": "OpenAI",
       "date": "2026-12-21T06:00:00.000Z",
       "snippet": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "points": 358,
+      "points": 359,
       "comments": 169
     },
     {
@@ -405,7 +421,7 @@
       "source": "Hacker News",
       "date": "2026-12-21T00:50:08.000Z",
       "snippet": "",
-      "points": 580,
+      "points": 583,
       "comments": 281
     },
     {
@@ -415,8 +431,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T00:41:17.000Z",
       "snippet": "",
-      "points": 600,
-      "comments": 218
+      "points": 603,
+      "comments": 219
     },
     {
       "id": "1c9692f31592",
@@ -433,7 +449,7 @@
       "source": "OpenAI",
       "date": "2026-12-21T00:00:00.000Z",
       "snippet": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "points": 26,
+      "points": 27,
       "comments": 0
     },
     {
@@ -443,8 +459,8 @@
       "source": "Hacker News",
       "date": "2026-12-20T23:50:36.000Z",
       "snippet": "",
-      "points": 1760,
-      "comments": 908
+      "points": 1771,
+      "comments": 909
     },
     {
       "id": "a7de0e012d46",
@@ -469,7 +485,7 @@
       "source": "Hacker News",
       "date": "2026-12-20T19:52:05.000Z",
       "snippet": "",
-      "points": 847,
+      "points": 848,
       "comments": 241
     },
     {
@@ -495,22 +511,6 @@
       "source": "The Verge",
       "date": "2026-12-20T11:59:15.000Z",
       "snippet": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of…"
-    },
-    {
-      "id": "ec58ed4a7e9c",
-      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "source": "TechCrunch",
-      "date": "2026-12-19T20:43:28.000Z",
-      "snippet": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”"
-    },
-    {
-      "id": "a064e7997338",
-      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-      "source": "TechCrunch",
-      "date": "2026-12-19T20:05:57.000Z",
-      "snippet": "Anthropic said, \"We expect this approach to be unpopular.\""
     },
     {
       "id": "1e81f7a864f1",
