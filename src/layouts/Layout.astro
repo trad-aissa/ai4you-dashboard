@@ -32,8 +32,8 @@ const { title, description, path, image, type, publishedTime, breadcrumbs } = As
 
 const menu = [['Today', '/'], ['Headlines', '/news'], ['Tools', '/tools'], ['Learn', '/learn'], ['Updates', '/changelog'], ['Deep dives', '/stories'], ['About', '/about']];
 const here = Astro.url.pathname;
-// Lessons belong to Learn, and articles (/news/<slug>) to Deep dives.
-const section = here.startsWith('/learn/') ? '/learn' : here.startsWith('/news/') ? '/stories' : here;
+// Lessons belong to Learn; articles (/news/<slug>) and daily briefs to Deep dives.
+const section = here.startsWith('/learn/') ? '/learn' : /^\/(news|brief)\//.test(here) ? '/stories' : here;
 ---
 
 <!doctype html>

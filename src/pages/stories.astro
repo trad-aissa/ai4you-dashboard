@@ -3,6 +3,8 @@
 import Layout from '../layouts/Layout.astro';
 import news from '../data/news.js';
 import { articles } from '../data/articles.js';
+import { briefs } from '../data/briefs.js';
+import { briefName } from '../lib/briefs.js';
 
 const items = news.items ?? [];
 const cats = [
@@ -39,6 +41,27 @@ const label = (c) => ({ 'model-release': 'Model release', pricing: 'Pricing', pr
         </article>
       ))}
     </div>
+  </section>
+  )}
+
+  {briefs.length > 0 && (
+  <section class="dir wrap" aria-label="Daily briefs">
+    <div class="section-head"><h2>Daily briefs</h2></div>
+    <div class="feed">
+      {briefs.slice(0, 6).map((b) => (
+        <article class="feed-card">
+          <div class="card-meta"><span class="chip chip--model">Written by AI</span></div>
+          <h3><a href={`/brief/${b.day}`}>{briefName(b.day)}</a></h3>
+          <p>{b.stories.map((s) => s.title).join(' · ')}</p>
+        </article>
+      ))}
+    </div>
+    {briefs.length > 6 && (
+      <details class="older">
+        <summary>Older briefs</summary>
+        <ul>{briefs.slice(6).map((b) => <li><a href={`/brief/${b.day}`}>{briefName(b.day)}</a></li>)}</ul>
+      </details>
+    )}
   </section>
   )}
 
@@ -92,3 +115,10 @@ const label = (c) => ({ 'model-release': 'Model release', pricing: 'Pricing', pr
     }
   });
 </script>
+
+<style>
+  .older { margin-top: 20px; }
+  .older summary { font: 500 14px/24px var(--sans); cursor: pointer; }
+  .older ul { list-style: none; margin: 12px 0 0; padding: 0; }
+  .older a { font-size: 14px; line-height: 28px; }
+</style>

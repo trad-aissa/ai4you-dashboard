@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import headlines from '../data/auto/headlines.json';
 import { articles } from '../data/articles.js';
-import { utcDay, utcStamp } from '../lib/dates.js';
+import { utcDate, utcDay, utcStamp } from '../lib/dates.js';
 import { frontPage } from '../lib/front-page.js';
 import { hnLine } from '../lib/hn.js';
 import { firstUnitHtml } from '../lib/link-units.js';
@@ -12,7 +12,6 @@ import { getActiveUnits } from '../lib/supabase.js';
 
 const { lead, latest } = frontPage(headlines.items);
 const site = (url) => new URL(url).hostname.replace(/^www\./, '');
-const fmt = (date) => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 let tool = '';
 try {
@@ -76,7 +75,7 @@ try {
             {articles.slice(0, 3).map((a) => (
               <li>
                 <a class="dive" href={a.path}>{a.title}</a>
-                <span class="card-date">{fmt(a.date)} · {a.minutes} min read</span>
+                <span class="card-date">{utcDate(a.date)} · {a.minutes} min read</span>
               </li>
             ))}
           </ul>

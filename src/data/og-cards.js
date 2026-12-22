@@ -16,6 +16,7 @@ const PAGES = {
   '/':                    { title: 'The model race, decoded for busy humans', tag: 'AI wire · frontier models' },
   '/news':                { title: 'AI headlines, gathered daily',            tag: 'Headlines · linked to the source' },
   '/stories':             { title: 'Every briefing we have published',        tag: 'Archive · all stories' },
+  '/brief':               { title: 'The daily AI brief',                      tag: 'Written by AI · linked to the source' }, // for every /brief/<day>
   '/tools':               { title: 'The tool shelf',                          tag: 'Tools · honestly labelled' },
   '/best-writing-tools':  { title: 'The 4 best AI writing tools in 2026',     tag: 'Compared · writing' },
   '/changelog':           { title: 'The agentic CLI changelogs',              tag: 'Claude Code · Codex · daily' },
