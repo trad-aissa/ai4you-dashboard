@@ -1,92 +1,156 @@
 ---
-// src/pages/index.astro — homepage (build-time rendered)
-import { getActiveUnits } from '../lib/supabase.js';
-import { renderUnit, bindUnits } from '../lib/link-units.js';
+// src/pages/index.astro — front page: today's news first (built every hour by the news job)
 import Layout from '../layouts/Layout.astro';
-import NewsFeed from '../components/NewsFeed.astro';
-import TokenCalculator from '../components/TokenCalculator.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import headlines from '../data/auto/headlines.json';
+import { articles } from '../data/articles.js';
+import { utcDay, utcStamp } from '../lib/dates.js';
+import { frontPage } from '../lib/front-page.js';
+import { hnLine } from '../lib/hn.js';
+import { firstUnitHtml } from '../lib/link-units.js';
+import { getActiveUnits } from '../lib/supabase.js';
 
-let units = [];
-let dbError = null;
+const { lead, latest } = frontPage(headlines.items);
+const site = (url) => new URL(url).hostname.replace(/^www\./, '');
+const fmt = (date) => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+let tool = '';
 try {
-  units = await getActiveUnits();
+  tool = firstUnitHtml(await getActiveUnits());
 } catch (e) {
-  console.error('[index] failed to load link units:', e?.message ?? e);
-  dbError = true;
+  console.error('[index] no tool shown, link units failed to load:', e?.message ?? e);
 }
-const byslug = Object.fromEntries(units.map((u) => [u.slug, u]));
 ---
 
 <Layout title="ai4you.site — AI news, model releases & tools, minus the hype" path="/" description="A calm, sourced briefing on AI: every frontier-model release, price change and industry move — plus the AI tools actually worth your money.">
-  <section class="hero wrap reveal">
-    <span class="eyebrow"><span class="dot"></span>Independent · reader-supported · sourced</span>
-    <h1>The model race, <em>decoded</em> for busy humans.</h1>
-    <p class="lede">
-      We track every frontier-model release, price change and industry shockwave — then point you at
-      the handful of AI tools actually worth your money. News first, no hype.
-    </p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="/tools">Browse the tool shelf</a>
-      <a class="btn btn--ghost" href="/about">How we make money</a>
+  <div class="wrap front">
+    <p class="kicker">{utcDay(headlines.updated)} · The model race, decoded for busy humans.</p>
+
+    <div class="front-grid">
+      <section aria-labelledby="today">
+        <h1 id="today">Today in AI</h1>
+        <p class="kicker">{lead[0]?.points ? 'Most discussed, ranked by Hacker News' : 'Newest headlines'}</p>
+        {lead.map((story, i) => {
+          const Title = i ? 'h3' : 'h2';
+          return (
+            <article class={i ? 'side-story' : 'lead-story'}>
+              {i > 0 && <span class="rank">{i + 1}</span>}
+              <Title><a href={story.url} target="_blank" rel="noopener">{story.title}</a></Title>
+              <p class="src-line">
+                {story.points
+                  ? `${site(story.url)} · ${hnLine(story)}`
+                  : <Fragment>{story.source} · <time data-ago datetime={story.date}>{utcStamp(story.date)}</time></Fragment>}
+              </p>
+            </article>
+          );
+        })}
+      </section>
+
+      <aside class="front-latest" aria-labelledby="latest">
+        <div class="front-head">
+          <h2 id="latest">Latest</h2>
+          <span class="card-date">updated <time data-ago datetime={headlines.updated}>{utcStamp(headlines.updated)}</time></span>
+        </div>
+        <ul>
+          {latest.map((story) => (
+            <li>
+              <a class="today-item" href={story.url} target="_blank" rel="noopener">
+                <span class="today-meta"><time data-ago datetime={story.date}>{utcStamp(story.date)}</time> · <span class="today-src">{story.source}</span></span>
+                <span class="today-title">{story.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="more" href="/news">All headlines</a>
+      </aside>
     </div>
-    <svg class="hero-pulse" viewBox="0 0 1040 56" aria-hidden="true" preserveAspectRatio="none">
-      <path class="hp-base" d="M0 28h150l14-14 24 28 14-14h180l14-14 24 28 14-14h180l14-14 24 28 14-14h180l14-14 24 28 14-14h104" fill="none"></path>
-      <path class="hp-run" d="M0 28h150l14-14 24 28 14-14h180l14-14 24 28 14-14h180l14-14 24 28 14-14h180l14-14 24 28 14-14h104" fill="none"></path>
-      <circle class="hp-dot" cx="1006" cy="28" r="4"></circle>
-    </svg>
-  </section>
 
-  <NewsFeed limit={6} />
-
-  <div class="wrap">
-    <TokenCalculator />
+    <div class="front-more">
+      {articles.length > 0 && (
+        <section aria-labelledby="deep-dives">
+          <div class="front-head">
+            <h2 id="deep-dives">Deep dives</h2>
+            <a class="more" href="/stories">All stories</a>
+          </div>
+          <ul>
+            {articles.slice(0, 3).map((a) => (
+              <li>
+                <a class="dive" href={a.path}>{a.title}</a>
+                <span class="card-date">{fmt(a.date)} · {a.minutes} min read</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {tool && (
+        <section aria-labelledby="tool">
+          <div class="front-head"><h2 id="tool">Recommended tool</h2></div>
+          <Fragment set:html={tool} />
+        </section>
+      )}
+      <NewsletterSignup sources />
+    </div>
   </div>
-
-  <section class="wrap" style="padding: 32px 0 48px; border-top: 1px solid var(--hairline);" aria-label="Today's AI headlines">
-    <div class="section-head">
-      <h2>Today's headlines</h2>
-      <a class="more" href="/news">All {headlines.count} headlines →</a>
-    </div>
-    <div class="today-grid">
-      {headlines.items.slice(0, 6).map((i) => (
-        <a class="today-item" href={i.url} target="_blank" rel="noopener">
-          <span class="today-src">{i.source}</span>
-          <span class="today-title">{i.title}</span>
-          <time class="today-when" datetime={i.date}>{new Date(i.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</time>
-        </a>
-      ))}
-    </div>
-    <p class="src-line" style="margin-top:14px;">auto-gathered daily at 06:00 UTC from the primary labs and outlets · <a href="/news" style="color:var(--link);">browse all</a></p>
-  </section>
-
-  <section class="tools-strip wrap" aria-label="Sponsored picks">
-    <div class="section-head">
-      <h2>Recommended this week</h2>
-    </div>
-    {/* pinned favorites first, then any other active card/banner units —
-        the section degrades gracefully if pins are deleted from the DB */}
-    {(() => {
-      const pins = ['descript-card-demo', 'weekly-deals-banner-demo'];
-      const candidates = [
-        ...pins.map((s) => byslug[s]).filter(Boolean),
-        ...units.filter((u) => (u.type === 'card' || u.type === 'banner') && !pins.includes(u.slug)),
-      ];
-      return candidates.slice(0, 3).map((u) => <Fragment set:html={renderUnit(u)} />);
-    })()}
-  </section>
-
-  <NewsletterSignup sources />
-
-  {dbError && (
-    <div class="wrap" style="padding-bottom:40px;">
-      <p class="feed-status">Some sponsored placements are temporarily unavailable — please check back soon.</p>
-    </div>
-  )}
 </Layout>
 
 <script>
   import { bindUnits } from '../lib/link-units.js';
   bindUnits(document);
 </script>
+
+<style>
+  .front { padding-block: 26px 56px; overflow-wrap: break-word; }
+  .front ul { list-style: none; margin: 0; padding: 0; }
+  .front h1, .front h2, .front .rank { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; }
+  .kicker { margin: 0; }
+
+  .front-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px 56px; margin-top: 22px; }
+  .front h1 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1; margin: 0 0 10px; }
+
+  .lead-story { border-top: 2px solid var(--ink); margin-top: 16px; padding: 20px 0 24px; }
+  .lead-story h2 { font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05; margin: 0 0 12px; }
+  .side-story { display: grid; grid-template-columns: 30px minmax(0, 1fr); border-top: 1px solid var(--hairline); padding: 16px 0; }
+  .side-story .rank { grid-row: span 2; font-size: 24px; line-height: 1; color: var(--muted); }
+  .side-story h3 { font: 600 17.5px/1.35 var(--sans); letter-spacing: -0.01em; margin: 0 0 5px; }
+  .src-line { margin: 0; }
+  .lead-story a, .side-story a, .dive { text-decoration: none; }
+  .lead-story a:hover, .side-story a:hover, .dive:hover, .today-item:hover .today-title {
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  }
+
+  .front-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .front-head h2 { font-size: 28px; line-height: 1.1; margin: 0; }
+  .more { font: 500 13px/1 var(--sans); color: var(--muted); text-decoration: none; }
+  .more:hover { color: var(--ink); }
+
+  .front-latest ul { border-top: 2px solid var(--ink); }
+  .front-latest .more { margin-top: 14px; }
+  .today-item { display: flex; flex-direction: column; gap: 3px; border-bottom: 1px solid var(--hairline); padding: 11px 0; text-decoration: none; transition: background 160ms ease; }
+  .today-item:hover { background: color-mix(in srgb, var(--hover) 55%, transparent); }
+  .today-meta { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .today-src { color: var(--pale-blue-fg); }
+  .today-title { font: 500 14.5px/1.4 var(--sans); color: var(--ink); letter-spacing: -0.005em; }
+
+  .front-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px; border-top: 1px solid var(--hairline); margin-top: 48px; padding-top: 36px; }
+  .front-more li { border-top: 1px solid var(--hairline); padding: 14px 0; }
+  .dive { display: block; font: 600 16px/1.35 var(--sans); letter-spacing: -0.01em; margin-bottom: 5px; }
+
+  .front-more :global(.lu) { margin: 0; }
+
+  /* The signup form fills a column here instead of a whole band. */
+  .front-more :global(.newsletter) { border: none; padding: 0; }
+  .front-more :global(.newsletter .inner) { width: auto; text-align: left; }
+  .front-more :global(.newsletter h2) { font-size: 28px; }
+  .front-more :global(.newsletter .inner > p:first-of-type) { margin-bottom: 16px; }
+  .front-more :global(.newsletter form), .front-more :global(.newsletter-sources) { justify-content: flex-start; }
+
+  @media (min-width: 961px) {
+    /* The stories share the height of the headlines beside them, so both columns end together. */
+    .front-grid > section { display: flex; flex-direction: column; }
+    .side-story { flex: 1; align-content: center; }
+    .side-story h3 { font-size: 20px; }
+  }
+  @media (max-width: 960px) {
+    .front-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

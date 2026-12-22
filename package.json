@@ -11,10 +11,11 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check --tsconfig tsconfig.quality.json",
+    "test:unit": "node --test \"tests/**/*.test.mjs\"",
     "test:ui": "node scripts/run-ui-tests.mjs",
     "test:lighthouse": "node scripts/run-lighthouse.mjs",
     "test:admin": "node scripts/test-admin.mjs",
-    "test:quality": "npm run check && npm run build && npm run test:ui && npm run test:lighthouse"
+    "test:quality": "npm run test:unit && npm run check && npm run build && npm run test:ui && npm run test:lighthouse"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

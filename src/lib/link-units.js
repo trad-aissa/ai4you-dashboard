@@ -73,6 +73,9 @@ export const renderUnit = (u) => isPublishableUrl(u?.url)
   ? (renderers[u.type] || renderers.card)(u)
   : '';
 
+/** HTML of the first unit with a real link, or '' when there is none. */
+export const firstUnitHtml = (units) => units.map(renderUnit).find(Boolean) ?? '';
+
 /** Mount server-rendered or client-rendered units and bind click logging. */
 export function bindUnits(root = document) {
   for (const aside of root.querySelectorAll('aside.lu[data-unit]')) {

@@ -21,12 +21,12 @@ const label = (c) => ({ 'model-release': 'Model release', pricing: 'Pricing', pr
   <section class="tools-hero wrap">
     <span class="kicker">Editorial archive · {items.length} stories</span>
     <h1>Every story we've covered.</h1>
-    <p class="lede">Our hand-written briefs — summaries and "why it matters" for each move, linked to the primary source. Auto-gathered live headlines live on <a href="/news">/news</a>.</p>
+    <p class="lede">Our deep dives, plus the news briefs we published in July and August 2026, each linked to its source. For today's news, see <a href="/news">Headlines</a>.</p>
   </section>
 
   {articles.length > 0 && (
   <section class="dir wrap" aria-label="Deep dives">
-    <h2>Deep dives</h2>
+    <div class="section-head"><h2>Deep dives</h2></div>
     <div class="feed">
       {articles.map((a) => (
         <article class="feed-card">

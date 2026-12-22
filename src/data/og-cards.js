@@ -14,7 +14,7 @@ import { articles } from './articles.js';
 
 const PAGES = {
   '/':                    { title: 'The model race, decoded for busy humans', tag: 'AI wire · frontier models' },
-  '/news':                { title: 'AI headlines, gathered daily',            tag: 'Headlines · updated 06:00 UTC' },
+  '/news':                { title: 'AI headlines, gathered daily',            tag: 'Headlines · linked to the source' },
   '/stories':             { title: 'Every briefing we have published',        tag: 'Archive · all stories' },
   '/tools':               { title: 'The tool shelf',                          tag: 'Tools · honestly labelled' },
   '/best-writing-tools':  { title: 'The 4 best AI writing tools in 2026',     tag: 'Compared · writing' },

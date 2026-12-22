@@ -4,29 +4,23 @@
 import PreferredSources from './PreferredSources.astro';
 
 interface Props {
-  heading?: string;   // trusted HTML (author-written), e.g. 'Get the next deep dive <em>by email</em>.'
-  blurb?: string;
   sources?: boolean;  // show the "Preferred sources" button under the form
 }
-const {
-  heading = 'The 3-minute AI brief, <em>every weekday</em>.',
-  blurb = 'Model launches, price changes and one tool worth trying — read before your coffee cools.',
-  sources = false,
-} = Astro.props;
+const { sources = false } = Astro.props;
 const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <section class="newsletter" aria-label="Newsletter signup">
   <div class="wrap inner reveal">
-    <h2 set:html={heading} />
-    <p>{blurb}</p>
+    <h2>The AI brief by email, <em>coming soon</em>.</h2>
+    <p>We haven't started sending yet. Leave your address and you'll get the first issue when we do.</p>
     <form novalidate data-newsletter>
       <label class="visually-hidden" for={`${id}-email`}>Email address</label>
       <input id={`${id}-email`} name="email" type="email" placeholder="you@work.com" autocomplete="email" required />
-      <button class="btn btn--primary" type="submit">Get the brief</button>
+      <button class="btn btn--primary" type="submit">Join the list</button>
     </form>
-    {sources && <div style="margin-top:18px;display:flex;justify-content:center;"><PreferredSources /></div>}
     <p class="form-msg" role="status" aria-live="polite"></p>
+    {sources && <div class="newsletter-sources"><PreferredSources /></div>}
   </div>
 </section>
 
@@ -59,8 +53,8 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
       }
       setMsg(
         result === 'duplicate'
-          ? "You're already on the list — see you in the next brief."
-          : 'Thanks — you are on the list. The next brief lands in your inbox.',
+          ? "You're already on the list. We'll email you when the first issue goes out."
+          : "Thanks, you're on the list. We'll email you when the first issue goes out.",
         true,
       );
       if (input) input.value = '';

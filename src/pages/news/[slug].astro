@@ -48,9 +48,9 @@ const pretty = new Date(published).toLocaleDateString('en-US', { month: 'short',
     <div class="prose">
       <Content />
       <ShareButtons title={a.seoTitle ?? a.title} path={a.path} />
-      <div class="wrap" style="max-width:700px;margin:32px 0 0;"><PreferredSources /></div>
-      {a.linkUnit && <div class="wrap" style="max-width:700px;margin:24px 0 0;"><LinkUnit slug={a.linkUnit} /></div>}
+      <div style="max-width:700px;margin:32px 0 0;"><PreferredSources /></div>
+      {a.linkUnit && <div style="max-width:700px;margin:24px 0 0;"><LinkUnit slug={a.linkUnit} /></div>}
     </div>
   </article>
-  <NewsletterSignup heading="Get the next deep dive <em>by email</em>." blurb="One sourced piece when it's worth your time, plus the week's model launches and price changes. No spam, unsubscribe any time." />
+  <NewsletterSignup />
 </Layout>

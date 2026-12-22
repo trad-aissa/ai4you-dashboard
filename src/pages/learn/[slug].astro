@@ -59,7 +59,7 @@ const toolChip = lesson.tool === 'Codex' ? 'chip--product' : 'chip--model';
       <ShareButtons title={`${lesson.seoTitle ?? lesson.title}`} path={`/learn/${lesson.slug}`} />
     </div>
   </article>
-  <NewsletterSignup heading="New lessons and agent-CLI updates, <em>by email</em>." blurb="When Claude Code or Codex ships something that changes your workflow, you'll hear it here first, with the command to try." />
+  <NewsletterSignup />
 <script>
   // progress: finishing the quiz marks the module complete (localStorage)
   const root = document.querySelector('[data-module]');

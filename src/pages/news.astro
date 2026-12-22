@@ -1,24 +1,23 @@
 ---
-// src/pages/news.astro — auto-fresh AI headlines (updated daily by the fetch pipeline)
+// src/pages/news.astro — every headline the hourly news job saved, by day
 import Layout from '../layouts/Layout.astro';
 import headlines from '../data/auto/headlines.json';
+import { utcDay, utcStamp } from '../lib/dates.js';
+import { hnLine } from '../lib/hn.js';
 
-const items = headlines.items ?? [];
+const { items, updated } = headlines;
 const sources = [...new Set(items.map((i) => i.source))].sort();
-const fmt = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-const ago = (iso) => {
-  const h = Math.round((Date.now() - Date.parse(iso)) / 3600000);
-  return h < 24 ? `${h}h ago` : fmt(iso);
-};
+const days = Object.entries(Object.groupBy(items, (i) => utcDay(i.date)));
+// These wait behind "Show more", so the footer is never miles away.
+const later = new Set(items.slice(20));
 ---
 
-<Layout title="AI news headlines — updated daily · ai4you.site" path="/news" description="Fresh AI headlines gathered every morning from OpenAI, Google DeepMind, TechCrunch, VentureBeat, Ars Technica, The Verge and Hacker News — linked to the original story." breadcrumbs={[{ name: 'Headlines', path: '/news' }]}>
+<Layout title="AI news headlines — updated daily · ai4you.site" path="/news" description={`AI headlines from ${new Intl.ListFormat('en').format(sources)}, each linked to the original story.`} breadcrumbs={[{ name: 'Headlines', path: '/news' }]}>
   <section class="tools-hero wrap">
-    <span class="kicker">Auto-gathered · refreshed daily at 06:00 UTC</span>
+    <span class="kicker">Gathered automatically · updated <time data-ago datetime={updated}>{utcStamp(updated)}</time></span>
     <h1>AI headlines.</h1>
     <p class="lede">
-      Every morning we sweep the primary labs and the outlets that actually break AI stories,
-      and list what moved — each headline links straight to the original publisher.
+      New stories from the AI labs and the outlets that cover them. Each headline links to the original.
     </p>
   </section>
 
@@ -27,37 +26,40 @@ const ago = (iso) => {
       <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All sources</button>
       {sources.map((s) => <button class="filter-btn" data-filter={s} aria-pressed="false">{s}</button>)}
     </div>
-    <h2 class="visually-hidden">Today’s headlines</h2>
-    <ul class="news-list" id="news-list">
-      {items.map((i, idx) => (
-        <li class:list={['news-item', { 'news-hidden': idx >= 20 }]} data-source={i.source}>
-          <div class="news-meta">
-            <span class="chip chip--model">{i.source}</span>
-            <time datetime={i.date} class="news-when">{ago(i.date)}</time>
-          </div>
-          <h3><a href={i.url} target="_blank" rel="noopener">{i.title}</a></h3>
-          {i.snippet && <p>{i.snippet}</p>}
-        </li>
-      ))}
-    </ul>
+    {days.map(([day, stories]) => (
+      <section class="news-day">
+        <h2>{day}</h2>
+        <ul>
+          {stories.map((i) => (
+            <li class="news-item" data-source={i.source} hidden={later.has(i)}>
+              <div class="card-meta">
+                <span class="chip chip--model">{i.source}</span>
+                <time class="card-date" data-ago datetime={i.date}>{utcStamp(i.date)}</time>
+              </div>
+              <h3><a href={i.url} target="_blank" rel="noopener">{i.title}</a></h3>
+              {(i.snippet || i.points) && <p>{i.snippet || hnLine(i)}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
     <div class="news-more-row">
       <button type="button" class="btn btn--ghost" id="news-more" hidden>Show more headlines</button>
     </div>
-    <p class="feed-status hidden" id="news-status" role="status"></p>
-    <p class="footnote" style="margin-top:24px;">
+    <p class="footnote">
       Headlines are gathered automatically and link to their original publishers, who own their content.
-      Our editorial picks with analysis live on the <a href="/">homepage</a>.
+      Our own in-depth articles are under <a href="/stories">Deep dives</a>.
     </p>
   </section>
 
   <section class="wrap" id="the-wire" aria-label="Live wire from Hacker News" style="padding: 8px 0 72px;">
     <div class="section-head">
       <h2>Live wire</h2>
-      <span class="kicker">What the Hacker News crowd is reading about AI, right now</span>
+      <span class="kicker">AI stories on Hacker News, newest first</span>
     </div>
     <div class="wire">
       <div class="wire-head">
-        <span class="kicker">hn.algolia.com · refreshes every 15 min</span>
+        <span class="kicker">From hn.algolia.com</span>
         <button class="refresh" id="wire-refresh" type="button" aria-label="Refresh live headlines">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 1.5v3h-3"/></svg>
           Refresh
@@ -73,60 +75,46 @@ const ago = (iso) => {
   import { initWire } from '../lib/wire.js';
   initWire();
 
-  const PAGE = 20;
+  const items = [...document.querySelectorAll('.news-item')];
   const bar = document.getElementById('news-filters');
-  const moreBtn = document.getElementById('news-more');
+  const more = document.getElementById('news-more');
+  const offerMore = () => { more.hidden = !items.some((el) => el.hidden); };
 
-  // progressive reveal: 20 at a time so the footer is never miles away
-  const revealNext = (all = false) => {
-    const hidden = [...document.querySelectorAll('.news-item.news-hidden')];
-    const count = all ? hidden.length : PAGE;
-    hidden.slice(0, count).forEach((el) => el.classList.remove('news-hidden'));
-    moreBtn.hidden = document.querySelectorAll('.news-item.news-hidden').length === 0;
-  };
-  if (moreBtn) {
-    moreBtn.hidden = document.querySelectorAll('.news-item.news-hidden').length === 0;
-    moreBtn.addEventListener('click', () => revealNext());
-  }
+  offerMore();
+  more.addEventListener('click', () => {
+    items.filter((el) => el.hidden).slice(0, 20).forEach((el) => { el.hidden = false; });
+    offerMore();
+  });
 
-  bar?.addEventListener('click', (e) => {
+  bar.addEventListener('click', (e) => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
     for (const b of bar.querySelectorAll('.filter-btn')) {
-      const active = b === btn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('is-active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
     }
-    const f = btn.dataset.filter;
-    // filtering operates on the full set — reveal everything
-    revealNext(true);
-    let shown = 0;
-    for (const el of document.querySelectorAll('#news-list .news-item')) {
-      const show = f === 'all' || el.dataset.source === f;
-      el.style.display = show ? '' : 'none';
-      if (show) shown++;
-    }
-    const status = document.getElementById('news-status');
-    if (status) {
-      status.textContent = shown ? '' : 'No headlines from this source in the current window.';
-      status.classList.toggle('hidden', shown > 0);
-    }
-    moreBtn.hidden = true;
+    // A filter searches every headline, also those still behind "Show more".
+    const source = btn.dataset.filter;
+    for (const el of items) el.hidden = source !== 'all' && el.dataset.source !== source;
+    more.hidden = true;
   });
 </script>
 
 <style>
-  .news-item.news-hidden { display: none; }
-  .news-more-row { display: flex; justify-content: center; padding: 22px 0 4px; }
-</style>
-
-<style>
-  .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
-  .news-item { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
-  .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-  .news-when { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: 0.04em; }
+  .news-day { border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 36px; }
+  .news-day:not(:has(.news-item:not([hidden]))) { display: none; }
+  .news-day h2 { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  .news-day ul { list-style: none; margin: 0; padding: 0; }
+  .news-item { border-bottom: 1px solid var(--hairline); padding: 18px 0; overflow-wrap: break-word; }
   .news-item h3 { font: 600 16.5px/1.35 var(--sans); letter-spacing: -0.01em; margin: 0 0 4px; }
-  .news-item h3 a { text-decoration: none; }
-  .news-item h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .news-item a { text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .news-item p { font-size: 13.5px; color: var(--muted); margin: 0; max-width: 78ch; }
+  .news-more-row { display: flex; justify-content: center; }
+  .footnote { font-size: 13px; color: var(--muted); margin: 24px 0 0; }
+  @media (min-width: 961px) {
+    /* The day stays in view beside its stories. */
+    .news-day { display: grid; grid-template-columns: 190px minmax(0, 1fr); padding-top: 0; }
+    .news-day h2 { position: sticky; top: 80px; align-self: start; margin-top: 18px; }
+  }
 </style>

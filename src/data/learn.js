@@ -22,7 +22,7 @@ export const modules = [
       {
         heading: 'Install and start',
         body: `<p>Install globally with npm (Node 18+):</p>
-<pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+<pre tabindex="0"><code>npm install -g @anthropic-ai/claude-code</code></pre>
 <p>Then <code>cd</code> into any project and run <code>claude</code>. The first launch asks you to sign in with your Anthropic account (console or Claude subscription). That's the whole setup — no API keys to wire, no config files to author before your first prompt.</p>
 <p>Two launch flags worth knowing early: <code>claude --resume</code> reopens a previous session, and <code>claude -p "quick question"</code> runs a one-shot prompt that prints an answer and exits — useful in scripts.</p>`,
       },
@@ -181,7 +181,7 @@ export const modules = [
       {
         heading: 'Headless mode — Claude Code as a building block',
         body: `<p><code>claude -p "prompt"</code> runs without the interactive UI: print an answer, exit. Pipe data in, JSON out (<code>--output-format json</code>), and it becomes a Unix citizen:</p>
-<pre><code>claude -p "summarize this diff for a changelog" &lt; diff.txt
+<pre tabindex="0"><code>claude -p "summarize this diff for a changelog" &lt; diff.txt
 claude -p "is this issue a bug or a feature request? reply with one word" &lt; issue.md</code></pre>
 <p>That's also how it runs in GitHub Actions — the official <code>claude-code-action</code> uses the same engine to triage issues and review PRs. Start interactive, learn the prompts, then graduate the proven ones into <code>-p</code> scripts.</p>`,
       },
@@ -244,7 +244,7 @@ claude -p "is this issue a bug or a feature request? reply with one word" &lt; i
       {
         heading: 'Install and sign in',
         body: `<p>Codex CLI is OpenAI's open-source terminal agent (Rust core, on GitHub at <a href="https://github.com/openai/codex" target="_blank" rel="noopener">openai/codex</a>). Install:</p>
-<pre><code>npm install -g @openai/codex</code></pre>
+<pre tabindex="0"><code>npm install -g @openai/codex</code></pre>
 <p>First run asks you to sign in with ChatGPT (Plus/Pro/Team plans include Codex usage) or an API key. Then run <code>codex</code> inside a project to open the interactive TUI — same mental model as Claude Code: a colleague with terminal access and guardrails.</p>`,
       },
       {
@@ -393,7 +393,7 @@ claude -p "is this issue a bug or a feature request? reply with one word" &lt; i
       },
       {
         heading: 'Anatomy of a good SKILL.md',
-        body: `<pre><code>---
+        body: `<pre tabindex="0"><code>---
 name: release-checklist
 description: Run before cutting any release — versioning, notes, smoke tests.
 ---
@@ -542,7 +542,7 @@ description: Run before cutting any release — versioning, notes, smoke tests.
       {
         heading: 'Defining your own agents',
         body: `<p><code>/agents</code> opens the manager; agents are markdown files with frontmatter in <code>.claude/agents/</code>:</p>
-<pre><code>---
+<pre tabindex="0"><code>---
 name: test-runner
 description: Runs the test suite and triages failures. Use when tests break.
 tools: [Bash, Read, Grep]
@@ -809,7 +809,7 @@ root cause. Never edit application code — report findings only.</code></pre>
       {
         heading: 'Headless runs as build steps',
         body: `<p>Anything you can phrase as text-in → text-out can be a pipeline step with <code>claude -p</code>:</p>
-<pre><code>- run: claude -p "summarize this diff for release notes" &lt; diff.txt &gt;&gt; notes.md
+<pre tabindex="0"><code>- run: claude -p "summarize this diff for release notes" &lt; diff.txt &gt;&gt; notes.md
   env: { ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }} }</code></pre>
 <p>Deterministic wrappers matter: the agent drafts, your scripts validate (tests, linters, type checks run as separate steps — never trust "it looks right").</p>`,
       },
@@ -882,7 +882,7 @@ root cause. Never edit application code — report findings only.</code></pre>
       {
         heading: 'exec — the scriptable mode',
         body: `<p><code>codex exec "task"</code> runs headless under the configured sandbox — the CI-friendly primitive. Combine with <code>--sandbox read-only</code> for analysis jobs or <code>workspace-write</code> for fix jobs, and pipe output onward:</p>
-<pre><code>codex exec --sandbox read-only "summarize the failing CI log" &lt; ci.log</code></pre>
+<pre tabindex="0"><code>codex exec --sandbox read-only "summarize the failing CI log" &lt; ci.log</code></pre>
 <p>Same rule as Claude Code's <code>-p</code>: the agent drafts, deterministic checks verify.</p>`,
       },
       {

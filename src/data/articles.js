@@ -2,7 +2,7 @@
 // ai4you.site — original articles.
 //
 // TO PUBLISH: drop a Markdown file in src/content/articles/<slug>.md.
-// It becomes /news/<slug> and is picked up by the nav ("Deep dive" = newest),
+// It becomes /news/<slug> and is picked up by the front page (newest three),
 // /stories, /rss.xml, the sitemap and its own social card. Copy an existing
 // file for the frontmatter fields; title, description and date are required.
 // ============================================================
