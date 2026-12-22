@@ -25,7 +25,7 @@ function renderWire(posts) {
   list.innerHTML = posts.map((p) => `
     <li>
       <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
-      <span class="src-line">${hnLine(p)} · <time data-ago datetime="${p.date}" title="${utcStamp(p.date)}">${timeAgo(p.date) ?? utcStamp(p.date)}</time></span>
+      <span class="src-line">${esc(hnLine(p))} · <time data-ago datetime="${p.date}" title="${utcStamp(p.date)}">${timeAgo(p.date) ?? utcStamp(p.date)}</time></span>
     </li>`).join('');
   if (status) status.style.display = 'none';
 }

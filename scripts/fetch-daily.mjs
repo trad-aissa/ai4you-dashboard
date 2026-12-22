@@ -13,7 +13,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { cleanHits, hnUrl } from '../src/lib/hn.js';
-import { cutSnippet, HN_AGE, MAX_AGE, mixHeadlines, parseAnthropicNews } from './headlines.mjs';
+import { cutSnippet, HN_AGE, MAX_AGE, mixHeadlines, parseAnthropicNews, printsDay } from './headlines.mjs';
 
 const UA = { 'User-Agent': 'ai4you.site-daily-bot (+https://www.ai4you.site)' };
 const DATA_DIR = new URL('../src/data/auto/', import.meta.url);
@@ -107,6 +107,7 @@ async function readAnthropic(saved, now) {
       const html = await fetchText(url);
       const title = metaOf(html, 'og:title');
       if (!title) throw new Error('no title');
+      if (!printsDay(html, day)) throw new Error(`not a post of ${day}`);
       fresh.push({ title, url, date: new Date(Math.min(endOfDay, now)).toISOString(), snippet: cutSnippet(metaOf(html, 'og:description')) });
     } catch (e) { console.warn(`feed FAILED: Anthropic ${path} (${e.message})`); }
   }

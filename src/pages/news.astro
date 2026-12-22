@@ -105,9 +105,9 @@ const later = new Set(items.slice(20));
   .news-day:not(:has(.news-item:not([hidden]))) { display: none; }
   .news-day h2 { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
   .news-day ul { list-style: none; margin: 0; padding: 0; }
-  .news-item { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+  .news-item { border-bottom: 1px solid var(--hairline); padding: 18px 0; overflow-wrap: break-word; }
   .news-item h3 { font: 600 16.5px/1.35 var(--sans); letter-spacing: -0.01em; margin: 0 0 4px; }
-  .news-item a { text-decoration: none; overflow-wrap: anywhere; }
+  .news-item a { text-decoration: none; }
   .news-item a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .news-item p { font-size: 13.5px; color: var(--muted); margin: 0; max-width: 78ch; }
   .news-more-row { display: flex; justify-content: center; }

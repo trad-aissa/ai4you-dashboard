@@ -146,10 +146,20 @@ async function withPage(options, run) {
   try { return await run(await context.newPage()); } finally { await context.close(); }
 }
 
+/** A search result as hn.algolia.com returns it. */
+const hnStory = (title, extra) => ({ title, url: `${BASE}/`, points: 120, num_comments: 45, created_at: new Date(Date.now() - 3 * 3_600_000).toISOString(), ...extra });
+
 const UTC_STAMP = /^[A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/;
 /** How many of these fit the first screen whole. */
 const onScreen = (page, selector) => page.locator(selector)
   .evaluateAll((els) => els.filter((el) => el.checkVisibility() && el.getBoundingClientRect().bottom <= innerHeight).length);
+
+/** An address or a name can be one very long word; it must break instead of widening the page. */
+async function checkLongWords(page, selector, expect) {
+  await page.locator(selector).evaluateAll((els) => { for (const el of els) el.textContent = 'W'.repeat(120); });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow <= 1, `phone: a very long word makes the page ${overflow}px too wide`);
+}
 
 /** What only the front page promises: news on the first screen, true times, working shortcuts. */
 async function checkFrontPage(expect) {
@@ -203,9 +213,7 @@ async function checkFrontPage(expect) {
       // 200 characters is the longest title the news job saves.
       await page.locator('.lead-story h2 a').evaluate((a) => { a.textContent = 'A very long headline that goes on '.repeat(6).slice(0, 200); });
       expect(await onScreen(page, '.lead-story') === 1, 'phone: a 200-character title pushes the lead story off the first screen');
-      await page.locator('.lead-story h2 a, .side-story h3 a, .today-title').evaluateAll((els) => { for (const el of els) el.textContent = 'W'.repeat(120); });
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow <= 1, `phone: a very long word makes the page ${overflow}px too wide`);
+      await checkLongWords(page, '.front :is(h2 a, h3, .src-line, .today-title, .today-src, .dive, .lu-card-note)', expect);
     }),
     withPage({}, async (page) => {
       await page.clock.setFixedTime(Date.parse(firstDate) + 12 * 60_000);
@@ -219,7 +227,6 @@ async function checkFrontPage(expect) {
 /** What only the Headlines page promises: stories by day, filters without empty days, a live wire with recent AI stories. */
 async function checkHeadlines(expect) {
   const url = `${BASE}/news`;
-  const story = (title, extra) => ({ title, url: 'https://example.com/story', points: 120, num_comments: 45, created_at: new Date(Date.now() - 3 * 3_600_000).toISOString(), ...extra });
 
   await Promise.all([
     withPage({ javaScriptEnabled: false }, async (page) => {
@@ -230,12 +237,13 @@ async function checkHeadlines(expect) {
     withPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async (page) => {
       await page.goto(url, { waitUntil: 'load' });
       expect(await onScreen(page, '.news-item h3') > 0, 'phone: no headline on the first screen');
+      await checkLongWords(page, '.news-item :is(h3 a, p)', expect);
     }),
     withPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, async (page) => {
       let asked = '';
       await page.route('https://hn.algolia.com/**', (route) => {
         asked = route.request().url();
-        return route.fulfill({ json: { hits: [story('OpenAI ships a new model'), story('Ask HN: which AI do you use?', { url: null }), story('A new airfoil')] } });
+        return route.fulfill({ json: { hits: [hnStory('OpenAI ships a new model', { num_comments: '<img src=x>' }), hnStory('Ask HN: which AI do you use?', { url: null }), hnStory('A new airfoil')] } });
       });
       await page.goto(url, { waitUntil: 'networkidle' });
 
@@ -262,6 +270,7 @@ async function checkHeadlines(expect) {
 
       const wire = await page.locator('#wire-list a').allTextContents();
       expect(wire.join() === 'OpenAI ships a new model', `the live wire shows "${wire.join('", "')}"`);
+      expect(await page.locator('#wire-list img').count() === 0, 'the live wire runs code from the Hacker News answer');
       expect(asked.includes('/search_by_date?'), `the live wire asks for ${asked}`);
     }),
   ]);
@@ -308,6 +317,8 @@ try {
     // Without the fade-in, axe sees the whole page instead of only what has scrolled into view.
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
     try {
+      // A bad day at Hacker News must not fail these checks.
+      await context.route('https://hn.algolia.com/**', (route) => route.fulfill({ json: { hits: [hnStory('OpenAI ships a new model')] } }));
       await mapConcurrent(pages, 2, async (path) => {
         const page = await context.newPage();
         const errors = [];

@@ -10,7 +10,7 @@ const TOPIC = /\b(?:AI|A\.I|LLMs?)\b/;
 const NAME = /\b(?:OpenAI|Anthropic|Claude|ChatGPT|Gemini|GPT)/i;
 const SWEARING = /fuck|\b(?:bull)?shit|\basshole|\bbitch|\bcunt/i;
 
-const isOpenable = (url) => /^https?:/i.test(url ?? '') && URL.canParse(url);
+const isWebLink = (url) => /^https?:/i.test(url ?? '');
 
 /** Search address for AI stories with 20+ points posted after `since` (ms). */
 export function hnUrl({ since, newestFirst = false }) {
@@ -31,8 +31,8 @@ export function hnUrl({ since, newestFirst = false }) {
 /** Search results → stories we show: about AI, linking to another site, no swearing. */
 export const cleanHits = (hits) => hits
   .filter(({ title = '', url, created_at }) =>
-    (TOPIC.test(title) || NAME.test(title)) && !SWEARING.test(title) && isOpenable(url) && !Number.isNaN(Date.parse(created_at)))
-  .map((h) => ({ title: h.title, url: h.url, date: new Date(h.created_at).toISOString(), points: h.points ?? 0, comments: h.num_comments ?? 0 }));
+    (TOPIC.test(title) || NAME.test(title)) && !SWEARING.test(title) && isWebLink(url) && !Number.isNaN(Date.parse(created_at)))
+  .map((h) => ({ title: h.title, url: h.url, date: new Date(h.created_at).toISOString(), points: Number(h.points) || 0, comments: Number(h.num_comments) || 0 }));
 
 /** "1,706 points · 894 comments", or '' for a story without points. */
 export const hnLine = ({ points, comments = 0 }) => points

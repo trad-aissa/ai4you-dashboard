@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cutSnippet, mixHeadlines, parseAnthropicNews } from '../scripts/headlines.mjs';
+import { cutSnippet, mixHeadlines, parseAnthropicNews, printsDay } from '../scripts/headlines.mjs';
 
 const NOW = Date.parse('2026-12-22T12:00:00Z');
 let n = 0;
@@ -66,4 +66,10 @@ test('reads posts and launches from the Anthropic news page once each, without t
     <time>Dec 17, 2026</time><a href="/science">Science</a><a href="/conjectures">Claude Conjectures</a>`;
   assert.deepEqual(parseAnthropicNews(html), [{ path: '/conjectures', day: '2026-12-17' }, { path: '/news/speed-limit', day: '2026-12-18' }]);
   assert.deepEqual(parseAnthropicNews('<h1>Something went wrong</h1>'), []);
+});
+
+test('an Anthropic page is a post only if it prints the day the news page lists for it', () => {
+  assert.ok(printsDay('<p>Dec 9, 2026</p>', '2026-12-09'));
+  assert.ok(printsDay('<p>December 9, 2026</p>', '2026-12-09'));
+  assert.ok(!printsDay('<h1>Careers</h1><p>Dec 19, 2026</p><script>"Dec 9, 2026"</script>', '2026-12-09'));
 });

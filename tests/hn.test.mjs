@@ -21,6 +21,18 @@ test('returns the fields the site uses', () => {
     [{ title: 'OpenAI Voyager', url: 'https://example.org/a', date: '2026-12-21T10:00:00.000Z', points: 50, comments: 3 }]);
 });
 
+test('points and comments are numbers, whatever Hacker News sends', () => {
+  const [story] = cleanHits([hit('OpenAI Voyager', { points: '<img src=x onerror=alert(1)>', num_comments: '<b>9</b>' })]);
+  assert.deepEqual([story.points, story.comments], [0, 0]);
+});
+
+test('works in browsers without URL.canParse, such as Safari 16', (t) => {
+  const { canParse } = URL;
+  t.after(() => { URL.canParse = canParse; });
+  delete URL.canParse;
+  assert.deepEqual(kept(hit('OpenAI Voyager')), ['OpenAI Voyager']);
+});
+
 test('asks for recent, popular stories by title', () => {
   const url = new URL(hnUrl({ since: 1_797_700_000_000, newestFirst: true }));
   assert.equal(url.origin + url.pathname, 'https://hn.algolia.com/api/v1/search_by_date');

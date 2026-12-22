@@ -43,13 +43,14 @@ export function mixHeadlines(fresh, saved, now) {
   return stories.filter((s) => keep.has(s)).slice(0, MAX_HEADLINES);
 }
 
+const withoutScripts = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '');
 const ANTHROPIC_TOPIC = /^\/(?:news\/[a-z]+|science|research\/team\/.*)$/;
 
 /** Anthropic has no feed. Its news page shows a day, then links to the topic and the post. */
 export function parseAnthropicNews(html) {
   const posts = new Map();
   let day = null;
-  const parts = html.replace(/<script[\s\S]*?<\/script>/g, '')
+  const parts = withoutScripts(html)
     .matchAll(/<time[^>]*>([^<]+)<\/time>|<a\b[^>]*\bhref="(\/[^"#?]*)"/g);
   for (const [, date, path] of parts) {
     if (date) {
@@ -61,4 +62,11 @@ export function parseAnthropicNews(html) {
     }
   }
   return [...posts].map(([path, postDay]) => ({ path, day: postDay }));
+}
+
+/** A post prints the day that the news page lists for it ("Dec 9, 2026"); a careers or legal page doesn't. */
+export function printsDay(html, day) {
+  const text = withoutScripts(html);
+  return ['short', 'long'].some((month) =>
+    text.includes(new Date(day).toLocaleDateString('en-US', { year: 'numeric', month, day: 'numeric', timeZone: 'UTC' })));
 }

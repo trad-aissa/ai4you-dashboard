@@ -7,7 +7,10 @@
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../config.js';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+// A database that never answers must not hang the build: the hourly news waits for it.
+const fetchOrGiveUp = (url, init) => fetch(url, { ...init, signal: init?.signal ?? AbortSignal.timeout(10_000) });
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { global: { fetch: fetchOrGiveUp } });
 
 /** Fetch all ACTIVE link units (used by public pages). */
 export async function getActiveUnits() {
