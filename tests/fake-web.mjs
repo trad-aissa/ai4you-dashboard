@@ -1,7 +1,7 @@
 // Loaded before the script that write-brief.test.mjs runs: a fixed clock, and answers from a scenario instead of the network.
 import { appendFileSync, readFileSync } from 'node:fs';
 
-const { pages, claude, requests } = JSON.parse(readFileSync(process.env.FAKE_WEB, 'utf8'));
+const { pages, claude, gemini, requests } = JSON.parse(readFileSync(process.env.FAKE_WEB, 'utf8'));
 Date.now = () => Date.parse('2026-12-22T05:17:00Z');
 
 const event = (type, data = {}) => `event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`;
@@ -16,9 +16,20 @@ const stream = ({ json, stop_reason = 'end_turn' }) => [
   event('message_stop'),
 ].join('');
 
-globalThis.fetch = async (address, { body } = {}) => {
+globalThis.fetch = async (address, { body, headers } = {}) => {
   const url = String(address);
   appendFileSync(requests, `${JSON.stringify({ url, body: body && JSON.parse(body) })}\n`);
+  if (url.startsWith('https://generativelanguage.googleapis.com/')) {
+    if (headers['x-goog-api-key'] !== 'fake-google') return Response.json({}, { status: 401 });
+    const answer = gemini.shift();
+    if (answer.status) return Response.json(answer.json, { status: answer.status });
+    return Response.json({
+      candidates: [{ finishReason: answer.finish ?? 'STOP', content: { parts: [
+        { thought: true, text: 'not for publication' }, answer.part ?? { text: JSON.stringify(answer.json) },
+      ] } }],
+      usageMetadata: { promptTokenCount: 10000, candidatesTokenCount: 800, thoughtsTokenCount: 200 },
+    });
+  }
   if (url.startsWith('https://api.anthropic.com/')) {
     const answer = claude.shift();
     if (answer === 'killed') process.kill(process.pid, 'SIGKILL');

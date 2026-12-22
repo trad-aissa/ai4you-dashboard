@@ -1,0 +1,9 @@
+---
+import BriefPage from '../../../components/BriefPage.astro';
+import { arabicBriefs as briefs } from '../../../data/briefs.js';
+
+export function getStaticPaths() {
+  return briefs.map((brief, i) => ({ params: { day: brief.day }, props: { brief, previous: briefs[i + 1], next: briefs[i - 1] } }));
+}
+---
+<BriefPage {...Astro.props} ar />

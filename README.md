@@ -41,10 +41,27 @@ AI news website with a real link-management dashboard. Public site is static Ast
 
 ## Daily brief
 
-Once a day, after 05:00 UTC, the hourly job has Claude write a brief from the labs' newest posts. It appears
+Once a day, after 05:00 UTC, the hourly job writes a brief from recent posts. It appears
 on the front page, on its own page (`/brief/2026-12-22`), on `/stories` and in the RSS feed. No person reads
-it first. Days with few posts have none. The job needs the GitHub secret `ANTHROPIC_API_KEY`
-(Settings → Secrets and variables → Actions).
+it first. Days with few posts have none. Set the GitHub Actions secrets `GEMINI_API_KEY`
+(Google AI Studio) and `ANTHROPIC_API_KEY` (Claude Console). Only the daily brief step receives them.
+
+Gemini 4 Neon with High thinking is the default. If Google reports exhausted credit, quota or a
+spending limit, Claude Opus 5.6 handles that stage and the rest of this attempt. The next attempt
+starts with Gemini again. A missing key leaves the other provider active. A refusal, malformed
+response or bad credential never triggers a provider switch. Each provider enforces its own
+billing settings. There is no combined dollar cap. The job still allows at most three attempts
+per UTC day across both providers.
+
+The Arabic edition lives at `/ar` with its own feed at `/ar/rss.xml`. After verifying the English
+stories the job translates them and checks the translation. An incomplete or rejected translation
+leaves the English brief available. The `ar.stories` entries follow the same order as the original
+stories and inherit their links and dates. When correcting a brief, update both editions and both
+correction notes. If needed, remove the `ar` field until the translation is ready.
+
+A new brief gets one Google Nano Banana 3 illustration, saved next to its JSON as `YYYY-MM-DD.jpg`.
+Both languages use that file for the article and social previews. Without Google credit or a usable
+image, the article is text-only and shares the default card. Builds never call the generation APIs.
 
 A brief has at most two stories about the same company. Every story is checked against its source. One that
 fails is rewritten once and checked again, and left out if it still fails.
@@ -58,8 +75,8 @@ Each brief is one file, `src/data/auto/briefs/2026-12-22.json`, and GitHub's web
 If a file has a slip, such as a missing comma, that brief disappears until it is repaired. The rest of the site
 is not affected, and the build log says what is wrong.
 
-- **Stop all briefs:** delete the secret. The headlines keep coming.
-- **See the cost:** `src/data/auto/brief-log.json` lists every try with its result and price (`usd`),
+- **Stop all briefs:** remove both secrets. The headlines keep coming.
+- **See the cost:** `src/data/auto/brief-log.json` lists every try with its result, estimated cost (`usd`), model calls, provider switches,
   and why a story was `rewritten` or `dropped`.
 - **No briefs and `error: 400 invalid_request_error` in that log:** the Claude account is most likely out of credit, or
   has reached the monthly limit you set.

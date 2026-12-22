@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { briefIsDue, pickCandidates, recentPosts, storyProblem, writeBrief } from '../scripts/brief.mjs';
+import { arabicEdition, briefIsDue, pickCandidates, recentPosts, storyProblem, writeBrief } from '../scripts/brief.mjs';
 
 const at = (time) => Date.parse(`2026-12-22T${time}Z`);
 const NOW = at('05:17:00');
@@ -77,7 +77,8 @@ test('links, sources and dates are ours', async () => {
   const { url, source, date } = posts[1];
   assert.deepEqual(brief.stories[0], { title: 'Title b', summary: 'OpenAI says so.', why: 'It helps.', source, url, date });
   assert.deepEqual([brief.day, brief.written, brief.stories.length], ['2026-12-22', '2026-12-22T05:17:00.000Z', 3]);
-  assert.deepEqual(attempt, { day: '2026-12-22', at: '2026-12-22T05:17:00.000Z', result: 'written', stories: 3, dropped: [], rewritten: [], model: 'claude-opus-5-6', read: 20_000, written: 2_000, usd: 0.12 });
+  assert.deepEqual(attempt.calls, Array(2).fill({ model: 'claude-opus-5-6', read: 10_000, written: 1_000, usd: 0.06 }));
+  assert.deepEqual(attempt, { calls: attempt.calls, day: '2026-12-22', at: '2026-12-22T05:17:00.000Z', result: 'written', stories: 3, dropped: [], rewritten: [], model: 'claude-opus-5-6', read: 20_000, written: 2_000, usd: 0.12 });
 });
 
 test('what is sent', async () => {
@@ -216,7 +217,7 @@ test('an error costs the brief, and the public log never shows the API\'s own me
   for (const [more, result] of [
     [{ status: 529, type: 'overloaded_error' }, 'error: 529 overloaded_error'],
     [{ status: undefined, type: null, name: 'APIUserAbortError' }, 'error: APIUserAbortError'],
-    [{}, 'error: Failed for organization 1234'],
+    [{}, 'error: request failed'],
   ]) {
     const { brief, attempt } = await run(draft(1, 2, 3), Object.assign(new Error('Failed for organization 1234'), more));
     assert.deepEqual([brief, attempt.result, attempt.usd], [null, result, 0.06]);
@@ -234,4 +235,17 @@ test('what an answer costs, also when a fallback model gave it', async () => {
   assert.deepEqual(await cost([{ type: 'message', model: null, input_tokens: 10_000, output_tokens: 1_000 }]), [0.06, 10_000, 1_000]);
   assert.deepEqual(await cost([{ type: 'message', model: 'claude-opus-5-6', input_tokens: 10_000, output_tokens: 0 },
     { type: 'fallback_message', model: 'claude-opus-4-8', input_tokens: 10_000, output_tokens: 1_000 }]), [0.115, 20_000, 1_000]);
+});
+
+test('Arabic numbers and spelled-out 3D require a faithful translation verdict', async () => {
+  const original = [{ title: '3D design', summary: 'Pass rate of 51.5 percent.', why: 'Important.' }];
+  const attempt = { calls: [{ model: 'gemini-4-neon' }] };
+  const translate = async (value, verdict) => {
+    const replies = [{ stories: [{ post: 1, title: 'تصميم ثلاثي الأبعاد', summary: `نسبة النجاح ${value} بالمئة`, why: 'هذا مهم.' }] },
+      { checks: [{ post: 1, verdict, reason: '' }] }];
+    return arabicEdition(original, async () => replies.shift(), attempt);
+  };
+  assert.equal((await translate('٥١٫٥', 'ok')).writer, 'Gemini');
+  assert.equal(await translate('٥١٫٦', 'ok'), null);
+  assert.equal(await translate('51.5', 'unsupported'), null);
 });

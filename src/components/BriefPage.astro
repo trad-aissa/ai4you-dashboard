@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SocialLinks from './SocialLinks.astro';
+import { illustration } from '../data/briefs.js';
+import { arabicDate, briefName, byline } from '../lib/briefs.js';
+import { utcDate } from '../lib/dates.js';
+
+const { brief, previous, next, ar = false } = Astro.props;
+const image = illustration(brief.day);
+const prefix = ar ? '/ar' : '';
+const name = ar ? `موجز الذكاء الاصطناعي ليوم ${arabicDate(brief.day)}` : briefName(brief.day);
+const date = ar ? arabicDate : utcDate;
+const path = `${prefix}/brief/${brief.day}`;
+---
+
+<Layout title={`${name} · ai4you.site`} path={path} image={image ?? '/og/brief.png'} type="article" publishedTime={brief.written} description={brief.stories.map((s) => s.title).join(' · ')} breadcrumbs={[{ name: ar ? 'الموجزات' : 'Stories', path: prefix + '/stories' }, { name, path }]}>
+  <div class="brief wrap">
+    <header>
+      <span class="kicker">{ar ? 'الموجز اليومي' : 'Daily brief'}</span>
+      <h1>{name}</h1>
+      <p>{ar ? <>أُعدّ هذا الموجز بالذكاء الاصطناعي استنادًا إلى المصادر المرفقة.{['Claude', 'Gemini'].includes(brief.writer) && <> الترجمة العربية من <bdi>{brief.writer}</bdi>.</>} للإبلاغ عن خطأ راسلنا على <bdi dir="ltr">hello [at] ai4you [dot] site</bdi>.</> : <>{byline(brief)} Spotted a mistake? Email hello [at] ai4you [dot] site.</>}</p>
+      {brief.correction && <p class="correction">{ar ? 'تصحيح' : 'Corrected'}: {brief.correction}</p>}
+      {image && <figure>
+        <img src={image} width="1200" height="630" alt="" fetchpriority="high" />
+        <figcaption>{ar ? 'رسم توضيحي من إنشاء Gemini' : 'AI illustration by Gemini'}</figcaption>
+      </figure>}
+    </header>
+
+    {brief.stories.map((story) => (
+      <article class="feed-card">
+        <h2><a href={story.url} target="_blank" rel="noopener">{story.title}</a></h2>
+        <p>{story.summary}</p>
+        <p><strong>{ar ? 'لماذا يهمّك؟' : 'Why it matters:'}</strong> {story.why}</p>
+        <p class="src-line">{ar ? 'المصدر' : 'Source'}: <bdi>{story.source}</bdi> · {date(story.date)}</p>
+      </article>
+    ))}
+
+    <SocialLinks ar={ar} />
+    <nav aria-label={ar ? 'موجزات أخرى' : 'Other briefs'}>
+      {previous && <a href={`${prefix}/brief/${previous.day}`}>{ar ? 'السابق' : 'Previous'}: {date(previous.day)}</a>}
+      {next && <a class="next" href={`${prefix}/brief/${next.day}`}>{ar ? 'التالي' : 'Next'}: {date(next.day)}</a>}
+    </nav>
+  </div>
+</Layout>
+
+<style>
+  .brief { max-width: 700px; padding-block: 56px 72px; overflow-wrap: break-word; }
+  h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.05; margin: 12px 0 16px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 24px; }
+  header p { color: var(--muted); margin: 0; text-wrap: balance; }
+  header .correction { color: var(--ink); margin-top: 12px; }
+
+  .brief .feed-card { border-left: 0; padding: 28px 0; }
+  h2 { font-size: clamp(25px, 3vw, 31px); line-height: 1.15; margin: 0 0 12px; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .feed-card p:not(.src-line) { font-size: 16.5px; line-height: 1.6; color: var(--ink); }
+  .feed-card .src-line { font-size: 11px; color: var(--faint); margin: 0; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; }
+  nav a { font: 500 14px/24px var(--sans); }
+  .next { margin-inline-start: auto; }
+  figure { margin: 24px 0 0; }
+  figure img { width: 100%; height: auto; border-radius: 10px; }
+  figcaption { margin-block-start: 6px; font: 500 12px/1.7 var(--sans); color: var(--muted); }
+  :global(html[dir=rtl]) .brief :is(h1, h2) { font-weight: 700; letter-spacing: normal; line-height: 1.6; }
+  :global(html[dir=rtl]) .brief h1 { font-size: clamp(26px, 4vw, 41px); }
+  :global(html[dir=rtl]) .brief h2 { font-size: clamp(21px, 3vw, 26px); }
+  :global(html[dir=rtl]) .brief p { line-height: 1.95; }
+</style>

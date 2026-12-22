@@ -5,7 +5,7 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 import headlines from '../data/auto/headlines.json';
 import { articles } from '../data/articles.js';
 import { briefs } from '../data/briefs.js';
-import { freshBrief } from '../lib/briefs.js';
+import { byline, freshBrief } from '../lib/briefs.js';
 import { utcDate, utcDay, utcStamp } from '../lib/dates.js';
 import { frontPage } from '../lib/front-page.js';
 import { hnLine } from '../lib/hn.js';
@@ -31,7 +31,7 @@ try {
     <div class="front-grid">
       <section aria-labelledby="today">
         <h1 id="today">Today in AI</h1>
-        <p class="kicker">{brief ? 'Written by AI (Claude) from the linked sources.' : lead[0]?.points ? 'Most discussed, ranked by Hacker News' : 'Newest headlines'}</p>
+        <p class="kicker">{brief ? byline(brief) : lead[0]?.points ? 'Most discussed, ranked by Hacker News' : 'Newest headlines'}</p>
         {lead.map((story, i) => {
           const Title = i ? 'h3' : 'h2';
           return (
