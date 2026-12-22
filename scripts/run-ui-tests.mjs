@@ -184,6 +184,7 @@ async function withPage(options, run) {
 /** A search result as hn.algolia.com returns it. */
 const hnStory = (title, extra) => ({ title, url: `${BASE}/`, points: 120, num_comments: 45, created_at: new Date(Date.now() - 3 * 3_600_000).toISOString(), ...extra });
 
+const oneLine = (text) => text.replace(/\s+/g, ' ').trim();
 const UTC_STAMP = /^[A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/;
 /** How many of these fit the first screen whole. */
 const onScreen = (page, selector) => page.locator(selector)
@@ -196,23 +197,38 @@ async function checkLongWords(page, selector, expect) {
   expect(overflow <= 1, `phone: a very long word makes the page ${overflow}px too wide`);
 }
 
-/** What only the front page promises: news on the first screen, true times, working shortcuts. */
-async function checkFrontPage(expect) {
-  const home = `${BASE}/`;
+/** What only the front page promises: news on the first screen, true times, working shortcuts. On `site` the daily brief must lead. */
+async function checkFrontPage(expect, site) {
+  const home = `${site?.url ?? BASE}/`;
   const headlines = '.front-latest .today-item';
 
   // Without JavaScript every line is complete as printed.
-  const firstDate = await withPage({ javaScriptEnabled: false }, async (page) => {
+  const [firstDate, hasBrief] = await withPage({ javaScriptEnabled: false }, async (page) => {
     await page.goto(home);
-    const lines = (await page.locator('.lead-story .src-line, .side-story .src-line').allTextContents()).map((line) => line.replace(/\s+/g, ' ').trim());
-    expect(lines.length === 5, `${lines.length} lead stories instead of 5`);
-    for (const line of lines) {
-      expect(/^\S+\.\S+ · [\d,]+ points · [\d,]+ comments?$/.test(line) || /^.+ · [A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/.test(line), `odd line under a lead story: "${line}"`);
+    const fullBrief = page.getByRole('link', { name: 'Read the full brief' });
+    const hasBrief = await fullBrief.count() === 1;
+    const lines = (await page.locator('.lead-story .src-line, .side-story .src-line').allTextContents()).map(oneLine);
+    expect(lines.length === 5 || (hasBrief && lines.length >= 3), `${lines.length} lead stories`);
+    const known = hasBrief ? [/^Source: \S/] : [/^\S+\.\S+ · [\d,]+ points · [\d,]+ comments?$/, /^.+ · [A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/];
+    for (const line of lines) expect(known.some((pattern) => pattern.test(line)), `odd line under a lead story: "${line}"`);
+
+    if (site) {
+      const column = page.locator('section[aria-labelledby="today"]');
+      const text = oneLine(await column.innerText());
+      expect(/^Today in AI Written by AI \(Claude\) from the linked sources\. .+ Spotted a mistake\? Email hello \[at\] ai4you \[dot\] site\.$/i.test(text), `the brief does not say who wrote it: "${text.slice(0, 80)} … ${text.slice(-80)}"`);
+      const { title, summary, why, url } = site.stories[0];
+      const lead = oneLine(await page.locator('.lead-story').innerText());
+      expect(lead === `${title} ${summary} Why it matters: ${why} Source: OpenAI`, `the lead story reads "${lead}"`);
+      const third = oneLine(await page.locator('.side-story').nth(1).innerText());
+      expect(third === `3 ${site.stories[2].title} ${site.stories[2].summary} Source: OpenAI` && !await column.locator('img').count(), `the third story reads "${third}"`);
+      expect(hasBrief && await fullBrief.getAttribute('href') === `/brief/${site.newest}`, '"Read the full brief" does not lead to the newest brief');
+      expect(await page.locator(`${headlines}[href="${url}"]`).count() === 0, 'a story of the brief is repeated under Latest');
     }
+
     const time = page.locator(`${headlines} time`).first();
     const text = await time.textContent();
     expect(UTC_STAMP.test(text), `without JavaScript a headline's time reads "${text}"`);
-    return time.getAttribute('datetime');
+    return [await time.getAttribute('datetime'), hasBrief];
   });
 
   await Promise.all([
@@ -225,6 +241,8 @@ async function checkFrontPage(expect) {
       expect(await onScreen(page, '.lead-story') === 1, 'desktop: the lead story does not fit the first screen');
       const count = await onScreen(page, headlines);
       expect(count >= 5, `desktop: ${count} headlines on the first screen, fewer than 5`);
+      const rows = await page.locator('.side-story p:not(.src-line)').evaluateAll((els) => els.map((el) => Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight))));
+      expect(rows.every((count) => count <= 2) && (!site || rows.length === 4), `the other summaries have ${rows.join(', ')} lines, not 2`);
 
       await page.evaluate(() => {
         window.open = (url) => { window.openedByKey = url; return null; };
@@ -233,8 +251,9 @@ async function checkFrontPage(expect) {
       await page.keyboard.press('j');
       await page.keyboard.press('c');
       const [copied, story] = await page.evaluate(() => {
-        const [title, line] = ['h2 a', '.src-line'].map((selector) => document.querySelector(`.lead-story ${selector}`));
-        return [window.copiedByKey, `> **${title.textContent.trim()}**\n> Source: [${line.textContent.trim()}](${title.href}) — via ai4you.site`];
+        const [title, summary, line] = ['h2 a', 'p:not(.src-line)', '.src-line'].map((selector) => document.querySelector(`.lead-story ${selector}`));
+        return [window.copiedByKey, [`**${title.textContent.trim()}**`, summary?.textContent.trim(), `Source: [${line.textContent.trim().replace('Source: ', '')}](${title.href}) — via ai4you.site`]
+          .filter(Boolean).map((row) => `> ${row}`).join('\n')];
       });
       expect(copied === story, `c on the lead story copies ${JSON.stringify(copied)}`);
       for (let i = 0; i < 20 && !(await page.locator('.today-item.a4u-focused').count()); i++) await page.keyboard.press('j');
@@ -245,10 +264,12 @@ async function checkFrontPage(expect) {
     withPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async (page) => {
       await page.goto(home, { waitUntil: 'networkidle' });
       expect(await onScreen(page, '.lead-story') === 1, 'phone: the lead story does not fit the first screen');
-      // 200 characters is the longest title the news job saves.
-      await page.locator('.lead-story h2 a').evaluate((a) => { a.textContent = 'A very long headline that goes on '.repeat(6).slice(0, 200); });
-      expect(await onScreen(page, '.lead-story') === 1, 'phone: a 200-character title pushes the lead story off the first screen');
-      await checkLongWords(page, '.front :is(h2 a, h3, .src-line, .today-title, .today-src, .dive, .lu-card-note)', expect);
+      if (!hasBrief) {
+        // 200 characters is the longest title the news job saves. A brief's longest texts are on the copy.
+        await page.locator('.lead-story h2 a').evaluate((a) => { a.textContent = 'A very long headline that goes on '.repeat(6).slice(0, 200); });
+        expect(await onScreen(page, '.lead-story') === 1, 'phone: a 200-character title pushes the lead story off the first screen');
+      }
+      await checkLongWords(page, '.front :is(h2 a, h3, article p, .today-title, .today-src, .dive, .lu-card-note)', expect);
     }),
     withPage({}, async (page) => {
       await page.clock.setFixedTime(Date.parse(firstDate) + 12 * 60_000);
@@ -339,7 +360,6 @@ async function checkBriefs(expect) {
   const { url, stories, newest, corrected, hidden, broken, older } = copy;
   const shown = [newest, corrected, ...older];
   const pageOf = (day) => `${url}/brief/${day}`;
-  const oneLine = (text) => text.replace(/\s+/g, ' ').trim();
 
   for (const [kind, day] of Object.entries({ hidden, broken })) expect((await fetch(pageOf(day))).status === 404, `the ${kind} brief has a page`);
   for (const path of ['/stories', '/rss.xml', '/sitemap-0.xml']) {
@@ -496,7 +516,7 @@ try {
   }));
 
   const checks = [['front page', checkFrontPage], ['headlines page', checkHeadlines], ['arrow keys', checkArrowKeys], ['preloading', checkPreload]];
-  if (copy) checks.push(['daily briefs', checkBriefs]);
+  if (copy) checks.push(['daily briefs', checkBriefs], ['front page with a brief', (expect) => checkFrontPage(expect, copy)]);
   await Promise.all(checks.map(async ([label, check]) => {
     const errors = [];
     await check((ok, message) => { if (!ok) errors.push(message); }).catch((error) => errors.push(error.message.split('\n')[0]));

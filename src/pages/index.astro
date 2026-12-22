@@ -4,13 +4,16 @@ import Layout from '../layouts/Layout.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import headlines from '../data/auto/headlines.json';
 import { articles } from '../data/articles.js';
+import { briefs } from '../data/briefs.js';
+import { freshBrief } from '../lib/briefs.js';
 import { utcDate, utcDay, utcStamp } from '../lib/dates.js';
 import { frontPage } from '../lib/front-page.js';
 import { hnLine } from '../lib/hn.js';
 import { firstUnitHtml } from '../lib/link-units.js';
 import { getActiveUnits } from '../lib/supabase.js';
 
-const { lead, latest } = frontPage(headlines.items);
+const brief = freshBrief(briefs, headlines.updated);
+const { lead, latest } = frontPage(headlines.items, brief);
 const site = (url) => new URL(url).hostname.replace(/^www\./, '');
 
 let tool = '';
@@ -28,21 +31,30 @@ try {
     <div class="front-grid">
       <section aria-labelledby="today">
         <h1 id="today">Today in AI</h1>
-        <p class="kicker">{lead[0]?.points ? 'Most discussed, ranked by Hacker News' : 'Newest headlines'}</p>
+        <p class="kicker">{brief ? 'Written by AI (Claude) from the linked sources.' : lead[0]?.points ? 'Most discussed, ranked by Hacker News' : 'Newest headlines'}</p>
         {lead.map((story, i) => {
           const Title = i ? 'h3' : 'h2';
           return (
             <article class={i ? 'side-story' : 'lead-story'}>
               {i > 0 && <span class="rank">{i + 1}</span>}
               <Title><a href={story.url} target="_blank" rel="noopener">{story.title}</a></Title>
+              {brief && <p>{story.summary}</p>}
+              {brief && !i && <p><strong>Why it matters:</strong> {story.why}</p>}
               <p class="src-line">
-                {story.points
-                  ? `${site(story.url)} · ${hnLine(story)}`
+                {brief ? `Source: ${story.source}`
+                  : story.points ? `${site(story.url)} · ${hnLine(story)}`
                   : <Fragment>{story.source} · <time data-ago datetime={story.date}>{utcStamp(story.date)}</time></Fragment>}
               </p>
             </article>
           );
         })}
+        {brief && (
+          <div class="brief-end">
+            <a class="more" href={`/brief/${brief.day}`}>Read the full brief</a>
+            <span class="card-date">written <time data-ago datetime={brief.written}>{utcStamp(brief.written)}</time></span>
+            <p>Spotted a mistake? Email hello [at] ai4you [dot] site.</p>
+          </div>
+        )}
       </section>
 
       <aside class="front-latest" aria-labelledby="latest">
@@ -105,13 +117,21 @@ try {
 
   .front-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px 56px; margin-top: 22px; }
   .front h1 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1; margin: 0 0 10px; }
+  .front h1 + .kicker { letter-spacing: 0.04em; } /* one line on a phone, so the lead story stays on the first screen */
 
   .lead-story { border-top: 2px solid var(--ink); margin-top: 16px; padding: 20px 0 24px; }
   .lead-story h2 { font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05; margin: 0 0 12px; }
   .side-story { display: grid; grid-template-columns: 30px minmax(0, 1fr); border-top: 1px solid var(--hairline); padding: 16px 0; }
-  .side-story .rank { grid-row: span 2; font-size: 24px; line-height: 1; color: var(--muted); }
+  .side-story .rank { grid-row: span 3; font-size: 24px; line-height: 1; color: var(--muted); }
   .side-story h3 { font: 600 17.5px/1.35 var(--sans); letter-spacing: -0.01em; margin: 0 0 5px; }
+  .lead-story p:not(.src-line) { font-size: 16.5px; line-height: 1.5; margin: 0 0 8px; }
+  .side-story p:not(.src-line) {
+    font-size: 14.5px; line-height: 1.5; color: var(--muted); margin: 0 0 5px;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
   .src-line { margin: 0; }
+  .brief-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; border-top: 1px solid var(--hairline); padding-top: 14px; }
+  .brief-end p { width: 100%; font-size: 13.5px; color: var(--muted); margin: 0; }
   .lead-story a, .side-story a, .dive { text-decoration: none; }
   .lead-story a:hover, .side-story a:hover, .dive:hover, .today-item:hover .today-title {
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
