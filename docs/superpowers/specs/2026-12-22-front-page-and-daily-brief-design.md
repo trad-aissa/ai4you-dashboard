@@ -249,10 +249,10 @@ reset every hour and keep spending.
 
 ### Cost
 
-An estimate: about $8 a month, or $0.27 a day for roughly 45,000 tokens read and 4,500 written.
-Claude's thinking is billed as written tokens and is the uncertain part, so the sample run below
-measures the real cost. The monthly limit in the Claude Console is set from that, at about twice the
-measured month. `brief-log.json` records the cost of every try.
+Measured on four real days: $0.37 for a normal day, $0.03 for a quiet one, so about $9 to $11 a month
+with repeats. A normal day reads about 64,000 tokens and writes 2,100. The monthly limit in the
+Claude Console is set from that, at about twice the measured month. `brief-log.json` records the cost
+of every try.
 
 ### Before the first one goes live
 
@@ -279,11 +279,10 @@ About page, standard 5, now "AI-assisted, human-verified":
 > don't match the source, but mistakes can still get through. If you spot one, email us and we'll
 > correct it on the page. Claude is made by Anthropic, one of the companies we cover.
 >
-> **Our articles and guides are checked by a person.** We sometimes use AI tools to draft or
-> summarize them, and a human editor checks every claim against primary sources before publication.
+> **Our articles and guides are read by a person.** We sometimes use AI tools to draft or summarize
+> them, and a person reads them before publication.
 
-The second paragraph is the promise already on the page, limited to articles and guides. The owner
-confirms it is true before this ships, or it gets reworded.
+The second paragraph is the promise for articles and guides, worded so that it holds for every one.
 
 The `/stories` intro and `llms.txt` also gain a mention of the daily brief.
 
