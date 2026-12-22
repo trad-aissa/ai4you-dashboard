@@ -1,9 +1,9 @@
-# Daily AI headlines + tool changelogs → auto-commit → Vercel redeploys.
+# AI headlines + tool changelogs every hour → test build → commit → Vercel redeploys.
 name: daily-update
 
 on:
   schedule:
-    - cron: '0 6 * * *' # 06:00 UTC daily
+    - cron: '17 * * * *' # every hour; the start of the hour is GitHub's busiest time
   workflow_dispatch: {}
 
 permissions:
@@ -11,28 +11,37 @@ permissions:
 
 concurrency:
   group: daily-update
-  cancel-in-progress: true
+  cancel-in-progress: false # a new run waits instead of stopping one that is publishing
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Fetch headlines + changelogs
         run: node scripts/fetch-daily.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit if data changed
+      - name: Look for changes
+        id: data
+        run: |
+          git add src/data/auto
+          git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Test build
+        if: steps.data.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+      - name: Publish
+        if: steps.data.outputs.changed == 'true'
         run: |
           git config user.name "ai4you-daily-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/auto
-          if git diff --cached --quiet; then
-            echo "No changes — nothing to commit."
-          else
-            git commit -m "chore(auto): daily headlines + changelogs"
-            git push
-          fi
+          git commit -m "chore(auto): headlines + changelogs"
+          git pull --rebase
+          git push
