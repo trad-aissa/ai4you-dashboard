@@ -15,7 +15,13 @@
     "test:ui": "node scripts/run-ui-tests.mjs",
     "test:lighthouse": "node scripts/run-lighthouse.mjs",
     "test:admin": "node scripts/test-admin.mjs",
-    "test:quality": "npm run test:unit && npm run check && npm run build && npm run test:ui && npm run test:lighthouse"
+    "test:quality": "npm run test:unit && npm run check && npm run build && npm run test:ui && npm run test:lighthouse",
+    "chrome:check": "node scripts/check-stealth-chrome.mjs",
+    "brief:local": "node scripts/write-brief.mjs --mode=chrome",
+    "brief:paid": "ALLOW_PAID_API=1 BRIEF_PROVIDER=api node scripts/write-brief.mjs --allow-paid-api",
+    "updates:fetch": "node scripts/fetch-daily.mjs",
+    "updates:translate": "node scripts/translate-updates.mjs --mode=chrome",
+    "assets:brand": "node scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

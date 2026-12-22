@@ -28,9 +28,13 @@ AI news website with a real link-management dashboard. Public site is static Ast
 
 - `src/config.js` — Supabase URL/key + admin email
 - `src/pages/index.astro` — front page; `src/lib/front-page.js` picks its stories
-- `.github/workflows/daily-update.yml` — hourly job: fetches headlines and changelogs, tests the build, publishes; then the daily brief
-- `scripts/fetch-daily.mjs` — fetches the news; the feeds are in `scripts/web.mjs`, the headline rules in `scripts/headlines.mjs` and `src/lib/hn.js`
-- `scripts/write-brief.mjs` — writes the daily brief; its rules, prompts and checks are in `scripts/brief.mjs`
+- `.github/workflows/daily-update.yml` — hourly job: fetches headlines and 10-lab AI updates (100% free), builds and publishes; paid Gemini/Claude API brief step runs ONLY on manual `workflow_dispatch` with `run_paid_brief: true`
+- `scripts/fetch-daily.mjs` — fetches headlines + 10 official AI ecosystem changelogs (`src/lib/updates.js`)
+- `scripts/stealth-chrome.mjs` — free-first local automation via shared hidden Chrome (`127.0.0.1:9223`, Google AI Studio / Gemini App Ultra, `$0` API spend, hard `No API key selected` guard)
+- `scripts/write-brief.mjs` — writes the daily brief (defaults to free stealth Chrome; paid Gemini/Claude APIs require explicit `ALLOW_PAID_API=1` / `--allow-paid-api`)
+- `scripts/translate-updates.mjs` — generates cached Arabic summaries for multi-lab releases in `src/data/auto/updates-ar.json` via free stealth Chrome
+- `scripts/local-daily-runner.sh` — local `systemd --user` timer runner (`ai4you-daily-brief.timer`) for free daily briefs + Arabic updates
+- `scripts/generate-brand-assets.mjs` — builds favicons (`favicon.ico`, PNGs, Apple Touch, PWA manifest) and Pango/HarfBuzz-shaped Arabic RTL + English Open Graph banners (`public/og/ar/*.png`)
 - `src/data/auto/` — what the job saves (only briefs are ever edited by hand, see below)
 - `src/content/articles/` — deep dives, one Markdown file each
 - `src/data/news.js` — archive of the July and August 2026 briefs, shown on `/stories`
@@ -39,19 +43,17 @@ AI news website with a real link-management dashboard. Public site is static Ast
 - `src/pages/admin.astro` — the dashboard
 - `supabase/schema.sql` — tables + RLS policies + starter units
 
-## Daily brief
+## Daily brief & Free-First Local Stealth Chrome
 
-Once a day, after 05:00 UTC, the hourly job writes a brief from recent posts. It appears
-on the front page, on its own page (`/brief/2026-12-22`), on `/stories` and in the RSS feed. No person reads
-it first. Days with few posts have none. Set the GitHub Actions secrets `GEMINI_API_KEY`
-(Google AI Studio) and `ANTHROPIC_API_KEY` (Claude Console). Only the daily brief step receives them.
+Daily briefs and Arabic update summaries run **100% free (`$0` API spend)** on the local Linux Mint machine via `ai4you-daily-brief.timer` (`scripts/local-daily-runner.sh`), reusing the always-on hidden Chrome session (`127.0.0.1:9223` on `Xvfb :99`) signed into the owner's Google AI Ultra/Pro pool (`google AI Studio` `gemini-4-neon` High + `gemini-nano-banana-3` illustrations, with `No API key selected` asserted before every Run click, and Gemini App as free secondary fallback).
 
-Gemini 4 Neon with High thinking is the default. If Google reports exhausted credit, quota or a
-spending limit, Claude Opus 5.6 handles that stage and the rest of this attempt. The next attempt
-starts with Gemini again. A missing key leaves the other provider active. A refusal, malformed
-response or bad credential never triggers a provider switch. Each provider enforces its own
-billing settings. There is no combined dollar cap. The job still allows at most three attempts
-per UTC day across both providers.
+The paid API keys (`GEMINI_API_KEY` and `ANTHROPIC_API_KEY`) stay configured in code and GitHub Actions secrets strictly as an **explicit manual fallback** (`ALLOW_PAID_API=1 BRIEF_PROVIDER=api` or GitHub Actions `workflow_dispatch` with `run_paid_brief: true`). Scheduled runs never auto-spend paid API credits.
+
+Verify local stealth Chrome readiness at any time:
+
+```bash
+npm run chrome:check
+```
 
 The Arabic edition lives at `/ar` with its own feed at `/ar/rss.xml`. After verifying the English
 stories the job translates them and checks the translation. An incomplete or rejected translation

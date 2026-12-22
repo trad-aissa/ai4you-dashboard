@@ -336,6 +336,71 @@ async function checkHeadlines(expect) {
   ]);
 }
 
+/** Verify the 10x Updates Hub features (multi-lab filter, version diff, command palette, bookmarks, Arabic RTL). */
+async function checkUpdatesHub(expect) {
+  await Promise.all([
+    withPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, async (page) => {
+      await page.goto(`${BASE}/changelog`, { waitUntil: 'networkidle' });
+      expect(await page.locator('#up-products .up-prod-card').count() >= 10, 'updates hub has fewer than 10 tracked platforms');
+      expect(await page.locator('[data-release-card]:visible').count() >= 10, 'updates hub shows too few initial releases');
+      // Lab filter works
+      await page.locator('#up-lab-bar [data-lab="google"]').click();
+      const labs = await page.locator('[data-release-card]:visible').evaluateAll((els) => [...new Set(els.map((e) => e.dataset.lab))]);
+      expect(labs.length > 0 && labs.every((l) => l === 'google'), `Google lab filter returned labs: ${labs.join(',')}`);
+      // Reset back to all
+      await page.locator('#up-reset').click();
+      // Interactive Version Diff Drawer works
+      await page.locator('#up-open-diff').click();
+      await page.waitForSelector('#up-diff-drawer:not([hidden])');
+      expect((await page.locator('#up-diff-out').innerText()).includes('Upgrade report:'), 'version diff drawer did not render report');
+      await page.locator('#up-diff-close').click();
+      // ⌘K Command Palette opens & filters
+      await page.locator('#up-open-palette').click();
+      expect(await page.locator('#up-palette[open]').count() === 1, 'command palette dialog did not open');
+      expect(await page.locator('#up-pal-results .up-pal-item').count() >= 5, 'command palette has too few items');
+      await page.locator('#up-pal-close').click();
+      // Bookmark persists & filters
+      await page.locator('[data-release-card]:visible [data-action="bookmark"]').first().click();
+      expect(await page.locator('#up-saved-count').textContent() === '(1)', 'bookmark count did not increment');
+      await page.locator('#up-saved-btn').click();
+      expect(await page.locator('[data-release-card]:visible').count() === 1, 'saved filter did not isolate bookmarked release');
+      // Machine-readable JSON & RSS feeds exist
+      const jsonRes = await fetch(`${BASE}/updates.json`);
+      expect(jsonRes.ok, `updates.json returned ${jsonRes.status}`);
+      const json = await jsonRes.json();
+      expect(json.products.length >= 10 && json.releases.length >= 20, 'updates.json missing products or releases');
+      for (const feed of ['/updates.xml', '/ar/updates.xml']) {
+        const res = await fetch(`${BASE}${feed}`);
+        expect(res.ok && (await res.text()).includes('<rss'), `${feed} is not valid RSS`);
+      }
+    }),
+    withPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async (page) => {
+      await page.goto(`${BASE}/ar/changelog`, { waitUntil: 'networkidle' });
+      expect(await page.locator('html[lang="ar"][dir="rtl"]').count() === 1, 'Arabic updates missing RTL direction');
+      expect(await page.locator('[data-release-card]:visible').count() >= 10, 'Arabic updates shows too few releases');
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow <= 1, `Arabic updates mobile overflow: ${overflow}px`);
+    }),
+  ]);
+}
+
+/** Verify WhatsApp/Open Graph/favicon upgrade across EN and AR routes. */
+async function checkSocialMeta(expect) {
+  for (const [route, expectedOg] of [['/', '/og/index.png'], ['/ar', '/og/ar/index.png'], ['/changelog', '/og/changelog.png'], ['/ar/changelog', '/og/ar/changelog.png']]) {
+    const html = await (await fetch(`${BASE}${route}`)).text();
+    const ogImg = html.match(/property="og:image"\s+content="([^"]+)"/)?.[1] ?? '';
+    expect(ogImg.endsWith(expectedOg), `${route}: og:image is ${ogImg}, expected *${expectedOg}`);
+    expect(html.includes('property="og:image:secure_url"'), `${route}: missing og:image:secure_url`);
+    expect(html.includes('rel="manifest" href="/site.webmanifest"'), `${route}: missing web manifest link`);
+    expect(html.includes('href="/favicon.ico"'), `${route}: missing favicon.ico link`);
+    const imgRes = await fetch(`${BASE}${expectedOg}`);
+    const bytes = (await imgRes.arrayBuffer()).byteLength;
+    expect(imgRes.ok && bytes > 10_000 && bytes < 300_000, `${expectedOg}: HTTP ${imgRes.status}, ${bytes} bytes (must be <300KB for WhatsApp)`);
+  }
+  const manifestRes = await fetch(`${BASE}/site.webmanifest`);
+  expect(manifestRes.ok && (await manifestRes.json()).icons.length >= 3, 'site.webmanifest invalid');
+}
+
 /** The story shortcuts use the arrow keys; a page without stories must still scroll with them. */
 async function checkArrowKeys(expect) {
   await withPage({ reducedMotion: 'reduce' }, async (page) => {
@@ -534,7 +599,7 @@ try {
     }
   }));
 
-  const checks = [['front page', checkFrontPage], ['headlines page', checkHeadlines], ['arrow keys', checkArrowKeys], ['preloading', checkPreload]];
+  const checks = [['front page', checkFrontPage], ['headlines page', checkHeadlines], ['updates hub (EN + AR)', checkUpdatesHub], ['social & OG metadata', checkSocialMeta], ['arrow keys', checkArrowKeys], ['preloading', checkPreload]];
   if (copy) checks.push(['daily briefs', checkBriefs], ['front page with a brief', (expect) => checkFrontPage(expect, copy)]);
   await Promise.all(checks.map(async ([label, check]) => {
     const errors = [];

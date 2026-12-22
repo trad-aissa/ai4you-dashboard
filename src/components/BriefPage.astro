@@ -13,7 +13,7 @@ const date = ar ? arabicDate : utcDate;
 const path = `${prefix}/brief/${brief.day}`;
 ---
 
-<Layout title={`${name} · ai4you.site`} path={path} image={image ?? '/og/brief.png'} type="article" publishedTime={brief.written} description={brief.stories.map((s) => s.title).join(' · ')} breadcrumbs={[{ name: ar ? 'الموجزات' : 'Stories', path: prefix + '/stories' }, { name, path }]}>
+<Layout title={`${name} · ai4you.site`} path={path} image={image ?? (ar ? '/og/ar/brief.png' : '/og/brief.png')} type="article" publishedTime={brief.written} description={brief.stories.map((s) => s.title).join(' · ')} breadcrumbs={[{ name: ar ? 'الموجزات' : 'Stories', path: prefix + '/stories' }, { name, path }]}>
   <div class="brief wrap">
     <header>
       <span class="kicker">{ar ? 'الموجز اليومي' : 'Daily brief'}</span>
