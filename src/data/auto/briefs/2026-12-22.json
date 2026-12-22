@@ -1,14 +1,23 @@
 {
   "day": "2026-12-22",
   "written": "2026-12-22T13:04:35.756Z",
+  "correction": "An earlier version said that free users get a stronger model. That is Anthropic's claim, not a proven fact. Two stories about OpenAI were added.",
   "stories": [
     {
       "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at the same prices as before",
       "summary": "Anthropic says both models improve clearly on their 5.5 versions in coding, analysis and vision. Sonnet 5.6 becomes the default on the Free plan. Strict safeguards redirect some requests on biology, cybersecurity, cryptography and LLM pretraining to an earlier model.",
-      "why": "People who pay nothing get a stronger model, which may matter more than benchmark gains. The cautious safeguards could frustrate some legitimate researchers.",
+      "why": "Sonnet 5.6 also reaches people who pay nothing, which may matter more than benchmark gains. The cautious safeguards could frustrate some legitimate researchers.",
       "source": "Anthropic",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "date": "2026-12-21T23:59:59.000Z"
+    },
+    {
+      "title": "OpenAI opens its GPT-Ada model to selected partners through a new program",
+      "summary": "OpenAI Voyager gives companies and research organizations access to emerging AI capabilities, starting with GPT-Ada. OpenAI says the model can design complex chips and speed up GPU software. In its own simulated test at maximum effort, 90% of the processor designs met all criteria.",
+      "why": "The most capable tools may reach chosen partners well before the public. Most readers cannot yet check these claims for themselves.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/voyager",
+      "date": "2026-12-21T14:00:00.000Z"
     },
     {
       "title": "Anthropic tests a 14-day pause before using a new model to build better AI",
@@ -25,6 +34,14 @@
       "source": "Anthropic",
       "url": "https://www.anthropic.com/news/updating-claudes-constitution",
       "date": "2026-12-21T23:59:59.000Z"
+    },
+    {
+      "title": "Physicists use OpenAI's GPT-Ada on two long-standing theoretical problems",
+      "summary": "Two preprints describe the work, OpenAI says. One offers a simpler model of an accelerating universe in M-theory. The other sets out a way to simulate the Standard Model over time, with a proof in principle produced by GPT-Ada.",
+      "why": "It shows AI working alongside experts on deep theory, not replacing them. Preprints are early results, so other physicists' scrutiny will matter.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "date": "2026-12-21T06:00:00.000Z"
     }
   ]
 }
