@@ -325,6 +325,7 @@ try {
               headerHeight: header?.height ?? 0,
               themeBesideLogo: !brand || !theme || (theme.top < brand.bottom && theme.bottom > brand.top),
               overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              unstyledHeading: [...document.querySelectorAll('main h1')].some((h1) => !getComputedStyle(h1).fontFamily.includes('Instrument Serif')),
               atEdge,
               shownThoughHidden: [...document.querySelectorAll('[hidden]')].filter((el) => getComputedStyle(el).display !== 'none')
                 .map((el) => `${el.tagName} "${(el.textContent.trim() || el.ariaLabel || el.id).slice(0, 30)}"`),
@@ -335,6 +336,7 @@ try {
             };
           });
           if (layout.overflow > 1) errors.push(`horizontal overflow: ${layout.overflow}px`);
+          if (layout.unstyledHeading) errors.push('the page heading has the browser\'s default style');
           if (layout.atEdge.length) errors.push(`touches the screen edge: ${layout.atEdge.length} (${layout.atEdge[0]})`);
           for (const el of layout.shownThoughHidden) errors.push(`marked hidden but showing: ${el}`);
           if (viewport.name === 'desktop' && layout.headerHeight > 64) errors.push(`header is ${layout.headerHeight}px tall, not one row`);

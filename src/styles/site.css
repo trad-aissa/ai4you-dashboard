@@ -367,6 +367,10 @@ a { color: inherit; }
   margin: 16px 0 0; max-width: 15ch;
 }
 .tools-hero .lede { font-size: 17px; color: var(--muted); max-width: 52ch; margin: 18px 0 0; }
+/* top of the learn tools: playground, builder, cheat sheet, features, resources */
+.pg-hero { padding: 56px 0 28px; }
+.pg-hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 5vw, 60px); margin: 12px 0 10px; letter-spacing: -0.02em; }
+.pg-hero .lede { color: var(--muted); max-width: 64ch; }
 .dir { padding: 8px 0 72px; }
 .dir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .dir-card {
