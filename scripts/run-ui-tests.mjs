@@ -276,6 +276,20 @@ async function checkArrowKeys(expect) {
   });
 }
 
+/** Pointing at a link loads its page ahead (Chrome and Edge; other browsers skip it). */
+async function checkPreload(expect) {
+  await withPage({ viewport: { width: 1440, height: 900 } }, async (page) => {
+    await page.goto(`${BASE}/`, { waitUntil: 'load' });
+    const link = page.locator('.masthead nav a[href="/news"]');
+    await link.hover();
+    await page.waitForTimeout(500);
+    await link.click();
+    await page.waitForURL(`${BASE}/news`);
+    const from = await page.evaluate(() => performance.getEntriesByType('navigation')[0].deliveryType);
+    expect(from === 'navigational-prefetch', 'pointing at a menu link does not load its page ahead');
+  });
+}
+
 const local = process.env.BASE ? null : await serveDist();
 const BASE = (process.env.BASE ?? local.url).replace(/\/$/, '');
 const baseOrigin = new URL(BASE).origin;
@@ -375,7 +389,7 @@ try {
     }
   }));
 
-  await Promise.all([['front page', checkFrontPage], ['headlines page', checkHeadlines], ['arrow keys', checkArrowKeys]].map(async ([label, check]) => {
+  await Promise.all([['front page', checkFrontPage], ['headlines page', checkHeadlines], ['arrow keys', checkArrowKeys], ['preloading', checkPreload]].map(async ([label, check]) => {
     const errors = [];
     await check((ok, message) => { if (!ok) errors.push(message); }).catch((error) => errors.push(error.message.split('\n')[0]));
     if (errors.length) failures.push({ label, errors });

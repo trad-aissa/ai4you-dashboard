@@ -54,6 +54,10 @@ const section = here.startsWith('/learn/') ? '/learn' : here.startsWith('/news/'
     <link rel="alternate" type="application/rss+xml" title="ai4you.site — AI news" href="/rss.xml" />
     <link rel="alternate" type="application/json" title="ai4you.site — JSON feed" href="/news.json" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    {/* Loads a page ahead when a reader points at its link, on phones when the link is on
+        screen (Chrome and Edge; others skip it). Astro's own prefetch made clicks slower:
+        with Vercel's headers the browser asks for the page twice. */}
+    <script is:inline type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}]}</script>
     <meta name="theme-color" media="(prefers-color-scheme: light)" id="meta-theme-light" content="#FBFBFA" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" id="meta-theme-dark" content="#171614" />
   </head>
