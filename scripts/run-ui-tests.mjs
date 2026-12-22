@@ -393,7 +393,7 @@ async function checkBriefs(expect) {
       const html = new DOMParser().parseFromString(found.querySelector('description').textContent, 'text/html');
       return { text: html.body.textContent, images: html.images.length };
     }, `/brief/${newest}`);
-    expect(stories.every(({ title }) => item.text.includes(title)) && !item.images, `in the RSS feed the brief reads "${item.text.slice(0, 200)}" with ${item.images} images`);
+    expect(item.text.startsWith('Written by AI (Claude) from the linked sources.') && stories.every(({ title }) => item.text.includes(title)) && !item.images, `in the RSS feed the brief reads "${item.text.slice(0, 200)}" with ${item.images} images`);
 
     await page.getByRole('link', { name: /^Previous/ }).click();
     await page.waitForURL(pageOf(corrected));

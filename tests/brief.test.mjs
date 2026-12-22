@@ -39,6 +39,8 @@ for (const [name, change, problem] of [
   ['a long summary', { summary: 'word '.repeat(46) }, /45 words/],
   ['a long reason', { why: 'word '.repeat(31) }, /30 words/],
   ['an empty field', { why: ' ' }, /empty/],
+  ['a character that breaks the RSS feed', { title: 'LFM3 is faster\u0000' }, /control character/],
+  ['the same at the end, where trimming would hide it', { title: 'LFM3 is faster\f' }, /control character/],
 ]) test(name, () => { const got = storyProblem({ ...good, ...change }, source); problem ? assert.match(got, problem) : assert.equal(got, null); });
 
 const reply = (answer, more = {}) => ({ model: 'claude-opus-5-6', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(answer) }],
@@ -79,7 +81,8 @@ test('what is sent', async () => {
     isStrict(format.schema);
   }
   const [writer, checker] = requests.map((request) => JSON.parse(request.messages[0].content));
-  assert.deepEqual([writer.already_covered, writer.posts.map((p) => p.text)], [['Old news'], posts.map((p) => p.text)]);
+  // No dates: a story that names one fails the number check, unless the post's text prints it.
+  assert.deepEqual(writer, { already_covered: ['Old news'], posts: posts.map(({ source, title, text }, i) => ({ post: i + 1, source, title, text })) });
   assert.deepEqual(checker.map((item) => [item.post, item.source_title, item.source_text, item.title]),
     [[2, posts[1].title, posts[1].text, 'Title b'], [1, posts[0].title, posts[0].text, 'Title a'], [3, posts[2].title, posts[2].text, 'Title c']]);
 });

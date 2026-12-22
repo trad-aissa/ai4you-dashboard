@@ -26,7 +26,7 @@ export function GET(context) {
   const daily = briefs.map((b) => ({
     title: briefName(b.day),
     // Feed readers show a description as HTML, and these titles are plain text.
-    description: b.stories.map((s) => s.title).join(' · ').replaceAll('<', '&lt;'),
+    description: `Written by AI (Claude) from the linked sources. ${b.stories.map((s) => s.title).join(' · ').replaceAll('<', '&lt;')}`,
     link: `/brief/${b.day}`,
     pubDate: new Date(b.written),
     categories: ['daily-brief'],

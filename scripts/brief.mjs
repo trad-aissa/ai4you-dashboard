@@ -28,6 +28,7 @@ export function pickCandidates(posts) {
 
 const LIMITS = { title: [90, 'characters'], summary: [45, 'words'], why: [30, 'words'] };
 const COPIED = 12;
+const CONTROL = /[\x00-\x08\x0b\x0c\x0e-\x1f]/; // XML can't hold these: one would break the whole RSS feed
 const ADDRESS = /https?:|www\.|\b[\w-]+\.(?:com|org|net|ai|io|dev|co|app|gov|edu|site)\b/i;
 const ONE_TO_TWELVE = 'one two three four five six seven eight nine ten eleven twelve'.split(' ');
 
@@ -54,6 +55,7 @@ export function storyProblem(story, post) {
   for (const [field, [max, unit]] of Object.entries(LIMITS)) {
     const text = story[field].trim();
     if (!text) return `${field} is empty`;
+    if (CONTROL.test(story[field])) return `${field} has a control character`;
     if ((unit === 'words' ? text.split(/\s+/) : text).length > max) return `${field} is over ${max} ${unit}`;
     const wrong = numbersIn(text).find((n) => !known.has(n));
     if (wrong) return `${field} has a number that isn't in the post: ${wrong}`;
@@ -139,7 +141,7 @@ export async function writeBrief({ posts, covered, now, client, signal }) {
   try {
     const { stories } = await ask(WRITER, STORIES, {
       already_covered: covered,
-      posts: posts.map(({ source, title, date, text }, i) => ({ post: i + 1, source, title, date, text })),
+      posts: posts.map(({ source, title, text }, i) => ({ post: i + 1, source, title, text })),
     });
     const seen = new Set();
     const sound = stories.filter(({ post: number, ...story }) => {

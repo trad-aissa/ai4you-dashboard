@@ -1,4 +1,4 @@
-// Runs the real job step in a throwaway folder. fake-web.mjs answers every request, Claude's included.
+// Runs the hourly job's scripts in a throwaway folder. fake-web.mjs answers every request, Claude's included.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -33,12 +33,12 @@ async function filesIn(dir) {
   return Object.fromEntries(await Promise.all(files.map(async (f) => [f.slice(dir.length + 1), await readFile(f, 'utf8')])));
 }
 
-async function runJob({ items, pages = {}, claude = [], files = {}, key = 'test-key' }) {
+async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = [], files = {}, key = 'test-key' }) {
   const dir = await mkdtemp(join(tmpdir(), 'write-brief-'));
   try {
     const auto = join(dir, 'src/data/auto');
     const requests = join(dir, 'requests.jsonl');
-    await cp(join(ROOT, 'scripts'), join(dir, 'scripts'), { recursive: true });
+    for (const folder of ['scripts', 'src/lib']) await cp(join(ROOT, folder), join(dir, folder), { recursive: true });
     await symlink(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
     await mkdir(join(auto, 'briefs'), { recursive: true });
     for (const [name, text] of Object.entries({ 'headlines.json': JSON.stringify({ items }), ...files })) await writeFile(join(auto, name), text);
@@ -48,7 +48,7 @@ async function runJob({ items, pages = {}, claude = [], files = {}, key = 'test-
     const before = await filesIn(auto);
     // Only these settings: no key or sign-in of this computer may reach the script.
     const env = { PATH: process.env.PATH, HOME: dir, ANTHROPIC_API_KEY: key, FAKE_WEB: join(dir, 'web.json') };
-    const child = spawn(process.execPath, ['--import', FAKE_WEB, 'scripts/write-brief.mjs'], { cwd: dir, env });
+    const child = spawn(process.execPath, ['--import', FAKE_WEB, `scripts/${script}`], { cwd: dir, env });
     let output = '';
     for (const stream of [child.stdout, child.stderr]) stream.on('data', (chunk) => { output += chunk; });
     const code = await new Promise((resolve) => child.on('close', resolve));
@@ -134,6 +134,19 @@ test('a normal day', async () => {
       ({ title: `Story ${name}`, summary: 'A summary.', why: 'A reason.', source, url: `https://example.org/${name}`, date: '2026-12-21T20:00:00.000Z' })),
   });
   assert.deepEqual([log.length, log.at(-1).day, log.at(-1).result, log.at(-1).usd], [100, '2026-12-22', 'written', 0.12]);
+});
+
+test('a damaged story in an older brief does not stop the new one', async () => {
+  const { code, output, toClaude } = await runJob({ ...threePosts, claude: [written, checked], files: { 'briefs/2026-12-21.json': JSON.stringify({ stories: [null, story('x')] }) } });
+  assert.deepEqual([code, toClaude.length], [0, 2], output);
+  assert.deepEqual(JSON.parse(toClaude[0].body.messages[0].content).already_covered, ['Old x']);
+});
+
+test('the news job keeps a headline whose article has an impossible character, and never saves the article', async () => {
+  const { output, after } = await runJob({ script: 'fetch-daily.mjs', items: [], pages: { [MIT]: { body: `<rss><item><title>About d</title><link>https://example.org/d</link>
+    <pubDate>Mon, 21 Dec 2026 20:00:00 GMT</pubDate><description>Short.</description><content:encoded><![CDATA[<p>&#1114112; &#x110000; ${long('d')}</p>]]></content:encoded></item></rss>` } } });
+  const [{ id, ...headline } = {}] = JSON.parse(after['headlines.json']).items;
+  assert.deepEqual(headline, { title: 'About d', url: 'https://example.org/d', source: 'MIT Technology Review', date: '2026-12-21T20:00:00.000Z', snippet: 'Short.' }, output);
 });
 
 test('a broken log stops the job, because spending would have no limit', async () => {

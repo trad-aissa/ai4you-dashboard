@@ -42,7 +42,7 @@ async function run() {
 
   const covered = [];
   for (const name of files.slice(0, 3)) {
-    try { covered.push(...JSON.parse(await readFile(new URL(name, BRIEFS), 'utf8')).stories); } catch { console.warn(`can't read ${name}`); }
+    try { covered.push(...JSON.parse(await readFile(new URL(name, BRIEFS), 'utf8')).stories.filter(Boolean)); } catch { console.warn(`can't read ${name}`); }
   }
   const { items } = JSON.parse(await readFile(new URL('headlines.json', AUTO), 'utf8'));
   const recent = recentPosts(items, new Set(covered.map((story) => story.url)), now);

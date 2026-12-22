@@ -57,7 +57,8 @@ is not affected, and the build log says what is wrong.
 
 - **Stop all briefs:** delete the secret. The headlines keep coming.
 - **See the cost:** `src/data/auto/brief-log.json` lists every try with its result and price (`usd`).
-- **No briefs and `error: 400 invalid_request_error` in that log:** the Claude account is most likely out of credit.
+- **No briefs and `error: 400 invalid_request_error` in that log:** the Claude account is most likely out of credit, or
+  has reached the monthly limit you set.
 
 ## How placements work
 

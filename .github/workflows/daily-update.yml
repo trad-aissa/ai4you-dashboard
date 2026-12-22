@@ -50,7 +50,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Publish the brief
-        if: ${{ !cancelled() && steps.brief.outcome != 'skipped' }} # after a failed try too, so that it counts
+        if: ${{ always() && steps.brief.outcome != 'skipped' }} # after a failed or stopped try too, so that it counts
         run: |
           git add src/data/auto
           git diff --cached --quiet && exit 0
@@ -61,6 +61,6 @@ jobs:
             git clean -fdq src/data/auto/briefs
           fi
           git commit -m "chore(auto): daily brief"
-          git pull --rebase
-          git push || { sleep 10; git pull --rebase; git push; }
+          publish() { git pull --rebase && git push; }
+          publish || { sleep 10; publish; }
           [ $built = yes ]

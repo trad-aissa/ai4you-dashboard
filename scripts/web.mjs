@@ -25,10 +25,11 @@ export async function fetchText(url, timeoutMs = 20_000) {
   } finally { clearTimeout(t); }
 }
 
+const charOf = (code) => (code <= 0x10ffff ? String.fromCodePoint(code) : '\ufffd'); // the sign that browsers show too
 export const decode = (s = '') => s
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&#(\d+);/g, (_, n) => charOf(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => charOf(parseInt(n, 16)))
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
   .replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 export const stripTags = (s = '') => decode(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
