@@ -1,6 +1,49 @@
 {
-  "updated": "2026-12-21T14:13:37.358Z",
+  "updated": "2026-12-22T08:30:15.676Z",
   "claude-code": [
+    {
+      "version": "2.1.355",
+      "date": null,
+      "bullets": [
+        "Bug fixes and reliability improvements"
+      ]
+    },
+    {
+      "version": "2.1.354",
+      "date": null,
+      "bullets": [
+        "Added Claude Opus 5.6 (<code>claude-opus-5-6</code>), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok",
+        "Added Claude Sonnet 5.6 (<code>claude-sonnet-5-6</code>), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok",
+        "Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use <code>/model claude-opus-5-5</code>",
+        "Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over. Set it again with <code>/effort</code> or <code>/autocompact</code>",
+        "On Enterprise plans, Opus 5.6 and Sonnet 5.6 are off at first, and an admin can turn them on. <code>opus</code>, <code>sonnet</code> and saved 5.5 picks then use them; the default stays on Opus 5.5 for now",
+        "Opus 5.6 and Sonnet 5.6 aren't available yet on Amazon Bedrock's Mantle endpoint (<code>bedrock-mantle</code>)",
+        "Added fast mode for Opus 5.6 on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed)",
+        "Changed new sessions with fast mode on, in the terminal and VS Code, to stay on Opus 5.5 where Opus 5.6 can't run fast; pick Opus 5.6 in the model menu to switch",
+        "Changed the default Opus to one that requires data retention, unless your organization is confirmed for zero data retention with it; to stay on Opus 5.5, set <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code>",
+        "Changed the Claude apps gateway to stay on the 5.5 models: <code>auto_include_builtin_models</code> leaves out Opus 5.6 and Sonnet 5.6, which are refused until an admin lists them under <code>models</code>",
+        "Changed the default model on Microsoft Foundry to Sonnet 5.6. Deploy <code>claude-sonnet-5-6</code>, or set <code>ANTHROPIC_DEFAULT_SONNET_MODEL</code> to a model you have deployed",
+        "Changed Amazon Bedrock to stay on an older Opus and Sonnet in the EU, Japan and Australia while they have no 5.6 profile; <code>ANTHROPIC_BEDROCK_REGION_PREFIX=global</code> moves all models to global profiles",
+        "Changed Opus and Sonnet to 5.6 on Google Cloud's Agent Platform and most Bedrock regions. With no quota, requests fail or hang: set <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code> and <code>ANTHROPIC_DEFAULT_SONNET_MODEL</code>",
+        "Changed <code>sonnet</code> and <code>opusplan</code> to Sonnet 5.6 in most Bedrock regions (was 4.5) and on Claude Platform on AWS (was 4.6), which turns the to-do list off; <code>CLAUDE_CODE_ENABLE_TODO_TOOLS=1</code> keeps it",
+        "Changed terminal and VS Code sessions moved to Sonnet 5.6 on Amazon Bedrock to start in auto mode if no mode is set; set <code>disableAutoMode</code> to <code>&quot;disable&quot;</code> to stop it",
+        "Added sending local files to connectors that support it (terminal, VS Code, desktop app; not <code>-p</code>). Claude asks before the first file to each. On Team and Enterprise, an owner turns on File transfers",
+        "Added saving files that connectors offer, in <code>connector-downloads</code> under <code>~/.claude/projects</code> (terminal, VS Code, desktop app; not <code>-p</code>). On Team and Enterprise, an owner turns on File transfers",
+        "Added Shift+Up/Down (Apple Terminal: Ctrl+X then = or -) to set effort (on clouds, newest models only); not on Claude apps gateway or Claude API with telemetry off (anthropics/claude-code#61904)",
+        "Added <code>sandbox.filesystem.ask</code>: paths that sandboxed commands can't open until you allow them on a prompt",
+        "Added a notice when you resume a conversation in a terminal while it's still open in the desktop app or another terminal, because the two can't see each other's work",
+        "Added a start-up warning and a <code>/status</code> line when auto memory's <code>MEMORY.md</code> is over its 200-line or 25KB load limit",
+        "Added horizontal scrolling with the mouse for wide tables and code blocks in fullscreen, except on third-party providers; set <code>CLAUDE_CODE_HORIZONTAL_SCROLL=0</code> to wrap them instead",
+        "Added image thumbnails to the fullscreen transcript in iTerm2 3.7.9 and later, except in tmux and on third-party providers",
+        "Fixed <code>claude -p --json-schema</code> and workflow agents with a schema reporting success when the content filter stopped the reply (regression in 2.1.353)",
+        "Fixed updates through npm failing on Linux and macOS when the home folder's path has a backslash (regression in 2.1.353)",
+        "Fixed <code>/code-review --base </code> often reviewing that branch instead of your own changes (regression in 2.1.349)",
+        "Fixed subagents limited to Read, Grep and Glob receiving your recent messages in auto mode (regression in 2.1.347)",
+        "Fixed deleting a background session removing its worktree along with the uncommitted changes of another stopped session that was started inside it",
+        "Fixed a background subagent with its own worktree editing your main checkout if it had changed nothing yet and was resumed after a usage limit or its turn limit",
+        "Fixed worktrees and branches of finished agents sometimes being left behind when several agents end at the same time"
+      ]
+    },
     {
       "version": "2.1.353",
       "date": null,
@@ -770,81 +813,51 @@
         "Fixed <code>/rewind</code> closing without a word when some files could not be restored",
         "Fixed pasted images being dropped when the prompt starts with a file path such as <code>/tmp/a.txt</code>"
       ]
-    },
-    {
-      "version": "2.1.326",
-      "date": null,
-      "bullets": [
-        "Added support for turning on Code Mode while agent teams are enabled; if you already turned it on, sessions with teams on now start in Code Mode",
-        "Added a startup warning when an <code>--allowedTools</code>, <code>--disallowedTools</code> or <code>--tools</code> value has an entry that doesn't look like a complete rule",
-        "Added a message explaining why MCP servers stop loading when an administrator adds <code>managed-mcp.json</code> during a session",
-        "Added a row to <code>/status</code> that says when your provider or an environment variable such as <code>DISABLE_TELEMETRY</code> turns features off",
-        "Added a note in <code>/plugin</code> and <code>claude plugin list</code> when a malformed <code>plugin.json</code> field such as <code>author</code> or <code>homepage</code> is ignored",
-        "Added Ctrl+O to show hidden startup notices",
-        "Added a hint in the empty prompt that says what to do after a request fails",
-        "Added an <code>esc to stop</code> footer hint in a subagent's view where Esc would stop it",
-        "Added <code>OTEL_RESOURCE_INCLUDE_HOST</code> to include <code>host.name</code> and <code>host.id</code> in OpenTelemetry resource attributes (off by default)",
-        "Added <code>overflowX=&quot;scroll&quot;</code> on a mod's <code>Box</code>, and <code>maxLines</code> and <code>wrap=&quot;clip&quot;</code> on its <code>Text</code>",
-        "Fixed <code>cp</code> of a file being refused when only its source was covered by an <code>Edit</code> deny rule",
-        "Fixed Bash commands that delete or overwrite files (<code>find -delete</code>, <code>cat a &gt; b</code>, <code>sort -o</code>) being summed up in the transcript as a search or a read",
-        "Fixed a misleading &quot;Dangerous rm operation&quot; warning in the Bash permission prompt on some commands with no rm that Claude Code can't read reliably",
-        "Fixed background sessions losing the LLM gateway your shell exported after a crash, after a reopen from another folder, or when the background service lacks it: they now stop before any model request",
-        "Fixed the background service ending your own processes, such as an SSH login, when a process number on its list had been reused by another user's process",
-        "Fixed rules added in <code>/permissions</code> or at a main-conversation tool prompt, and <code>/add-dir</code> folders, looking saved when the settings file couldn't be written; the terminal now warns and names it",
-        "Fixed a failed MCP <code>headersHelper</code>, or one not run in an untrusted folder, making other sessions start without that server, for most servers with no stored OAuth refresh token",
-        "Fixed managed settings with certain key names stopping Claude Code from starting or affecting other managed files",
-        "Fixed settings files with values nested thousands of levels deep crashing Claude Code or applying only some of the time; values past 64 levels are now dropped with a warning",
-        "Fixed a settings file saved with an error mid-session being skipped silently; a warning now names the file",
-        "Fixed the subagent model set in managed settings not applying in Claude Desktop's Code tab; it now overrides your own, as in a terminal, unless those settings also pick a provider or gateway",
-        "Fixed sandboxed commands failing to start on Linux when the home or config directory is reached through a symlink into <code>/net</code> and sandbox settings deny reads of it",
-        "Fixed empty placeholder files, including <code>.git/config.lock</code>, sometimes being left in the project on Linux when Claude Code was stopped during a sandboxed command",
-        "Fixed Up then Enter answering Yes at the folder trust prompt shown under an already trusted parent folder",
-        "Fixed an extra Enter at the end of setup accepting the offer to make auto mode the default",
-        "Fixed a message typed over the startup auto mode offer being lost, and its Enter accepting the offer",
-        "Fixed a note typed on a permission prompt being sent to Claude after Tab had hidden it",
-        "Fixed PreToolUse hooks in managed settings leaving no OpenTelemetry <code>tool_decision</code> event or <code>permission_denials</code> entry when they refused a direct tool call",
-        "Fixed letters typed over <code>/sandbox</code> or a delete question in <code>/permissions</code> moving the selection",
-        "Fixed resumed sessions losing recent turns after a crash when the previous turn ended with an empty reply"
-      ]
-    },
-    {
-      "version": "2.1.325",
-      "date": null,
-      "bullets": [
-        "Fixed a security issue in how zstd-compressed responses are decoded",
-        "Added a spinner tip in VS Code and similar integrated terminals about re-running a notebook cell, shown once Claude has read or edited a Jupyter notebook",
-        "Added a line under the error shown when your organization's policy blocks a request, saying how to continue: run <code>/rewind</code> and change the message, or run <code>/clear</code>",
-        "Added a note for Claude when a sandboxed <code>git checkout</code>, <code>git stash</code> or autostash pull cannot update protected files such as those in <code>.claude</code>",
-        "Fixed <code>/security-review</code> and skills' inline git commands stopping with an error in worktrees of bare repositories, <code>--separate-git-dir</code> checkouts and Android <code>repo</code> checkouts",
-        "Fixed subagents with their own model being moved to the plan-mode model when the model setting is <code>opusplan</code> or <code>haiku</code>",
-        "Fixed subagents on a different model sizing file reads and MCP results with the main session's model",
-        "Fixed sessions on many third-party gateways and Foundry stopping with a context length error on every turn instead of compacting",
-        "Fixed recent turns sometimes going missing from a resumed session after Claude Code stopped without a clean exit",
-        "Fixed shell commands running in the launch directory after the working directory was deleted; the command now fails with a message and can be re-issued",
-        "Fixed an approved plan edit being lost when the <code>plansDirectory</code> folder can't take it: the plan is now saved in the default plans folder, and a warning says where and why",
-        "Fixed a saved <code>sonnet[1m]</code> model setting being rewritten on a new install to a model id the API rejects",
-        "Fixed focus view hiding the reply to your prompt when a scheduled task replied after it",
-        "Fixed the prompt sometimes missing from a background subagent's view when fullscreen is off",
-        "Fixed long options in lists and permission prompts being partly overwritten when they wrap, and first-run screens losing lines on narrow terminals",
-        "Fixed startup warnings about permission rules and the &quot;N MCP servers need authentication&quot; notice being recorded as seen when they were scrolled out of view",
-        "Fixed the welcome header showing control characters or splitting across lines when an agent's name or the working folder contains them or a line break",
-        "Fixed the red error shown when Claude tries a command only you can run: a dim line now says it runs only when you type it at the prompt",
-        "Fixed <code>/stats</code> showing an Active days total that was one day too high",
-        "Fixed <code>/insights</code> saying a report was ready when no session qualified for analysis, and writing two values into its HTML report without escaping them",
-        "Fixed <code>/voice</code> saying voice mode changed when managed settings, <code>--settings</code>, or the project's <code>.claude/settings.json</code> or <code>.claude/settings.local.json</code> kept it as it was; it now says what holds it",
-        "Fixed the IDE welcome dialog showing Cmd+Esc for Quick Launch on Windows and Linux",
-        "Fixed Slack app tips showing when your organization's policy denies cloud sessions",
-        "Fixed <code>claude purge</code> hanging silently when there is no terminal to read keys from, and its project picker and <code>-i</code> prompts ignoring the keyboard when stdin is piped",
-        "Fixed <code>claude plugin eval --output-dir ''</code> writing the report into the current folder; it now exits with an error",
-        "Fixed <code>claude -p</code> text output on a terminal passing control sequences other than text styling; pipes and files are unchanged",
-        "Fixed leftover <code>.oauth_refresh.lock.owner.tmp.*</code> files piling up in the config directory",
-        "Fixed <code>/fast</code> saying &quot;Fast mode has been disabled by your organization&quot; under the keyless Console sign-in, where Claude Code had not asked the server",
-        "Fixed <code>/model</code> saying that your organization restricts a model when Claude Code could not check that, for example with no network",
-        "Fixed &quot;Sign in with your Console account&quot; in <code>/login</code> replacing your existing login when you pressed Esc right after the browser step"
-      ]
     }
   ],
   "codex": [
+    {
+      "version": "0.180.0-alpha.23",
+      "date": "2026-12-22T07:21:31.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.23"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.22",
+      "date": "2026-12-22T05:12:58.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.22"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.21",
+      "date": "2026-12-22T03:45:51.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.21"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.20",
+      "date": "2026-12-22T01:27:43.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.20"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.19",
+      "date": "2026-12-21T20:57:22.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.19"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.18",
+      "date": "2026-12-21T18:02:07.000Z",
+      "bullets": [
+        "Release 0.180.0-alpha.18"
+      ]
+    },
     {
       "version": "0.180.0-alpha.16",
       "date": "2026-12-21T10:23:41.000Z",
@@ -941,57 +954,6 @@
       "date": "2026-12-16T04:53:59.000Z",
       "bullets": [
         "Release 0.180.0-alpha.2"
-      ]
-    },
-    {
-      "version": "0.179.0-alpha.5",
-      "date": "2026-12-16T02:26:00.000Z",
-      "bullets": [
-        "Release 0.179.0-alpha.5"
-      ]
-    },
-    {
-      "version": "0.178.0",
-      "date": "2026-12-15T22:13:51.000Z",
-      "bullets": [
-        "- New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured.",
-        "Choose **Try in this thread** to switch without changing your saved default. (#67276, #67370, #67380) - In supported chats, run <code>/goal</code> on its own, then send your task.",
-        "Use <code>/persistent</code> to toggle Persistent mode and <code>Tab</code> to steer the current turn, even while it sleeps. (#67312, #67313, #67314, #67315) - Windows users can now open Cloud chats through the experimental <code>/agents</code> integration.",
-        "In Cloud chats, type <code>$</code> to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. (#66826, #66867, #66941, #67294) - Choose a custom MCP footer from <code>/statusline</code> in local chats without enabling an experimental setting or restarting Codex. (#66774) - <code>/status</code> shows monthly spending for supported providers and gateways.",
-        "Codex warns you at 70% and 85% of your spending limit. (#66752, #66772, #66783) - <code>codex exec --json</code> reports previously missing tool calls, hook prompts, and subagent activity.",
-        "It also labels warnings so scripts can distinguish them from errors. (#66906) - Switching, resuming, or forking chats preserves each chat’s permissions and workspace folders.",
-        "Codex holds queued prompts if it can’t confirm a permission change after reconnecting. (#67507, #67508, #67511, #67512, #67519) - <code>codex exec resume</code> and <code>codex exec fork</code> retain the saved model, provider, and reasoning effort unless overridden.",
-        "Both now append piped input to an explicit prompt. (#66960, #67523) - <code>codex exec</code> waits for an active goal’s follow-up turns before returning the final answer. (#66928) - Reconnecting to Cloud recovers missed replies and keeps your draft editable.",
-        "Codex holds messages for review when it can’t tell whether they were delivered. (#67295, #67361) - Linux and macOS sandboxes keep protected workspace metadata read-only when writable folders overlap. (#66733, #67048, #67096) - On Unix, Codex now stops child processes left behind by local MCP servers during shutdown or after startup fails. (#66779) - The custom status line guide explains how to check which UI elements a Codex client supports and handle older clients. (#66773) - The app-server reference shows how to load images and tool output on demand when reading chat history. (#66785, #67260) - Linux x86-64 musl builds now run on older CPUs that lack AVX or BMI2. (#66998) - The exec server now handles up to 32 requests per connection concurrently by default.",
-        "File changes and writes to each process’s standard input still run in order. (#66666, #67159, #67263) Full Changelog: https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.178.0 - #66606 Preserve agent messages during hosted turn handoff @jif-oai - #66608 Bump <code>aws-config</code> to 1.8.13 @andy-tang-oai - #66615 Make exec-server file opens safe to cancel @anp-oai - #66620 Share MCP tool call event helpers with resource operations @jif-oai - #66624 Make Guardian checkpoint recovery expectations explicit @jif-oai - #66626 Resolve network approvals alongside their telemetry outcomes @jif-oai - #66630 Consolidate <code>view_image</code> detail and resolution tests @jif-oai - #66631 Expose generated images in thread turn metadata @btraut-openai - #66635 Consolidate legacy warning detection in contextual user messages @jif-oai - #66636 Centralize tool call and output matching in conversation history @jif-oai - #66637 Use a semaphore to serialize session network approvals @jif-oai - #66638 Avoid unnecessary clones when filtering tool call metadata @jif-oai - #66639 Normalize unsupported images and audio in one pass @jif-oai - #66640 Keep TUI prompt text readable on tinted backgrounds @fcoury-oai - #66644 Route TUI conversations by the selected view's backend @bc-openai - #66647 Test that network approval reads wait for session policy commits @jif-oai - #66650 Add metrics for Guardian probe comparisons @jif-oai - #66651 Stabilize safety buffering retry confirmation snapshots @jif-oai - #66656 Summarize intermediate activity in turn metadata @btraut-openai - #66664 Reject FIFO destinations in exec-server writes and copies @jif-oai - #66666 Preserve filesystem mutation order in exec-server @jif-oai - #66668 Avoid copying command output in unified exec @jif-oai - #66669 Share JSON output handling across multi-agent tools @jif-oai - #66672 Reduce path processing when refreshing turn diffs @jif-oai - #66675 Pin Linux sandbox helpers across Codex upgrades @iceweasel-oai - #66676 Keep cleaning stale helper directories after an error @chess-oai - #66678 Expose subagent activity in thread turn metadata @btraut-openai - #66685 Share Guardian elastic limits across sync review and async scoring @ioanbudea-OAI - #66686 Ignore Git replacement refs in baseline repositories @andy-tang-oai - #66689 Recover rejected config server OAuth grants at startup @vishnu-oai - #66691 Report uncollected Code Mode cells as unavailable @euroelessar - #66692 Group web search details in one turn metadata record per item @btraut-openai - #66693 Use a base WebSocket warm-up on cold resume @bkotsopoulos - #66696 Extract macOS release signing and verification into composite actions @tarunoai - #66699 Cache intrinsic height measurements in TUI tree layout @joesavona - #66700 Remove JSON size telemetry from MCP binding capture @dkovalenko-oai - #66701 Fall back to native web search when a thread cannot use Search MCP @willson-oai - #66702 Allow Search MCP through local Apps gateways @willson-oai - #66707 Update Windows CI setup and filesystem regression tests @chess-oai - #66710 Adopt Apps tool catalog updates during active MCP calls @fahad-OAI - #66713 Retry transient WinGet fork sync failures @imac-oai - #66714 Dismiss TUI getting-started tips after the first submission @imac-oai - #66721 Support Daybreak with command-authenticated model providers @pash-openai - #66723 Scope <code>command/exec</code> workspace writes to the selected project @dkovalenko-oai - #66724 Extract request preparation helpers and add prewarm test controls @bkotsopoulos - #66725 Add opt-in workspace roots to hook inputs @Aismit - #66731 Cancel one-shot fuzzy file searches on client disconnect @chess-oai - #66732 Pass turn and tool call IDs to the time provider @euroelessar - #66733 Harden sandbox write protections for workspace metadata @viyatb-oai - #66734 Keep filesystem watch cleanup from delaying <code>SessionEnd</code> hooks @etraut-openai - #66735 Add a test-only credential file masker to the network proxy @viyatb-oai - #66736 Preserve native scrollback over SSH with VTE 0.76.0 @apanasenko-oai - #66737 Use the built-in status line in native Cloud sessions @joesavona - #66738 Honor app-server policy for custom TUI status lines @joesavona - #66740 Add model catalog time budgets for root Persistent turns @rka-oai - #66742 Revalidate plugin recommendations after initial inventory sync @apanasenko-oai - #66743 Reduce filesystem work during skill discovery @chess-oai - #66744 Discover Search MCP tools for the active model @fahad-OAI - #66749 Enforce sandbox mode allowlists for root-write profiles @aionescu-oai - #66750 Reuse executor config reads for HTTP MCP discovery @won-openai - #66752 Show custom provider monthly spend in the TUI @alexsong-oai - #66753 Resolve image edit paths in the selected environment @sayan-oai - #66758 Expose file edits in app-server turn metadata @btraut-openai - #66761 Name Cloud threads from their first saved prompt @bc-openai - #66762 Hand off realtime voice between Codex terminals @bc-openai - #66763 Share resolved TUI keymaps across the composer and editor @bc-openai - #66766 Skip filesystem normalization for exact thread cwd matches @charliemarsh-oai - #66770 Trim tool completion payloads when parsing model context @owenlin0 - #66771 Attribute engine timing to sampling on the turn critical path @akak-oai - #66772 Warn about approaching monthly provider spend limits in the TUI @alexsong-oai - #66773 Version the TUI rendering contract for UI extensions @joesavona - #66774 Enable custom MCP status line providers by default @joesavona - #66775 Improve context token estimates for inline audio @wei-openai - #66779 Clean up local stdio MCP descendants on Unix @charliemarsh-oai - #66782 Skip MCP startup notifications for ChatGPT mobile remote control @apanasenko-oai - #66783 Read usage and spend limits from managed gateways @alexsong-oai - #66784 Honor configured read roots in Windows sandbox setup @zm-oai - #66785 Defer inline images in app-server thread history lists @prajna-oai - #66789 Preserve subagent and side-chat views across TUI thread switches @bc-openai - #66792 Reuse the first history batch across Agents Overview search edits @bc-openai - #66793 Fix PID file publication on Windows daemon startup @etraut-openai - #66794 Add <code>g</code> and <code>G</code> navigation to the Agent Command Center @bc-openai - #66796 Preserve Cloud plugin and connector mentions in the TUI @bc-openai - #66798 Expose thread item revisions for cache reuse across resume @jimmyl-oai - #66812 Expose MCP tool calls in app-server turn metadata @btraut-openai - #66818 Let hosts disable app tool preapprovals @rhan-oai - #66826 Support uploaded skill mentions in Cloud TUI threads @bc-openai - #66830 Fix JSON-RPC response matching in app-server tests @euroelessar - #66831 Show thread renames immediately in the TUI @bc-openai - #66839 Suppress completion reports for standalone subagent compaction @jif-oai - #66848 Keep user input queued in the conditional interrupt test @jif-oai - #66860 Queue TUI prompts while switching to Cloud @bc-openai - #66867 Enable the experimental Cloud backend in the Windows TUI @bc-openai - #66900 Keep the Command Center dock visible while a new session loads @imac-oai - #66901 Show task startup progress in the Command Center @imac-oai - #66903 Batch line scrolling in the TUI transcript @etraut-openai - #66904 Resolve local <code>codex exec</code> sessions by name in session commands @etraut-openai - #66906 Report more tool and sub-agent activity in <code>codex exec --json</code> @etraut-openai - #66907 Add an opt-in Search MCP preference for local CLI threads @willson-oai - #66924 Expose tool cards in app-server turn metadata @btraut-openai - #66925 Make Guardian direct review preparation explicit @swastik-oai - #66926 Support guardian review of recorded native agent calls @swastik-oai - #66928 Keep codex exec running across active goal turns @etraut-openai - #66931 Classify early app-server exits in daemon startup metrics @etraut-openai - #66932 Add display-only previews for native Cloud threads @bc-openai - #66934 Retry transient rusty_v8 release asset download failures @imac-oai - #66935 Add plugin metadata for grouped skill catalogs @adaley-openai - #66936 Let skills.read open host skills by name @adaley-openai - #66937 Repaint styled spaces exposed by overlapping wide glyphs @fcoury-oai - #66941 Support installed plugin skill mentions in Cloud threads @bc-openai - #66943 Keep Linux sandbox workloads tied to their launchers @jackz100 - #66947 Add hosted MCP tool cards to turn metadata @btraut-openai - #66951 Hide the safety buffering UI when the server releases buffering @jif-oai - #66956 Route policy discovery by ChatGPT account @jackz100 - #66958 Tell Guardian reviewers not to execute proposed actions @felixxia-oai - #66960 Preserve saved model settings in <code>codex exec</code> @etraut-openai - #66966 List host skills by name when <code>skills.read</code> is available @adaley-openai - #66968 Broker file-based credentials through the HTTPS proxy @viyatb-oai - #66969 Show retry guidance for terminal rate-limit errors @etraut-openai - #66970 Enable active Tempest review for the TUI @bc-openai - #66971 Move default shell detection off the async worker @zm-oai - #66972 Reuse discovered skill roots when loading plugins @zm-oai - #66973 Forward OpenAI credentials through authenticated gateways @smurching-oai - #66974 Skip rusty_v8 Git submodules in macOS Cargo release builds @imac-oai - #66979 Skip redundant config reloads for repeated feature settings @bz-openai - #66985 Wait for artifact DNS before uploading macOS release packages @imac-oai - #66987 Support file credential placeholders in Bearer and Basic auth @viyatb-oai - #66989 Add test-only support for grouping prompt catalog skills by plugin @adaley-openai - #66993 Budget prior reviews in the Guardian async scorer @ioanbudea-OAI - #66994 Check managed worktree source trust independently of permissions @etraut-openai - #66995 Reuse sandboxed filesystem helpers for read requests @dkovalenko-oai - #66997 Add plugin filtering to <code>skills.list</code> @adaley-openai - #66998 Preserve baseline x86-64 compatibility for Linux musl releases @etraut-openai - #66999 Surface gateway spend-limit errors with actionable guidance @alexsong-oai - #67005 Preview Cloud tasks while opening them from Command Center @bc-openai - #67010 Correct the shell output budget descriptions in Code Mode @anp-oai - #67019 Add budgeted rendering for grouped skill catalogs @adaley-openai - #67023 Retry Responses WebSockets after an HTTP fallback cooldown @apanasenko-oai - #67029 Add support for saving a second ChatGPT login @dhruvgupta-oai - #67030 Report deferred tools in incremental tool updates @akira-oai - #67043 Keep Linux sandbox credential files masked across host rotation @viyatb-oai - #67048 Preserve sandbox metadata protections across temporary write grants @viyatb-oai - #67052 Render grouped skill catalogs in World State @adaley-openai - #67057 Trace step preparation timing and candidate selection @dozaki-openai - #67060 Add retry and exit choices after TUI reconnect failures @etraut-openai - #67066 Share model defaults between Local and Cloud conversations @bc-openai - #67074 Skip speculative WebSocket warmup when a turn arrives first @charliemarsh-oai - #67075 Measure first-turn waits for startup WebSocket prewarm @charliemarsh-oai - #67076 Make the skill catalog layout configurable per model @adaley-openai - #67077 Accept image responses with unknown quality values @alicec-oai - #67096 Preserve write restrictions across overlapping Seatbelt grants @viyatb-oai - #67107 Defer command environment setup to the sandboxed credential-file child @viyatb-oai - #67125 Forward turn submitter session attribution over Responses WebSockets @kev-oai - #67130 Keep writable roots visible when sandbox metadata cannot resolve @viyatb-oai - #67139 Wake idle hosted roots on agent messages @jif-oai - #67142 Use stable fixture auth in the Dot image reconnect test @jif-oai - #67159 Preserve stdin write order in exec-server @jif-oai - #67227 Restore the previous sidebar view after closing a link @fcoury-oai - #67243 Add Bazel schema exporters and analysis-only CI checks @aibrahim-oai - #67245 Box TUI sidebar agent navigation futures @aibrahim-oai - #67246 Reuse TUI UI Tree layouts across measurement and repaint @joesavona - #67248 Allocate TUI row widths up front and verify them against Chromium @joesavona - #67257 Use the per-thread store for TUI root session state @bc-openai - #67259 Reduce package smoke test work and trim the Bazel V8 checkout @aibrahim-oai - #67260 Support image and output deferral in <code>thread/items/read</code> @charliemarsh-oai - #67261 Update thread recency when <code>turn/steer</code> succeeds @charliemarsh-oai - #67262 Add opt-in Seatbelt protection for credential files @viyatb-oai - #67263 Enable concurrent exec-server requests by default @jif-oai - #67268 Keep visible Cloud threads subscribed across navigation @bc-openai - #67272 Batch Bazel libtest shard selection for Codex CLI suites @aibrahim-oai - #67273 Resolve plugin metrics against canonical executor paths @wiltzius-openai - #67275 Estimate streamed WAV audio tokens from complete frames @ax-openai - #67276 Add GPT-6.3 Astra to the Codex model catalogs @andrewgu-oai - #67278 Support fixed dynamic tool catalogs on ephemeral threads @Aismit - #67279 Expose item revisions on experimental turn summary pages @btraut-openai - #67280 Group login tests by Bazel shard and split large suites across workers @aibrahim-oai - #67284 Speed up package smoke builds @aibrahim-oai - #67285 Track task roots per TUI thread view @bc-openai - #67286 Extract plugin materialization into a dedicated crate @TAFOYA-OAI - #67288 Add an extension lifecycle hook for thread reattach @chiam-oai - #67290 Unload idle V2 child threads with only progress observers @dkovalenko-oai - #67291 Keep TUI subagent navigation state with its task @bc-openai - #67292 Require recovery when a sealed realtime handoff is canceled @owenlin0 - #67294 Support built-in ChatGPT skills in Cloud prompts @bc-openai - #67295 Preserve transcript continuity when reconnecting to Cloud @bc-openai - #67298 Verify Dot room access against the selected ChatGPT account @fcoury-oai - #67303 Make model-facing ID maps serializable and share allocation logic @zm-oai - #67304 Scope inherited Bazel skip filters to two Windows test targets @aibrahim-oai - #67305 Preload visible cloud threads without selecting them @bc-openai - #67306 Add per-command revocation for proxy file credentials @viyatb-oai - #67312 Add a <code>/persistent</code> toggle to the TUI @etraut-openai - #67313 Show persistent turn status and let Tab steer in the TUI @etraut-openai - #67314 Enable persistent mode with <code>/goal</code> in the TUI @etraut-openai - #67315 Use persistent mode for goals in eligible new TUI chats @etraut-openai - #67320 Replay unfinished items when clients resume a running thread @owenlin0 - #67321 Retry macOS voice release builds on transient GitHub download failures @imac-oai - #67322 Install and remove remote plugin bundles with their receipts @TAFOYA-OAI - #67324 Preserve trailing line endings when masking whole credential files @viyatb-oai - #67328 Keep Apps verification prompts open when users steer a turn @hlevy-openai - #67337 Initialize <code>response_tasks</code> in <code>ThreadState::default()</code> @seanh-oai - #67338 Defer Statsig setup when account credentials have a refresh failure @iceweasel-oai - #67347 Exclude parent reasoning ciphertext from Guardian history @owenlin0 - #67348 Validate app-server config overrides and preserve saved daemon toggles @bc-openai - #67349 Use current chat settings for TUI actions and reload preferences locally @etraut-openai - #67350 Add 1.5, 3, and 5 MiB bucket boundaries to rollout size histograms @owenlin0 - #67352 Update when Guardian requests a rationale for scored reviews @aqin-oai - #67353 Place additional context before <code>AGENTS.md</code> instructions @dylan-hurd-oai - #67359 Upgrade <code>rmcp</code> to 3.12.1 and preserve MCP client compatibility @callie-openai - #67360 Page older history on demand for preloaded Cloud threads in the TUI @bc-openai - #67361 Keep TUI drafts editable while connecting to Cloud @bc-openai - #67365 Track visible Cloud threads for Command Center subscriptions @bc-openai - #67370 Offer a thread-only GPT-6.3 Astra trial in the TUI @bc-openai - #67380 Select TUI model defaults by plan and honor upgrade opt-outs @bc-openai - #67412 Build sandboxed V8 with Bazel for Cargo builds of the Code Mode host @seanh-oai - #67501 Stop inheriting the source turn’s access program for composer predictions @keyz - #67507 Keep TUI permissions scoped to the active thread @etraut-openai - #67508 Preserve saved permissions when switching threads in the TUI @etraut-openai - #67511 Preserve saved workspace roots when resuming threads in the TUI @etraut-openai - #67512 Preserve parent permissions and workspace roots in TUI session forks @etraut-openai - #67519 Preserve saved permissions and verify overrides in <code>codex fork</code> @etraut-openai - #67523 Append piped stdin to explicit prompts in <code>exec resume</code> and <code>exec fork</code> @etraut-openai"
-      ]
-    },
-    {
-      "version": "0.179.0-alpha.4",
-      "date": "2026-12-15T16:40:51.000Z",
-      "bullets": [
-        "Release 0.179.0-alpha.4"
-      ]
-    },
-    {
-      "version": "0.179.0-alpha.3",
-      "date": "2026-12-15T04:06:58.000Z",
-      "bullets": [
-        "Release 0.179.0-alpha.3"
-      ]
-    },
-    {
-      "version": "0.179.0-alpha.2",
-      "date": "2026-12-14T22:08:07.000Z",
-      "bullets": [
-        "Release 0.179.0-alpha.2"
-      ]
-    },
-    {
-      "version": "0.178.0-alpha.7",
-      "date": "2026-12-14T20:04:22.000Z",
-      "bullets": [
-        "Release 0.178.0-alpha.7"
       ]
     }
   ]
