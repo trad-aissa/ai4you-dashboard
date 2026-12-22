@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { beforeEach, mock, test } from 'node:test';
-import { briefName, freshBrief, readBriefs } from '../src/lib/briefs.js';
+import { briefName, freshBrief, inArabic, readBriefs } from '../src/lib/briefs.js';
 
 const story = { title: 'T', summary: 'S', why: 'W', source: 'OpenAI', url: 'https://example.org/1', date: '2026-12-21T10:00:00.000Z' };
 const file = (day, more = {}) => [`./auto/briefs/${day}.json`, JSON.stringify({ day, written: `${day}T05:20:00.000Z`, stories: [story, story, story], ...more })];
@@ -44,3 +44,12 @@ test('a brief leads for 36 hours', () => {
 });
 
 test('a brief is named after its day', () => assert.equal(briefName('2026-12-22'), 'AI brief, December 22, 2026'));
+
+test('Arabic briefs keep the original links and skip incomplete translations', () => {
+  const ar = { stories: [{ title: 'العنوان', summary: 'الملخص', why: 'الأهمية', url: 'https://invalid.test' }] };
+  const original = { stories: [story], ar };
+  assert.deepEqual(inArabic(original)[0].stories[0], { ...story, title: 'العنوان', summary: 'الملخص', why: 'الأهمية' });
+  for (const value of [undefined, {}, { stories: [] }, { stories: [null] }]) {
+    assert.deepEqual(inArabic({ ...original, ar: value }), []);
+  }
+});

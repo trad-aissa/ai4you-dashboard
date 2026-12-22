@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { arabicBriefs, illustration } from '../../data/briefs.js';
+import { arabicDate } from '../../lib/briefs.js';
+import headlines from '../../data/auto/headlines.json';
+import { frontPage } from '../../lib/front-page.js';
+
+const brief = arabicBriefs[0];
+const { latest } = frontPage(headlines.items, brief);
+const image = brief && illustration(brief.day);
+---
+<Layout path="/ar" title="أخبار الذكاء الاصطناعي بالعربية | ai4you.site" description="موجز لأهم أخبار الذكاء الاصطناعي، من إصدارات النماذج إلى نتائج الأبحاث، مع مصادر كل خبر وأثره على المستخدمين.">
+  <div class="wrap edition">
+    <section>
+      <h1>الذكاء الاصطناعي اليوم</h1>
+      {brief ? <>
+        <p class="meta">آخر موجز · {arabicDate(brief.day)} · أُعدّ بالذكاء الاصطناعي</p>
+        {image && <img width="1200" height="630" src={image} alt="" />}
+        {brief.stories.map((story, i) => <article>
+          <h2><a href={story.url}><bdi dir="rtl">{story.title}</bdi></a></h2>
+          <p>{story.summary}</p>
+          {i === 0 && <p><strong>لماذا يهمّك؟</strong> {story.why}</p>}
+          <p class="meta">المصدر: <bdi>{story.source}</bdi></p>
+        </article>)}
+        <a class="more" href={`/ar/brief/${brief.day}`}>اقرأ الموجز كاملًا ←</a>
+      </> : <p>تابع أحدث العناوين من مصادرها مباشرة، أو اطّلع على <a href="/ar/learn">أدلّة الاستخدام</a>.</p>}
+    </section>
+    <aside aria-label="آخر العناوين">
+      <h2>من الصحافة والمختبرات</h2>
+      <p class="meta">العناوين بلغة المصدر · {arabicDate(headlines.updated)}</p>
+      {latest.map((item) => <a class="headline" href={item.url}>
+        <bdi class="meta">{item.source}</bdi>
+        <span lang="en" dir="auto">{item.title}</span>
+      </a>)}
+      <a class="more" href="/ar/news">جميع العناوين ←</a>
+    </aside>
+  </div>
+</Layout>
+<style>
+  .edition { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 32px 64px; padding-block: 32px 68px; overflow-wrap: anywhere; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(26px, 3.3vw, 40px); }
+  h2 { font-size: clamp(21px, 2.2vw, 26px); }
+  aside h2 { padding-block-start: 8px; }
+  article { border-block-start: 1px solid var(--hairline); padding-block: 22px; }
+  article:first-of-type { border-block-start: 2px solid var(--ink); }
+  article:first-of-type h2 { font-size: clamp(24px, 2.5vw, 32px); }
+  p { margin-block-start: 10px; line-height: 2; }
+  .meta { color: var(--muted); font-size: 13px; }
+  p.meta { margin: 6px 0 14px; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .headline { display: block; padding-block: 12px; border-block-start: 1px solid var(--hairline); }
+  .headline span { display: block; font: 600 17px/1.45 'Instrument Sans Variable', sans-serif; margin-block-start: 4px; }
+  img { height: auto; width: 100%; margin-block-end: 24px; border-radius: 10px; }
+  .more { display: inline-block; color: var(--link); margin-block-start: 14px; font-weight: 600; }
+  @media(max-width: 800px) { .edition { grid-template-columns: 1fr; } }
+</style>

@@ -21,6 +21,8 @@ const brief = (day, name, more = {}) => JSON.stringify({ day, written: `${day}T0
 const written = { json: { stories: [1, 2, 3].map((post) => ({ post, companies: [], title: `Story ${'abc'[post - 1]}`, summary: 'A summary.', why: 'A reason.' })) } };
 const checked = { json: { checks: [1, 2, 3].map((post) => ({ post, verdict: 'ok', reason: '' })) } };
 
+const translation = { json: { stories: [1, 2, 3].map((post) => ({ post, title: 'عنوان الخبر', summary: 'تفاصيل الخبر', why: 'أهمية الخبر' })) } };
+const bilingual = [written, checked, translation, checked];
 const threePosts = {
   items: [item('OpenAI', 'a'), item('Google AI', 'b'), item('Anthropic', 'c')],
   pages: Object.fromEntries(['a', 'b', 'c'].map((name) => [`https://example.org/${name}`, page(name)])),
@@ -33,7 +35,7 @@ async function filesIn(dir) {
   return Object.fromEntries(await Promise.all(files.map(async (f) => [f.slice(dir.length + 1), await readFile(f, 'utf8')])));
 }
 
-async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = [], files = {}, key = 'test-key' }) {
+async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = [], gemini, files = {}, key = 'test-key' }) {
   const dir = await mkdtemp(join(tmpdir(), 'write-brief-'));
   try {
     const auto = join(dir, 'src/data/auto');
@@ -43,11 +45,11 @@ async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = 
     await mkdir(join(auto, 'briefs'), { recursive: true });
     for (const [name, text] of Object.entries({ 'headlines.json': JSON.stringify({ items }), ...files })) await writeFile(join(auto, name), text);
     await writeFile(requests, '');
-    await writeFile(join(dir, 'web.json'), JSON.stringify({ pages, claude, requests }));
+    await writeFile(join(dir, 'web.json'), JSON.stringify({ pages, claude, gemini, requests }));
 
     const before = await filesIn(auto);
     // Only these settings: no key or sign-in of this computer may reach the script.
-    const env = { PATH: process.env.PATH, HOME: dir, ANTHROPIC_API_KEY: key, FAKE_WEB: join(dir, 'web.json') };
+    const env = { PATH: process.env.PATH, HOME: dir, ANTHROPIC_API_KEY: key, GEMINI_API_KEY: gemini ? 'fake-google' : '', FAKE_WEB: join(dir, 'web.json') };
     const child = spawn(process.execPath, ['--import', FAKE_WEB, `scripts/${script}`], { cwd: dir, env });
     let output = '';
     for (const stream of [child.stdout, child.stderr]) stream.on('data', (chunk) => { output += chunk; });
@@ -56,7 +58,7 @@ async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = 
     const after = await filesIn(auto);
     const sent = (await readFile(requests, 'utf8')).split('\n').filter(Boolean).map((line) => JSON.parse(line));
     const [toClaude, toWeb] = [true, false].map((is) => sent.filter(({ url }) => url.startsWith('https://api.anthropic.com/') === is));
-    return { code, output, before, after, toClaude, toWeb: toWeb.map(({ url }) => url).sort(), get log() { return JSON.parse(after['brief-log.json'] ?? '[]'); } };
+    return { code, output, before, after, toClaude, google: toWeb.filter(({ url }) => url.includes('generativelanguage.googleapis.com')), toWeb: toWeb.filter(({ url }) => !url.includes('generativelanguage.googleapis.com')).map(({ url }) => url).sort(), get log() { return JSON.parse(after['brief-log.json'] ?? '[]'); } };
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -92,9 +94,9 @@ test('a page or feed that fails once is asked again', async () => {
       'https://example.org/b': ['timeout', page('b')],
       [SIMON]: [{ status: 502 }, { body: `<feed><entry><title>About c</title><link href="https://example.org/c"/><summary>${long('c')}</summary></entry></feed>` }],
     },
-    claude: [written, checked],
+    claude: bilingual,
   });
-  assert.equal(toClaude.length, 2, output);
+  assert.equal(toClaude.length, 4, output);
 });
 
 test('a normal day', async () => {
@@ -107,7 +109,7 @@ test('a normal day', async () => {
       [SIMON]: { body: `<feed><entry><title>About c</title><link href="https://example.org/c"/><summary type="html">&lt;p&gt;${long('c')}&lt;/p&gt;</summary></entry></feed>` },
       [MIT]: { body: `<rss><item><title>About d</title><link>https://example.org/d</link><description>Short.</description><content:encoded><![CDATA[<p>${long('d')}</p>]]></content:encoded></item></rss>` },
     },
-    claude: [written, checked],
+    claude: bilingual,
     files: {
       'brief-log.json': tries(100, '2026-12-21'),
       'briefs/2026-12-21.json': brief('2026-12-21', 'used', { hidden: true }),
@@ -120,7 +122,7 @@ test('a normal day', async () => {
   assert.deepEqual(toWeb, ['https://example.org/a', 'https://example.org/b', 'https://example.org/e', SIMON, MIT].sort());
 
   const [writer] = toClaude.map(({ body }) => JSON.parse(body.messages[0].content));
-  assert.equal(toClaude.length, 2);
+  assert.equal(toClaude.length, 4);
   assert.deepEqual(writer.already_covered, ['Old used', 'Old x']);
   assert.deepEqual(writer.posts.map((p) => p.text), ['a', 'b', 'c', 'd', 'e'].map((name) => long(name).trim()));
 
@@ -130,15 +132,16 @@ test('a normal day', async () => {
   assert.deepEqual(JSON.parse(published), {
     day: '2026-12-22',
     written: '2026-12-22T05:17:00.000Z',
+    ar: { writer: 'Claude', stories: translation.json.stories.map(({ post, ...fields }) => fields) },
     stories: [['a', 'OpenAI'], ['b', 'Hugging Face'], ['c', 'Simon Willison']].map(([name, source]) =>
       ({ title: `Story ${name}`, summary: 'A summary.', why: 'A reason.', source, url: `https://example.org/${name}`, date: '2026-12-21T20:00:00.000Z' })),
   });
-  assert.deepEqual([log.length, log.at(-1).day, log.at(-1).result, log.at(-1).usd], [100, '2026-12-22', 'written', 0.12]);
+  assert.deepEqual([log.length, log.at(-1).day, log.at(-1).result, log.at(-1).usd], [100, '2026-12-22', 'written', 0.24]);
 });
 
 test('a damaged story in an older brief does not stop the new one', async () => {
-  const { code, output, toClaude } = await runJob({ ...threePosts, claude: [written, checked], files: { 'briefs/2026-12-21.json': JSON.stringify({ stories: [null, story('x')] }) } });
-  assert.deepEqual([code, toClaude.length], [0, 2], output);
+  const { code, output, toClaude } = await runJob({ ...threePosts, claude: bilingual, files: { 'briefs/2026-12-21.json': JSON.stringify({ stories: [null, story('x')] }) } });
+  assert.deepEqual([code, toClaude.length], [0, 4], output);
   assert.deepEqual(JSON.parse(toClaude[0].body.messages[0].content).already_covered, ['Old x']);
 });
 
@@ -150,7 +153,7 @@ test('the news job keeps a headline whose article has an impossible character, a
 });
 
 test('a broken log stops the job, because spending would have no limit', async () => {
-  const { code, output, before, after, toClaude } = await runJob({ ...threePosts, claude: [written, checked], files: { 'brief-log.json': `${tries(3, '2026-12-22')}]` } });
+  const { code, output, before, after, toClaude } = await runJob({ ...threePosts, claude: bilingual, files: { 'brief-log.json': `${tries(3, '2026-12-22')}]` } });
   assert.deepEqual([code, toClaude], [1, []], output);
   assert.deepEqual(after, before);
 });
@@ -173,4 +176,87 @@ test('a try that is killed still counts', async () => {
   const { after, log } = await runJob({ ...threePosts, claude: ['killed'] });
   assert.deepEqual(log.map((t) => [t.day, t.result]), [['2026-12-22', 'started']]);
   assert.ok(!('briefs/2026-12-22.json' in after));
+});
+
+const limit = { status: 402, json: { error: { message: 'No credits in private-project' } } };
+const published = (job) => JSON.parse(job.after['briefs/2026-12-22.json']);
+
+test('Neon High produces a bilingual brief and one shared image with only a Google key', async () => {
+  const { default: sharp } = await import('sharp');
+  const png = await sharp({ create: { width: 200, height: 100, channels: 3, background: 'teal' } }).png().toBuffer();
+  const image = { part: { inlineData: { mimeType: 'image/png', data: png.toString('base64') } } };
+  const job = await runJob({ ...threePosts, gemini: [...bilingual, image], key: '' });
+  assert.equal(job.code, 0, job.output);
+  assert.equal(job.google.length, 5);
+  for (const { url, body } of job.google.slice(0, 4)) {
+    assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:generateContent');
+    assert.equal(body.generationConfig.thinkingConfig.thinkingLevel, 'HIGH');
+    assert.equal(body.generationConfig.responseMimeType, 'application/json');
+    assert.ok(body.generationConfig.responseJsonSchema.required.length);
+  }
+  assert.match(job.google.at(-1).url, /gemini-nano-banana-3:generateContent$/);
+  assert.equal(job.log[0].image, 'written');
+  assert.ok(job.after['briefs/2026-12-22.jpg']);
+  assert.equal(job.log[0].calls[0].usd, 0.045);
+  assert.equal(published(job).writer, 'Gemini');
+  assert.equal(published(job).ar.stories[0].title, 'عنوان الخبر');
+  assert.ok(!JSON.stringify(job).includes('not for publication'));
+});
+
+for (const status of [402, 429, 403, 400]) test(`Google limit ${status} uses Claude in the same attempt`, async () => {
+  const job = await runJob({ ...threePosts, gemini: [{ ...limit, status }], claude: bilingual });
+  assert.equal(job.code, 0, job.output);
+  assert.deepEqual([job.google.length, job.toClaude.length, job.log.length], [1, 4, 1]);
+  assert.equal(job.log[0].model, 'claude-opus-5-6');
+  assert.equal(job.log[0].fallback.reason, `${status} gemini_limit`);
+  assert.ok(!JSON.stringify(job).includes('private-project'));
+});
+
+test('switch on a check preserves the draft, both costs and the correct authors', async () => {
+  const job = await runJob({ ...threePosts, gemini: [written, limit], claude: [checked, translation, checked] });
+  assert.equal(published(job).writer, 'Gemini');
+  assert.equal(published(job).ar.writer, 'Claude');
+  assert.deepEqual([job.google.length, job.toClaude.length, job.log[0].usd], [2, 3, 0.225]);
+  assert.match(job.toClaude[0].body.system, /^You check/);
+});
+
+test('both out of credit stops after one switch without leaking an error or publishing', async () => {
+  const job = await runJob({ ...threePosts, gemini: [limit], claude: [{ status: 400, json: { type: 'error', error: { type: 'invalid_request_error', message: 'private-project' } } }] });
+  assert.deepEqual([job.code, job.google.length, job.toClaude.length, job.log.length], [1, 1, 1, 1]);
+  assert.ok(!JSON.stringify(job).includes('private-project'));
+  assert.ok(!job.after['briefs/2026-12-22.json']);
+});
+
+test('invalid credentials, refusal and malformed answers never route around a rejection', async () => {
+  for (const answer of [{ status: 403, json: { error: { message: 'key invalid' } } }, { finish: 'SAFETY' }, { json: { stories: [{}] } }]) {
+    const job = await runJob({ ...threePosts, gemini: [answer], claude: bilingual });
+    assert.equal(job.toClaude.length, 0);
+    assert.ok(!job.after['briefs/2026-12-22.json']);
+  }
+});
+
+test('bad translation and unavailable image leave the checked text intact', async () => {
+  const changed = structuredClone(translation);
+  changed.json.stories[1].summary += ' 999';
+  const job = await runJob({ ...threePosts, gemini: [written, checked, changed, limit] });
+  assert.equal(job.code, 0);
+  assert.equal(published(job).ar, undefined);
+  assert.equal(job.log[0].image, '402 gemini_limit');
+  assert.equal(job.google.length, 4);
+  assert.equal(job.toClaude.length, 0);
+});
+
+test('a failed translation check keeps the original language, even with a complete draft', async () => {
+  const job = await runJob({ ...threePosts, gemini: [written, checked, translation, { json: { checks: [] } }, limit] });
+  assert.equal(job.log[0].arabic, 'failed checks');
+  assert.equal(published(job).ar, undefined);
+  assert.equal(job.google.length, 5);
+});
+
+test('a Google key cannot bypass the daily limit or rewrite a saved brief', async () => {
+  for (const files of [{ 'brief-log.json': tries(3, '2026-12-22') }, { 'briefs/2026-12-22.json': brief('2026-12-22', 'saved') }]) {
+    const job = await runJob({ ...threePosts, files, gemini: bilingual });
+    assert.deepEqual([job.google, job.toClaude], [[], []]);
+    assert.deepEqual(job.before, job.after);
+  }
 });

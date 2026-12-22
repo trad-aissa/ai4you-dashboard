@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { execFile } from 'node:child_process';
@@ -17,6 +18,7 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.json': 'application/json; charset=utf-8',
@@ -89,7 +91,9 @@ async function buildWithBriefs() {
   const days = await Promise.all(Array.from({ length: 9 }, async (_, i) => {
     const written = daysBefore(i);
     const day = written.slice(0, 10);
-    const brief = JSON.stringify({ day, written, stories, ...(i === 1 && { correction: 'The price was wrong.' }), ...(i === 2 && { hidden: true }) }, null, 2);
+    const ar = { stories: stories.map(() => ({ title: 'عنوان الخبر', summary: 'ملخص الخبر', why: 'لماذا يهمّك؟' })) };
+    if (i === 0) await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#186454' } }).jpeg().toFile(join(auto, 'briefs', day + '.jpg'));
+    const brief = JSON.stringify({ day, written, stories, ...(i === 0 && { writer: 'Gemini', ar }), ...(i === 1 && { correction: 'The price was wrong.' }), ...(i === 2 && { hidden: true }) }, null, 2);
     await writeFile(join(auto, 'briefs', `${day}.json`), i === 3 ? brief.replace(',', '') : brief);
     return day;
   }));
@@ -128,8 +132,8 @@ async function listPages(base) {
   const response = await fetch(`${base}/sitemap-0.xml`);
   const pages = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
   if (!pages.length) throw new Error(`no pages in ${base}/sitemap-0.xml (HTTP ${response.status})`);
-  const isBrief = (path) => path.startsWith('/brief/');
-  return [...pages.filter((path) => !isBrief(path)), ...pages.filter(isBrief).sort().slice(-1), '/admin'];
+  const isBrief = (path) => /^\/(?:ar\/)?brief\//.test(path);
+  return [...pages.filter((path) => !isBrief(path)), ...['/brief/', '/ar/brief/'].flatMap((prefix) => pages.filter((p) => p.startsWith(prefix)).sort().slice(-1)), '/admin'];
 }
 
 async function requestLink(url, method) {
@@ -215,7 +219,7 @@ async function checkFrontPage(expect, site) {
     if (site) {
       const column = page.locator('section[aria-labelledby="today"]');
       const text = oneLine(await column.innerText());
-      expect(/^Today in AI Written by AI \(Claude\) from the linked sources\. .+ Spotted a mistake\? Email hello \[at\] ai4you \[dot\] site\.$/i.test(text), `the brief does not say who wrote it: "${text.slice(0, 80)} … ${text.slice(-80)}"`);
+      expect(/^Today in AI Written by AI \(Gemini\) from the linked sources\. .+ Spotted a mistake\? Email hello \[at\] ai4you \[dot\] site\.$/i.test(text), `the brief does not say who wrote it: "${text.slice(0, 80)} … ${text.slice(-80)}"`);
       const { title, summary, why, url } = site.stories[0];
       const lead = oneLine(await page.locator('.lead-story').innerText());
       expect(lead === `${title} ${summary} Why it matters: ${why} Source: OpenAI`, `the lead story reads "${lead}"`);
@@ -373,7 +377,7 @@ async function checkBriefs(expect) {
     const main = page.locator('main');
     const day = new Date(newest).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
     expect(await page.locator('h1').textContent() === `AI brief, ${day}`, `the brief's heading reads "${await page.locator('h1').textContent()}"`);
-    expect(oneLine(await main.innerText()).includes('Written by AI (Claude) from the linked sources. Spotted a mistake? Email hello [at] ai4you [dot] site.'), 'the brief does not say who wrote it');
+    expect(oneLine(await main.innerText()).includes('Written by AI (Gemini) from the linked sources. Spotted a mistake? Email hello [at] ai4you [dot] site.'), 'the brief does not say who wrote it');
     const cards = await main.locator('.feed-card').evaluateAll((els) => els.map((el) => ({ text: el.innerText, link: el.querySelector('a')?.getAttribute('href') })));
     expect(cards.length === stories.length, `${cards.length} stories instead of ${stories.length}`);
     for (const [i, { text, link }] of cards.entries()) {
@@ -381,10 +385,23 @@ async function checkBriefs(expect) {
       expect(link === stories[i].url, `story ${i + 1} links to ${link}`);
       for (const part of [title, summary, `Why it matters: ${why}`, 'Source: OpenAI · Dec 21, 2026']) expect(oneLine(text).includes(part), `story ${i + 1} does not show "${part.slice(0, 60)}"`);
     }
-    expect(await main.locator('img').count() === 0, 'markup in a story runs as HTML');
+    expect(await main.locator('article img').count() === 0, 'markup in a story runs as HTML');
+    expect(await main.locator('figure img').count() === 1, 'missing illustration');
     expect(await page.locator('nav[aria-label="Main"] a[aria-current]').textContent() === 'Deep dives', 'the menu does not show where a brief belongs');
     const image = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(new URL(image).pathname === '/og/brief.png' && (await fetch(url + new URL(image).pathname)).ok, `the brief's share card is ${image}`);
+    expect(new URL(image).pathname === `/brief-images/${newest}.jpg` && (await fetch(url + new URL(image).pathname)).ok, `the brief's share card is ${image}`);
+    expect(await main.locator('figure img').getAttribute('src') === new URL(image).pathname, 'article and social preview images differ');
+    expect(await page.locator('meta[name="twitter:image"]').getAttribute('content') === image, 'Twitter preview differs');
+    for (const channel of ['https://www.youtube.com/@AIUnderTheLens', 'https://www.tiktok.com/@aiunderthelens']) {
+      expect(await page.locator(`main a[href="${channel}"], footer a[href="${channel}"]`).count() === 2, 'missing channel link ' + channel);
+    }
+    await page.locator('.masthead .language').click();
+    await page.waitForURL(`${url}/ar/brief/${newest}`);
+    expect(await page.locator('html[lang="ar"][dir="rtl"]').count() === 1, 'missing native Arabic direction');
+    expect(await page.locator('main h2').first().innerText() === 'عنوان الخبر', 'missing Arabic story');
+    expect(await page.locator('meta[property="og:image"]').getAttribute('content') === image, 'Arabic version generated a different image');
+    await page.locator('.masthead .language').click();
+    await page.waitForURL(pageOf(newest));
 
     // Feed readers show a description as HTML.
     const item = await page.evaluate(async (link) => {
@@ -393,10 +410,12 @@ async function checkBriefs(expect) {
       const html = new DOMParser().parseFromString(found.querySelector('description').textContent, 'text/html');
       return { text: html.body.textContent, images: html.images.length };
     }, `/brief/${newest}`);
-    expect(item.text.startsWith('Written by AI (Claude) from the linked sources.') && stories.every(({ title }) => item.text.includes(title)) && !item.images, `in the RSS feed the brief reads "${item.text.slice(0, 200)}" with ${item.images} images`);
+    expect(item.text.startsWith('Written by AI (Gemini) from the linked sources.') && stories.every(({ title }) => item.text.includes(title)) && !item.images, `in the RSS feed the brief reads "${item.text.slice(0, 200)}" with ${item.images} images`);
 
     await page.getByRole('link', { name: /^Previous/ }).click();
     await page.waitForURL(pageOf(corrected));
+    expect((await page.locator('meta[property="og:image"]').getAttribute('content')).endsWith('/og/brief.png'), 'missing shared fallback image');
+    expect((await page.locator('main').innerText()).includes('Written by AI (Claude)'), 'older byline changed');
     const correction = page.getByText('Corrected: The price was wrong.');
     expect(await correction.count() === 1 && (await correction.boundingBox()).y < 500, 'the correction is not near the top');
     // The next two are hidden and broken.
@@ -424,7 +443,7 @@ let totalPageChecks = 0;
 
 try {
   const pages = (await listPages(BASE)).map((path) => ({ base: BASE, path }));
-  if (copy) pages.push(...['/', '/stories', `/brief/${copy.newest}`].map((path) => ({ base: copy.url, path })));
+  if (copy) pages.push(...['/', '/ar', '/stories', `/brief/${copy.newest}`, `/ar/brief/${copy.newest}`].map((path) => ({ base: copy.url, path })));
   totalPageChecks = pages.length * VIEWPORTS.length;
   browser = await chromium.launch();
 
@@ -465,7 +484,7 @@ try {
               headerHeight: header?.height ?? 0,
               themeBesideLogo: !brand || !theme || (theme.top < brand.bottom && theme.bottom > brand.top),
               overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-              unstyledHeading: [...document.querySelectorAll('main h1')].some((h1) => !getComputedStyle(h1).fontFamily.includes('Instrument Serif')),
+              unstyledHeading: [...document.querySelectorAll('main h1')].some((h1) => !getComputedStyle(h1).fontFamily.includes(document.documentElement.lang === 'ar' ? 'Noto Sans Arabic' : 'Instrument Serif')),
               atEdge,
               shownThoughHidden: [...document.querySelectorAll('[hidden]')].filter((el) => getComputedStyle(el).display !== 'none')
                 .map((el) => `${el.tagName} "${(el.textContent.trim() || el.ariaLabel || el.id).slice(0, 30)}"`),

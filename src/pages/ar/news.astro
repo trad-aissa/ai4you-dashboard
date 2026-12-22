@@ -1,0 +1,27 @@
+---
+import Section from '../../layouts/ArabicSection.astro';
+import headlines from '../../data/auto/headlines.json';
+import { arabicDate } from '../../lib/briefs.js';
+---
+<Section title="آخر العناوين" description="العناوين كما نشرها أصحابها بلغتها الأصلية. اختر عنوانًا للانتقال إلى المصدر أو اقرأ الموجز اليومي بالعربية.">
+  <p><a href="/ar/stories">اقرأ الموجزات العربية</a></p>
+  <label>تصفية حسب العنوان أو المصدر <input type="search" dir="auto" /></label>
+  <p role="status"></p>
+  {headlines.items.map((item) => <article>
+    <small><bdi>{item.source}</bdi> · {arabicDate(item.date)}</small>
+    <h2 dir="auto" lang="en"><a href={item.url}>{item.title}</a></h2>
+  </article>)}
+</Section>
+<script>
+  const input = document.querySelector('main input');
+  const rows = [...document.querySelectorAll('main article')];
+  input.addEventListener('input', () => {
+    for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(input.value.trim().toLowerCase());
+    document.querySelector('main [role=status]').textContent = rows.every(row => row.hidden) ? 'لا توجد عناوين مطابقة.' : '';
+  });
+</script>
+<style>
+  label { display: block; margin-block: 22px; }
+  input { display: block; width: 100%; margin-block-start: 8px; font: inherit; border: 1px solid var(--faint); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 8px 14px; }
+  h2 { font-family: 'Instrument Sans Variable', sans-serif; }
+</style>

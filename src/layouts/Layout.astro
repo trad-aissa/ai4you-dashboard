@@ -1,6 +1,9 @@
 ---
 // src/layouts/Layout.astro — shared page shell
 import '../styles/site.css';
+import '@fontsource-variable/noto-sans-arabic';
+import SocialLinks from '../components/SocialLinks.astro';
+import { arabicBriefs } from '../data/briefs.js';
 
 // Self-hosted fonts (better performance + no third-party requests;
 // families registered: 'Instrument Serif', 'Instrument Sans Variable',
@@ -21,7 +24,7 @@ import sansRegular from '@fontsource-variable/instrument-sans/files/instrument-s
 // CLS 0.081 -> 0.000. Everything still sits inside Google's "good" band, and a
 // hero that reflows under the reader is worse than one that paints slightly
 // later. Serif alone left /tools shifting, so the sans earns its slot too.
-const preloadFonts = [serifRegular, serifItalic, sansRegular];
+import arabicFont from '@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2?url';
 
 import Seo from '../components/Seo.astro';
 import KeyboardNav from '../components/KeyboardNav.astro';
@@ -30,14 +33,23 @@ interface Crumb { name: string; path: string }
 interface Props { title: string; description?: string; path?: string; image?: string; type?: 'website' | 'article'; publishedTime?: string; breadcrumbs?: Crumb[] }
 const { title, description, path, image, type, publishedTime, breadcrumbs } = Astro.props;
 
-const menu = [['Today', '/'], ['Headlines', '/news'], ['Tools', '/tools'], ['Learn', '/learn'], ['Updates', '/changelog'], ['Deep dives', '/stories'], ['About', '/about']];
-const here = Astro.url.pathname;
-// Lessons belong to Learn; articles (/news/<slug>) and daily briefs to Deep dives.
-const section = here.startsWith('/learn/') ? '/learn' : /^\/(news|brief)\//.test(here) ? '/stories' : here;
+const english = [['Today', '/'], ['Headlines', '/news'], ['Tools', '/tools'], ['Learn', '/learn'], ['Updates', '/changelog'], ['Deep dives', '/stories'], ['About', '/about']];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ar = here === '/ar' || here.startsWith('/ar/');
+const preloadFonts = ar ? [arabicFont, serifRegular] : [serifRegular, serifItalic, sansRegular];
+const current = ar ? here.slice(3) || '/' : here;
+const home = ar ? '/ar' : '/';
+const names = ['اليوم', 'العناوين', 'الأدوات', 'تعلّم', 'التحديثات', 'الموجزات', 'عن الموقع'];
+const menu = ar ? english.map(([, url], i) => [names[i], url === '/' ? home : '/ar' + url]) : english;
+const section = current.startsWith('/learn/') ? '/learn' : /^\/(news|brief)\//.test(current) ? '/stories' : current;
+const paired = english.some(([, url]) => url === current) || current === '/terms' ||
+  arabicBriefs.some((b) => current === `/brief/${b.day}`);
+const alternate = ar ? current : !paired ? '/ar' : current === '/' ? '/ar' : '/ar' + current;
+const base = 'https://www.ai4you.site';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={ar ? "ar" : "en"} dir={ar ? "rtl" : "ltr"}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -48,10 +60,14 @@ const section = here.startsWith('/learn/') ? '/learn' : /^\/(news|brief)\//.test
     {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{title}</title>
     <Seo title={title} description={description} path={path} image={image} type={type} publishedTime={publishedTime} breadcrumbs={breadcrumbs} />
+    {paired && <>
+      <link rel="alternate" hreflang="ar" href={base + (ar ? here : alternate)} />
+      <link rel="alternate" hreflang="en" href={base + current} />
+    </>}
     <slot name="head-extra" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="ai4you.site — AI news" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={ar ? "موجز الذكاء الاصطناعي" : "ai4you.site — AI news"} href={ar ? "/ar/rss.xml" : "/rss.xml"} />
     <link rel="alternate" type="application/json" title="ai4you.site — JSON feed" href="/news.json" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
     {/* Loads a page ahead when a reader points at its link, on phones when the link is on
@@ -62,29 +78,30 @@ const section = here.startsWith('/learn/') ? '/learn' : /^\/(news|brief)\//.test
     <meta name="theme-color" media="(prefers-color-scheme: dark)" id="meta-theme-dark" content="#171614" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{ar ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
 
     <header class="masthead">
       <div class="wrap">
-        <a class="brand" href="/">
+        <a class="brand" href={home} dir="ltr">
           <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="15" class="bm-bg"></rect>
             <path d="M10 33h9l5-13 8 24 5-13h13" fill="none" class="bm-line" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"></path>
             <circle cx="53" cy="31" r="2.8" class="bm-dot"></circle>
           </svg>
-          <span class="brand-text">ai4you<em> · the AI wire</em></span>
+          <span class="brand-text">ai4you{!ar && <em> · the AI wire</em>}</span>
         </a>
-        <nav aria-label="Main">
-          {menu.map(([label, href]) => <a href={href} aria-current={href === section ? 'page' : undefined}>{label}</a>)}
+        <nav aria-label={ar ? 'التنقل الرئيسي' : 'Main'}>
+          {menu.map(([label, href]) => <a href={href} aria-current={(ar ? href.slice(3) || '/' : href) === section ? 'page' : undefined}>{label}</a>)}
         </nav>
-        <div class="theme-switch" role="group" aria-label="Color theme">
-          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light theme">
+        <a class="language" href={alternate} lang={ar ? 'en' : 'ar'} hreflang={ar ? 'en' : 'ar'}>{ar ? 'English' : 'العربية'}</a>
+        <div class="theme-switch" role="group" aria-label={ar ? 'مظهر الموقع' : 'Color theme'}>
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label={ar ? 'فاتح' : 'Light theme'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"></path></svg>
           </button>
-          <button type="button" data-set-theme="auto" aria-pressed="true" aria-label="Follow system theme">
+          <button type="button" data-set-theme="auto" aria-pressed="true" aria-label={ar ? 'حسب إعدادات الجهاز' : 'Follow system theme'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5v17M12 3.5a8.5 8.5 0 0 1 0 17" fill="currentColor" stroke="none"></path></svg>
           </button>
-          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label={ar ? 'داكن' : 'Dark theme'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a6.9 6.9 0 0 0 9.2 9.2z"></path></svg>
           </button>
         </div>
@@ -100,10 +117,12 @@ const section = here.startsWith('/learn/') ? '/learn' : /^\/(news|brief)\//.test
         <div class="cols">
           <div>
             <div class="f-brand">ai4you.site</div>
-            <p>A calm, sourced briefing on artificial intelligence. We link to primary sources for every story, and we label every affiliate link.</p>
+            {ar ? <p>أخبار الذكاء الاصطناعي بالعربية، مع رابط للمصدر في كل قصة وإفصاح واضح عن روابط التسويق بالعمولة.</p> : <p>A calm, sourced briefing on artificial intelligence. We link to primary sources for every story, and we label every affiliate link.</p>}
+            <SocialLinks ar={ar} />
           </div>
           <div>
-            <h2>Sections</h2>
+            <h2>{ar ? "أقسام الموقع" : "Sections"}</h2>
+            {ar ? <ul>{menu.map(([label, href]) => <li><a href={href}>{label}</a></li>)}<li><a href="/ar/rss.xml">خلاصة RSS</a></li></ul> : (
             <ul>
               <li><a href="/">Today</a></li>
               <li><a href="/news">Headlines</a></li>
@@ -116,32 +135,50 @@ const section = here.startsWith('/learn/') ? '/learn' : /^\/(news|brief)\//.test
               <li><a href="/rss.xml">RSS feed</a></li>
               <li><a href="/news.json" target="_blank">JSON feed (API)</a></li>
             </ul>
+            )}
           </div>
           <div>
-            <h2>Trust</h2>
+            <h2>{ar ? 'الشفافية' : 'Trust'}</h2>
+            {ar ? <ul>
+              <li><a href="/ar/about#disclosure">التسويق بالعمولة</a></li>
+              <li><a href="/ar/about#privacy">الخصوصية</a></li>
+              <li><a href="/ar/about#standards">معايير التحرير</a></li>
+              <li><a href="/ar/terms">شروط الاستخدام</a></li>
+            </ul> : (
             <ul>
               <li><a href="/about#disclosure">Affiliate disclosure</a></li>
               <li><a href="/about#privacy">Privacy</a></li>
               <li><a href="/about#standards">Editorial standards</a></li>
               <li><a href="/terms">Terms of use</a></li>
-            </ul>
+            </ul>)}
           </div>
         </div>
         <div class="baseline">
           <span>© <span class="js-year">2026</span> ai4you.site</span>
-          <span class="disc">Disclosure: some outbound links may earn us a commission. News items link to their original publishers. · v2.0.1</span>
+          <span class="disc">{ar ? 'قد نحصل على عمولة من بعض الروابط. تنقلك روابط الأخبار إلى الناشر الأصلي.' : 'Disclosure: some outbound links may earn us a commission. News items link to their original publishers. · v2.0.1'}</span>
         </div>
       </div>
     </footer>
-    <KeyboardNav />
+    {!ar && <KeyboardNav />}
 
-    <button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden>
+    <button type="button" class="to-top" id="to-top" aria-label={ar ? 'العودة إلى الأعلى' : 'Back to top'} hidden>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"></path></svg>
     </button>
 
     <script>
       import { applyTheme, savedTheme } from '../lib/theme.js';
       import { timeAgo } from '../lib/dates.js';
+
+      // Keep the active section visible when the menu scrolls horizontally, in either direction.
+      const menu = document.querySelector('.masthead nav');
+      const active = menu?.querySelector('[aria-current="page"]');
+      if (active && menu.scrollWidth > menu.clientWidth) {
+        const item = active.getBoundingClientRect();
+        const bar = menu.getBoundingClientRect();
+        if (item.left < bar.left + 20 || item.right > bar.right - 20) {
+          menu.scrollLeft += item.left + item.width / 2 - bar.left - bar.width / 2;
+        }
+      }
 
       // Recent times as "12 min ago", kept true while the page stays open.
       // The printed UTC time stays as the tooltip, and comes back after a day.

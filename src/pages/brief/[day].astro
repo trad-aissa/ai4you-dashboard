@@ -1,61 +1,9 @@
 ---
-// src/pages/brief/[day].astro — one page per daily brief. Claude writes them (scripts/write-brief.mjs),
-// so their words are printed as text: never set:html, never inside JSON-LD.
-import Layout from '../../layouts/Layout.astro';
+import BriefPage from '../../components/BriefPage.astro';
 import { briefs } from '../../data/briefs.js';
-import { briefName } from '../../lib/briefs.js';
-import { utcDate } from '../../lib/dates.js';
 
 export function getStaticPaths() {
   return briefs.map((brief, i) => ({ params: { day: brief.day }, props: { brief, previous: briefs[i + 1], next: briefs[i - 1] } }));
 }
-
-const { brief, previous, next } = Astro.props;
-const name = briefName(brief.day);
-const path = `/brief/${brief.day}`;
 ---
-
-<Layout title={`${name} · ai4you.site`} path={path} image="/og/brief.png" type="article" publishedTime={brief.written} description={brief.stories.map((s) => s.title).join(' · ')} breadcrumbs={[{ name: 'Stories', path: '/stories' }, { name, path }]}>
-  <div class="brief wrap">
-    <header>
-      <span class="kicker">Daily brief</span>
-      <h1>{name}</h1>
-      <p>Written by AI (Claude) from the linked sources. Spotted a mistake? Email hello [at] ai4you [dot] site.</p>
-      {brief.correction && <p class="correction">Corrected: {brief.correction}</p>}
-    </header>
-
-    {brief.stories.map((story) => (
-      <article class="feed-card">
-        <h2><a href={story.url} target="_blank" rel="noopener">{story.title}</a></h2>
-        <p>{story.summary}</p>
-        <p><strong>Why it matters:</strong> {story.why}</p>
-        <p class="src-line">Source: {story.source} · {utcDate(story.date)}</p>
-      </article>
-    ))}
-
-    <nav aria-label="Other briefs">
-      {previous && <a href={`/brief/${previous.day}`}>Previous: {utcDate(previous.day)}</a>}
-      {next && <a class="next" href={`/brief/${next.day}`}>Next: {utcDate(next.day)}</a>}
-    </nav>
-  </div>
-</Layout>
-
-<style>
-  .brief { max-width: 700px; padding-block: 56px 72px; overflow-wrap: break-word; }
-  h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; }
-  h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.05; margin: 12px 0 16px; }
-  header { border-bottom: 2px solid var(--ink); padding-bottom: 24px; }
-  header p { color: var(--muted); margin: 0; text-wrap: balance; }
-  header .correction { color: var(--ink); margin-top: 12px; }
-
-  .brief .feed-card { border-left: 0; padding: 28px 0; }
-  h2 { font-size: clamp(25px, 3vw, 31px); line-height: 1.15; margin: 0 0 12px; }
-  h2 a { text-decoration: none; }
-  h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .feed-card p:not(.src-line) { font-size: 16.5px; line-height: 1.6; color: var(--ink); }
-  .feed-card .src-line { font-size: 11px; color: var(--faint); margin: 0; }
-
-  nav { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; }
-  nav a { font: 500 14px/24px var(--sans); }
-  .next { margin-left: auto; }
-</style>
+<BriefPage {...Astro.props} />

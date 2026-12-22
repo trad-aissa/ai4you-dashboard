@@ -663,3 +663,35 @@ body { padding-bottom: 72px; }
   .prose p a { color: #000; }
   .prose .footnote, .prose blockquote { border-color: #999; }
 }
+
+/* Language selection and Arabic typography */
+.masthead .language {
+  margin-inline-start: auto; font: 600 14px/1.8 var(--sans);
+  text-underline-offset: 4px; text-decoration-color: var(--hairline-strong);
+}
+.masthead .theme-switch { margin-inline: 0; }
+/* One word on the English pages shouldn't download the entire Arabic typeface. */
+.masthead .language[lang="ar"] { font-family: system-ui, sans-serif; }
+html[dir="rtl"] {
+  --sans: 'Noto Sans Arabic Variable', sans-serif;
+  --display: var(--sans); --mono: var(--sans);
+}
+[dir="rtl"] :is(h1,h2,h3,.kicker,nav a,.src-line,.card-date) { letter-spacing: normal; line-height: 1.65; }
+[dir="rtl"] :is(.brand,.f-brand) { font-family: 'Instrument Serif', serif; }
+[dir="rtl"] .skip-link { left: auto; right: -9999px; }
+[dir="rtl"] .skip-link:focus { right: 0; }
+[dir="rtl"] .masthead nav a { line-height: 1.75; font-size: 14px; }
+[dir="rtl"] footer :is(p,li) { font-size: 14px; line-height: 1.9; }
+[dir="rtl"] footer h2 { font-size: 15px; }
+@media (max-width: 1100px) {
+  .brand-text em { display: none; }
+  .masthead .wrap { column-gap: 12px; }
+}
+@media (max-width: 720px) {
+  [dir="rtl"] .masthead nav { mask-image: linear-gradient(to left, #000 calc(100% - 24px), transparent); }
+}
+@media (max-width: 370px) {
+  .masthead .wrap { column-gap: 6px; }
+  .masthead .brand-mark { display: none; }
+  .masthead .theme-switch button { width: 31px; }
+}

@@ -32,3 +32,24 @@ export const freshBrief = ([newest], updated) =>
 
 /** "AI brief, December 22, 2026" */
 export const briefName = (day) => `AI brief, ${new Date(day).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}`;
+
+export function byline(brief) {
+  const writer = ['Gemini', 'Gemini and Claude'].includes(brief.writer) ? brief.writer : 'Claude';
+  return `Written by AI (${writer}) from the linked sources.`;
+}
+
+export const arabicDate = (date) => new Date(date).toLocaleDateString('ar-DZ-u-nu-latn', { dateStyle: 'long', timeZone: 'UTC' });
+
+// Original source URLs and dates always come from the checked English edition.
+export function inArabic(brief) {
+  const ar = brief.ar;
+  if (!Array.isArray(ar?.stories) || ar.stories.length !== brief.stories.length ||
+    ar.stories.some((s) => ![s?.title, s?.summary, s?.why].every((v) => typeof v === 'string' && v.trim()))) return [];
+  return [{
+    ...brief, correction: ar.correction, writer: ar.writer,
+    stories: brief.stories.map((story, i) => {
+      const { title, summary, why } = ar.stories[i];
+      return { ...story, title, summary, why };
+    }),
+  }];
+}

@@ -1,0 +1,12 @@
+---
+import Section from '../../layouts/ArabicSection.astro';
+import { arabicBriefs } from '../../data/briefs.js';
+import { arabicDate } from '../../lib/briefs.js';
+---
+<Section title="أرشيف الموجزات" description="أهم أخبار الذكاء الاصطناعي بالعربية، مرتبة من الأحدث إلى الأقدم. يرافق كل خبر رابط إلى مصدره.">
+  {arabicBriefs.map((brief) => <article>
+    <h2><a href={`/ar/brief/${brief.day}`}>موجز {arabicDate(brief.day)}</a></h2>
+    <p>{brief.stories.map((s) => s.title).join(' · ')}</p>
+  </article>)}
+  <p><a href="/stories" hreflang="en">المقالات والتحليلات والموجزات السابقة بالإنجليزية</a></p>
+</Section>

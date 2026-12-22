@@ -3,13 +3,14 @@
 // GitHub runs it every hour, after the headlines are published
 // (see .github/workflows/daily-update.yml). The rules are in brief.mjs.
 //
-//   ANTHROPIC_API_KEY=... node scripts/write-brief.mjs
+//   GEMINI_API_KEY=... ANTHROPIC_API_KEY=... node scripts/write-brief.mjs
 //
 // Writes:
 //   src/data/auto/briefs/YYYY-MM-DD.json — the brief. A day that has a file is never rewritten.
 //   src/data/auto/brief-log.json         — every try and its cost, failed ones too
 // ============================================================
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { illustrate, publicReason } from './brief-providers.mjs';
 import Anthropic from '@anthropic-ai/sdk';
 import { briefIsDue, pickCandidates, recentPosts, writeBrief } from './brief.mjs';
 import { FEEDS, fetchText, HF_COMMENTS, pageText, parseFeed } from './web.mjs';
@@ -38,7 +39,9 @@ async function run() {
   // No log yet is fine. A broken one stops the job here: without its count of tries, spending has no limit.
   const log = await readFile(LOG, 'utf8').then(JSON.parse, () => []);
   if (!briefIsDue({ now, days: files.map((name) => name.slice(0, 10)), log })) return 'not due';
-  if (!process.env.ANTHROPIC_API_KEY) return 'no API key';
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const claudeKey = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!geminiKey && !claudeKey) return 'no API key';
 
   const covered = [];
   for (const name of files.slice(0, 3)) {
@@ -62,14 +65,27 @@ async function run() {
     posts,
     covered: covered.map((story) => story.title),
     now,
-    client: new Anthropic({ maxRetries: 1 }),
-    signal: AbortSignal.timeout(8 * 60_000), // the workflow stops this step after 10 minutes
+    geminiKey, translate: true,
+    client: claudeKey ? new Anthropic({ apiKey: claudeKey, maxRetries: 1 }) : null,
+    signal: AbortSignal.timeout(20 * 60_000), // leave time for the illustration and saving the result
   });
-  await saveTry(attempt);
   if (brief) {
     await mkdir(BRIEFS, { recursive: true });
     await save(new URL(`${brief.day}.json`, BRIEFS), brief);
+    // Save the text first. An unavailable image service must never cost us a brief.
+    if (geminiKey && !attempt.fallback) {
+      await saveTry(attempt);
+      try {
+        const image = await illustrate(brief, geminiKey, attempt, AbortSignal.timeout(90_000));
+        await writeFile(new URL(`${brief.day}.jpg`, BRIEFS), image);
+        attempt.image = 'written';
+      } catch (error) {
+        attempt.image = publicReason(error);
+      }
+      attempt.usd = +attempt.usd.toFixed(4);
+    } else attempt.image = geminiKey ? 'Google limit' : 'no Google key';
   }
+  await saveTry(attempt);
   if (attempt.result.startsWith('error:')) process.exitCode = 1; // a red run on GitHub
   return `${attempt.result}, ${attempt.stories} stories, $${attempt.usd}`;
 }

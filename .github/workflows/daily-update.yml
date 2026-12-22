@@ -17,7 +17,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,9 +45,10 @@ jobs:
           git push
       - name: Write the daily brief
         id: brief
-        timeout-minutes: 10
+        timeout-minutes: 25
         run: node scripts/write-brief.mjs
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Publish the brief
         if: ${{ always() && steps.brief.outcome != 'skipped' }} # after a failed or stopped try too, so that it counts

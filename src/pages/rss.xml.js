@@ -3,7 +3,7 @@ import news from '../data/news.js';
 import { articles } from '../data/articles.js';
 import { briefs } from '../data/briefs.js';
 import { SITE } from '../config.js';
-import { briefName } from '../lib/briefs.js';
+import { byline, briefName } from '../lib/briefs.js';
 
 export function GET(context) {
   const items = (news.items ?? []).map((n) => {
@@ -26,7 +26,7 @@ export function GET(context) {
   const daily = briefs.map((b) => ({
     title: briefName(b.day),
     // Feed readers show a description as HTML, and these titles are plain text.
-    description: `Written by AI (Claude) from the linked sources. ${b.stories.map((s) => s.title).join(' · ').replaceAll('<', '&lt;')}`,
+    description: `${byline(b)} ${b.stories.map((s) => s.title).join(' · ').replaceAll('<', '&lt;')}`,
     link: `/brief/${b.day}`,
     pubDate: new Date(b.written),
     categories: ['daily-brief'],
