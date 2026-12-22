@@ -146,12 +146,15 @@ async function withPage(options, run) {
   try { return await run(await context.newPage()); } finally { await context.close(); }
 }
 
+const UTC_STAMP = /^[A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/;
+/** How many of these fit the first screen whole. */
+const onScreen = (page, selector) => page.locator(selector)
+  .evaluateAll((els) => els.filter((el) => el.checkVisibility() && el.getBoundingClientRect().bottom <= innerHeight).length);
+
 /** What only the front page promises: news on the first screen, true times, working shortcuts. */
 async function checkFrontPage(expect) {
   const home = `${BASE}/`;
   const headlines = '.front-latest .today-item';
-  const onScreen = (page, selector) => page.locator(selector)
-    .evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().bottom <= innerHeight).length);
 
   // Without JavaScript every line is complete as printed.
   const firstDate = await withPage({ javaScriptEnabled: false }, async (page) => {
@@ -163,7 +166,7 @@ async function checkFrontPage(expect) {
     }
     const time = page.locator(`${headlines} time`).first();
     const text = await time.textContent();
-    expect(/^[A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/.test(text), `without JavaScript a headline's time reads "${text}"`);
+    expect(UTC_STAMP.test(text), `without JavaScript a headline's time reads "${text}"`);
     return time.getAttribute('datetime');
   });
 
@@ -209,6 +212,57 @@ async function checkFrontPage(expect) {
       await page.goto(home, { waitUntil: 'networkidle' });
       const text = await page.locator(`${headlines} time`).first().textContent();
       expect(text === '12 min ago', `12 minutes after a story, its time reads "${text}"`);
+    }),
+  ]);
+}
+
+/** What only the Headlines page promises: stories by day, filters without empty days, a live wire with recent AI stories. */
+async function checkHeadlines(expect) {
+  const url = `${BASE}/news`;
+  const story = (title, extra) => ({ title, url: 'https://example.com/story', points: 120, num_comments: 45, created_at: new Date(Date.now() - 3 * 3_600_000).toISOString(), ...extra });
+
+  await Promise.all([
+    withPage({ javaScriptEnabled: false }, async (page) => {
+      await page.goto(url);
+      const odd = (await page.locator('.news-item time').allTextContents()).filter((text) => !UTC_STAMP.test(text));
+      expect(!odd.length, `without JavaScript ${odd.length} times read like "${odd[0]}"`);
+    }),
+    withPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async (page) => {
+      await page.goto(url, { waitUntil: 'load' });
+      expect(await onScreen(page, '.news-item h3') > 0, 'phone: no headline on the first screen');
+    }),
+    withPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, async (page) => {
+      let asked = '';
+      await page.route('https://hn.algolia.com/**', (route) => {
+        asked = route.request().url();
+        return route.fulfill({ json: { hits: [story('OpenAI ships a new model'), story('Ask HN: which AI do you use?', { url: null }), story('A new airfoil')] } });
+      });
+      await page.goto(url, { waitUntil: 'networkidle' });
+
+      const days = await page.locator('.news-day').evaluateAll((els) => els.map((el) => ({ name: el.querySelector('h2').textContent, newest: el.querySelector('time').dateTime })));
+      expect(days.length > 1, `${days.length} days on the page`);
+      for (const { name } of days) expect(/^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2}$/.test(name), `odd day heading "${name}"`);
+      expect(days.every((day, i) => !i || day.newest < days[i - 1].newest), 'the days do not run newest first');
+
+      const shown = page.locator('.news-item:visible');
+      const total = await page.locator('.news-item').count();
+      expect(await shown.count() === Math.min(20, total), `${await shown.count()} headlines at first, not 20`);
+      if (total > 20) await page.locator('#news-more').click();
+      expect(await shown.count() === Math.min(40, total), `${await shown.count()} headlines after "Show more", not 40`);
+
+      const filter = page.locator('#news-filters .filter-btn').last();
+      const source = await filter.getAttribute('data-filter');
+      await filter.click();
+      const sources = await shown.evaluateAll((els) => [...new Set(els.map((el) => el.dataset.source))]);
+      expect(sources.join() === source, `the filter "${source}" shows stories from "${sources}"`);
+      const emptyDays = await page.locator('.news-day:visible').evaluateAll((els) => els.filter((day) => ![...day.querySelectorAll('.news-item')].some((el) => el.checkVisibility())).length);
+      expect(emptyDays === 0, `the filter "${source}" leaves ${emptyDays} empty days`);
+      await page.keyboard.press('j');
+      expect(await page.locator('.news-item.a4u-focused:visible').count() === 1, 'j highlights a story that the filter hides');
+
+      const wire = await page.locator('#wire-list a').allTextContents();
+      expect(wire.join() === 'OpenAI ships a new model', `the live wire shows "${wire.join('", "')}"`);
+      expect(asked.includes('/search_by_date?'), `the live wire asks for ${asked}`);
     }),
   ]);
 }
@@ -319,7 +373,7 @@ try {
     }
   }));
 
-  await Promise.all([['front page', checkFrontPage], ['arrow keys', checkArrowKeys]].map(async ([label, check]) => {
+  await Promise.all([['front page', checkFrontPage], ['headlines page', checkHeadlines], ['arrow keys', checkArrowKeys]].map(async ([label, check]) => {
     const errors = [];
     await check((ok, message) => { if (!ok) errors.push(message); }).catch((error) => errors.push(error.message.split('\n')[0]));
     if (errors.length) failures.push({ label, errors });

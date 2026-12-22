@@ -282,11 +282,8 @@
 
     let selectedIndex = -1;
     function getItems(): HTMLElement[] {
-      return Array.from(
-        document.querySelectorAll(
-          '.lead-story, .side-story, .feed-card, .today-item, .news-item'
-        )
-      ) as HTMLElement[];
+      const items = document.querySelectorAll<HTMLElement>('.lead-story, .side-story, .feed-card, .today-item, .news-item');
+      return [...items].filter((el) => el.offsetParent); // without those a filter hides
     }
 
     /** A headline is itself a link; the other cards contain one. */
@@ -294,7 +291,7 @@
 
     function highlightItem(index: number) {
       const items = getItems();
-      items.forEach((it) => it.classList.remove('a4u-focused'));
+      document.querySelectorAll('.a4u-focused').forEach((it) => it.classList.remove('a4u-focused'));
       if (index >= 0 && index < items.length) {
         selectedIndex = index;
         const current = items[selectedIndex];

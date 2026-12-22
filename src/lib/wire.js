@@ -1,24 +1,17 @@
 // ============================================================
-// ai4you.site — Live Wire (Hacker News via Algolia)
+// ai4you.site — Live Wire: the newest AI stories on Hacker News
 // Called from pages that have #wire-list.
 // ============================================================
+import { timeAgo, utcStamp } from './dates.js';
+import { cleanHits, hnLine, hnUrl } from './hn.js';
+
 const WIRE_TTL = 15 * 60_000;
-const CACHE_KEY = 'a4u-wire-cache';
+const MAX_AGE = 48 * 3_600_000;
+const CACHE_KEY = 'a4u-wire';
 
 const esc = (s = '') =>
   String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-// Only allow http(s) links from the third-party feed; anything else
-// (javascript:, data:, …) falls back to the HN discussion thread.
-const safeUrl = (url, objectId) => {
-  try {
-    const u = new URL(url);
-    return /^https?:$/.test(u.protocol) ? u.toString() : `https://news.ycombinator.com/item?id=${encodeURIComponent(objectId)}`;
-  } catch {
-    return `https://news.ycombinator.com/item?id=${encodeURIComponent(objectId)}`;
-  }
-};
 
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -29,19 +22,11 @@ function renderWire(posts) {
   const list = document.getElementById('wire-list');
   const status = document.getElementById('wire-status');
   if (!list) return;
-  list.innerHTML = posts
-    .map((p) => {
-      let href = String(p.url ?? '');
-      try { if (!/^https?:$/.test(new URL(href).protocol)) href = 'https://news.ycombinator.com'; }
-      catch { href = 'https://news.ycombinator.com'; }
-      return `
-      <li><div class="wire-item">
-        <span class="pts">${esc(p.points)} pts</span>
-        <div class="w"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></div>
-        <span class="by">${esc(p.comments)} comments</span>
-      </div></li>`;
-    })
-    .join('');
+  list.innerHTML = posts.map((p) => `
+    <li>
+      <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
+      <span class="src-line">${hnLine(p)} · <time data-ago datetime="${p.date}" title="${utcStamp(p.date)}">${timeAgo(p.date) ?? utcStamp(p.date)}</time></span>
+    </li>`).join('');
   if (status) status.style.display = 'none';
 }
 
@@ -59,15 +44,10 @@ async function loadWire(force = false) {
     status.style.display = '';
   }
   try {
-    const res = await fetch('https://hn.algolia.com/api/v1/search?query=AI&tags=story&hitsPerPage=12');
+    const res = await fetch(hnUrl({ since: Date.now() - MAX_AGE, newestFirst: true }));
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    const posts = (data.hits ?? []).map((h) => ({
-      title: h.title ?? '(untitled)',
-      url: safeUrl(h.url, h.objectID),
-      points: h.points ?? 0,
-      comments: h.num_comments ?? 0,
-    }));
+    const posts = cleanHits((await res.json()).hits).slice(0, 12);
+    if (!posts.length) throw new Error('no AI stories');
     store.set(CACHE_KEY, { t: Date.now(), posts });
     renderWire(posts);
   } catch {
