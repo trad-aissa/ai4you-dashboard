@@ -2,11 +2,11 @@
 > A calm, sourced intelligence briefing on artificial intelligence: frontier-model releases, token pricing benchmarks, coding agents, and curated software tools.
 
 ## Primary Sections
-- [Latest Briefings](https://www.ai4you.site/): Daily editorial coverage and model release analysis.
-- [AI Headlines](https://www.ai4you.site/news): Auto-gathered daily headlines from primary labs (OpenAI, DeepMind, Anthropic, xAI, Z.ai).
+- [Latest Briefings](https://www.ai4you.site/): AI news and our own deep dives.
+- [AI Headlines](https://www.ai4you.site/news): Headlines gathered automatically from Anthropic, Ars Technica, Google AI, Google DeepMind, Hacker News, Hugging Face, MIT Technology Review, OpenAI, Simon Willison, TechCrunch and The Verge, each linked to the original story.
 - [Tool Shelf](https://www.ai4you.site/tools): Curated AI software tools with transparent commission rates and verified terms.
 - [Model Scorecard & Deep Dives](https://www.ai4you.site/news/august-2026-model-scorecard): In-depth benchmark and architectural breakdowns across frontier models.
-- [Coding Changelogs](https://www.ai4you.site/changelog): Real-time release logs for Claude Code, Codex, and coding agents.
+- [Coding Changelogs](https://www.ai4you.site/changelog): Release logs, checked hourly, for Claude Code, Codex, and coding agents.
 - [Learn by Doing](https://www.ai4you.site/learn): Practical developer guides for building with LLMs, MCP, subagents, and skills.
 
 ## Developer & Machine-Readable Feeds

@@ -329,7 +329,7 @@ a { color: inherit; }
 .newsletter h2 em { font-style: italic; color: var(--muted); }
 .newsletter p { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
 .newsletter form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.newsletter-sources { display: flex; justify-content: center; margin-top: 18px; }
+.newsletter-sources { display: flex; justify-content: center; margin-top: 10px; }
 .newsletter input[type="email"] {
   font: 400 14.5px/1 var(--sans);
   padding: 13px 16px; border-radius: 8px;
@@ -341,9 +341,7 @@ a { color: inherit; }
 .newsletter input[type="email"]:focus { outline: none; border-color: var(--ink); }
 .newsletter input[type="email"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .form-note { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 14px; letter-spacing: 0.03em; }
-.form-msg {
-  margin-top: 14px; font-size: 13.5px; min-height: 20px;
-}
+.newsletter .form-msg { margin: 10px 0 0; font-size: 13.5px; min-height: 20px; }
 .form-msg.ok { color: var(--pale-green-fg); }
 .form-msg.err { color: var(--pale-red-fg); }
 
