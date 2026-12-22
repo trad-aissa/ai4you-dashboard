@@ -46,6 +46,9 @@ on the front page, on its own page (`/brief/2026-12-22`), on `/stories` and in t
 it first. Days with few posts have none. The job needs the GitHub secret `ANTHROPIC_API_KEY`
 (Settings → Secrets and variables → Actions).
 
+A brief has at most two stories about the same company. Every story is checked against its source. One that
+fails is rewritten once and checked again, and left out if it still fails.
+
 Each brief is one file, `src/data/auto/briefs/2026-12-22.json`, and GitHub's website can edit it:
 
 - **Hide it:** add the line `"hidden": true,` under the first `{`.
@@ -56,7 +59,8 @@ If a file has a slip, such as a missing comma, that brief disappears until it is
 is not affected, and the build log says what is wrong.
 
 - **Stop all briefs:** delete the secret. The headlines keep coming.
-- **See the cost:** `src/data/auto/brief-log.json` lists every try with its result and price (`usd`).
+- **See the cost:** `src/data/auto/brief-log.json` lists every try with its result and price (`usd`),
+  and why a story was `rewritten` or `dropped`.
 - **No briefs and `error: 400 invalid_request_error` in that log:** the Claude account is most likely out of credit, or
   has reached the monthly limit you set.
 
