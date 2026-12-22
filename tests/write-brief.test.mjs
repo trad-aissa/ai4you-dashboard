@@ -35,7 +35,7 @@ async function filesIn(dir) {
   return Object.fromEntries(await Promise.all(files.map(async (f) => [f.slice(dir.length + 1), await readFile(f, 'utf8')])));
 }
 
-async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = [], gemini, files = {}, key = 'test-key' }) {
+async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = [], gemini, files = {}, key = 'test-key', allowPaidApi = true, briefProvider = 'api', cdpUrl = 'http://127.0.0.1:1' }) {
   const dir = await mkdtemp(join(tmpdir(), 'write-brief-'));
   try {
     const auto = join(dir, 'src/data/auto');
@@ -49,7 +49,16 @@ async function runJob({ script = 'write-brief.mjs', items, pages = {}, claude = 
 
     const before = await filesIn(auto);
     // Only these settings: no key or sign-in of this computer may reach the script.
-    const env = { PATH: process.env.PATH, HOME: dir, ANTHROPIC_API_KEY: key, GEMINI_API_KEY: gemini ? 'fake-google' : '', FAKE_WEB: join(dir, 'web.json') };
+    const env = {
+      PATH: process.env.PATH,
+      HOME: dir,
+      ANTHROPIC_API_KEY: key,
+      GEMINI_API_KEY: gemini ? 'fake-google' : '',
+      ALLOW_PAID_API: allowPaidApi ? '1' : '',
+      BRIEF_PROVIDER: briefProvider,
+      AI4YOU_CHROME_CDP: cdpUrl,
+      FAKE_WEB: join(dir, 'web.json'),
+    };
     const child = spawn(process.execPath, ['--import', FAKE_WEB, `scripts/${script}`], { cwd: dir, env });
     let output = '';
     for (const stream of [child.stdout, child.stderr]) stream.on('data', (chunk) => { output += chunk; });
@@ -259,4 +268,20 @@ test('a Google key cannot bypass the daily limit or rewrite a saved brief', asyn
     assert.deepEqual([job.google, job.toClaude], [[], []]);
     assert.deepEqual(job.before, job.after);
   }
+});
+
+test('never spends paid Gemini or Claude API keys unless ALLOW_PAID_API=1 is explicitly set', async () => {
+  const job = await runJob({
+    ...threePosts,
+    gemini: bilingual,
+    claude: bilingual,
+    key: 'real-looking-claude-key',
+    allowPaidApi: false,
+    briefProvider: '',
+    cdpUrl: 'http://127.0.0.1:1',
+  });
+  assert.equal(job.code, 0, job.output);
+  assert.deepEqual([job.google, job.toClaude], [[], []]);
+  assert.deepEqual(job.before, job.after);
+  assert.match(job.output, /paid API keys disabled/i);
 });

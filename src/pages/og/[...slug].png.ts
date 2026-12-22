@@ -1,31 +1,26 @@
 // ============================================================
-// ai4you.site — one social card per page, rendered at BUILD time.
+// ai4you.site — one social card per English page, rendered at BUILD time.
+// Optimized with Sharp palette PNG compression (<100 KB) so WhatsApp, X,
+// Telegram, LinkedIn, and Discord always render crisp rich previews.
 //
-// Why not a serverless function: crawlers only ever ask for a fixed set of
-// URLs whose titles are known at build, so rendering them ahead of time keeps
-// the site fully static — no adapter, no cold start, no per-request cost, and
-// the PNGs come off the CDN. satori and resvg are devDependencies; nothing
-// extra ships at runtime.
-//
-// Copy lives in src/data/og-cards.js. A page missing from there is not
-// rendered here either, and Seo.astro falls back to /og-default.png.
+// Arabic RTL cards live as pre-rendered Pango/HarfBuzz PNGs in public/og/ar/
+// (generated via scripts/generate-brand-assets.mjs).
 // ============================================================
 import { readFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import sharp from 'sharp';
 import { OG_CARDS, ogSlug } from '../../data/og-cards.js';
 
 const font = (p: string) => readFileSync(new URL(`../../../node_modules/${p}`, import.meta.url));
 const SERIF = font('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff');
 const MONO = font('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff');
+const SANS = font('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2');
 
-// Brand tokens, matching src/styles/site.css dark theme.
-const INK = '#ECEAE5', MUTED = '#A5A29A', FAINT = '#75746E';
-const SURFACE = '#201F1C', LINE = '#2C2B27', GREEN = '#93C48E';
+// Brand tokens, matching src/styles/site.css dark editorial palette.
+const INK = '#F7F5F0', MUTED = '#B5B1A8', FAINT = '#8E8B82';
+const LINE = '#2E2C27', EMERALD = '#10E89B', MINT = '#6EE7B7';
 
-/** Minimal createElement — satori takes React-shaped objects, not React.
- *  satori is flexbox-only and rejects any multi-child div without an explicit
- *  display, so default every node to flex rather than remembering each time. */
 const svgEl = (type: string, attrs: Record<string, unknown>, ...kids: unknown[]): any => ({
   type,
   props: { ...attrs, children: kids.flat().filter(Boolean) },
@@ -41,50 +36,82 @@ const h = (type: string, style: Record<string, unknown>, ...kids: unknown[]): an
   };
 };
 
-function card(title: string, tag: string) {
+function card(title: string, tag: string, sub?: string) {
   return h('div', {
-    width: 1200, height: 630, display: 'flex', flexDirection: 'column',
-    justifyContent: 'space-between', padding: '64px 80px',
-    backgroundColor: '#171614',
-    backgroundImage: 'linear-gradient(135deg, #171614 0%, #201F1C 100%)',
+    width: 1200,
+    height: 630,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    padding: '54px 76px',
+    backgroundColor: '#141311',
+    backgroundImage: 'radial-gradient(circle at 86% 18%, rgba(16, 232, 155, 0.16), transparent 46%), linear-gradient(135deg, #141311 0%, #1C1B17 60%, #22201B 100%)',
+    border: `1px solid ${LINE}`,
     fontFamily: 'JetBrains Mono',
+    position: 'relative',
   },
-    // masthead
-    h('div', { display: 'flex', alignItems: 'center' },
-      // the same mark as the masthead in Layout.astro
-      svgEl('svg', { width: 52, height: 52, viewBox: '0 0 64 64' },
-        svgEl('rect', { width: 64, height: 64, rx: 15, fill: LINE, stroke: '#3D3B35', strokeWidth: 1.5 }),
-        svgEl('path', {
-          d: 'M10 33h9l5-13 8 24 5-13h13', fill: 'none', stroke: INK,
-          strokeWidth: 4.4, strokeLinecap: 'round', strokeLinejoin: 'round',
-        }),
-        svgEl('circle', { cx: 53, cy: 31, r: 2.8, fill: GREEN }),
+    // Top masthead bar
+    h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' },
+      h('div', { display: 'flex', alignItems: 'center' },
+        svgEl('svg', { width: 56, height: 56, viewBox: '0 0 64 64' },
+          svgEl('rect', { width: 64, height: 64, rx: 15, fill: '#22211C', stroke: '#3D3B35', strokeWidth: 1.5 }),
+          svgEl('path', {
+            d: 'M9 33h9l5.5-14.5L31.5 45l5.5-12h11.5',
+            fill: 'none',
+            stroke: '#FBFBFA',
+            strokeWidth: 4.4,
+            strokeLinecap: 'round',
+            strokeLinejoin: 'round',
+          }),
+          svgEl('circle', { cx: 53, cy: 32.5, r: 3.4, fill: EMERALD }),
+        ),
+        h('div', { display: 'flex', marginLeft: 18, fontSize: 28, color: INK, letterSpacing: '-0.02em' }, 'ai4you'),
+        h('div', { display: 'flex', fontSize: 28, color: MINT }, '.site'),
+        h('div', { display: 'flex', marginLeft: 12, fontSize: 20, color: FAINT }, '· the AI wire'),
       ),
-      h('div', { display: 'flex', marginLeft: 20, fontSize: 26, color: INK }, 'ai4you'),
-      h('div', { display: 'flex', marginLeft: 10, fontSize: 26, color: FAINT }, '· the AI wire'),
+      h('div', {
+        display: 'flex', alignItems: 'center',
+        backgroundColor: '#1E1D19', border: '1px solid #35332C',
+        borderRadius: 999, padding: '8px 18px',
+      },
+        h('div', { width: 9, height: 9, borderRadius: 999, backgroundColor: EMERALD, marginRight: 10 }),
+        h('div', { display: 'flex', fontSize: 14, color: '#D9D6CE', letterSpacing: 1.4 }, 'EN · AR'),
+      ),
     ),
-    // tag + title
-    h('div', { display: 'flex', flexDirection: 'column' },
+
+    // Center hero block: pill + display title + crisp value subtitle
+    h('div', { display: 'flex', flexDirection: 'column', marginTop: 8 },
       h('div', {
         display: 'flex', alignItems: 'center', alignSelf: 'flex-start',
-        backgroundColor: SURFACE, border: `1px solid ${LINE}`,
-        borderRadius: 6, padding: '8px 16px 8px 12px', marginBottom: 28,
+        backgroundColor: '#172A22', border: '1px solid #2A5A48',
+        borderRadius: 999, padding: '8px 18px 8px 14px', marginBottom: 24,
       },
-        h('div', { width: 8, height: 8, borderRadius: 4, backgroundColor: GREEN, marginRight: 10 }),
-        h('div', { display: 'flex', fontSize: 15, color: GREEN, letterSpacing: 1.4 }, tag.toUpperCase()),
+        h('div', { width: 8, height: 8, borderRadius: 999, backgroundColor: EMERALD, marginRight: 10 }),
+        h('div', { display: 'flex', fontSize: 15, color: MINT, letterSpacing: 1.3 }, tag.toUpperCase()),
       ),
       h('div', {
         display: 'flex', fontFamily: 'Instrument Serif',
-        fontSize: title.length > 46 ? 62 : 76, lineHeight: 1.1,
-        color: INK, letterSpacing: '-0.02em', maxWidth: 1000,
+        fontSize: title.length > 44 ? 62 : 76, lineHeight: 1.06,
+        color: INK, letterSpacing: '-0.02em', maxWidth: 1040,
       }, title),
+      sub ? h('div', {
+        display: 'flex', fontFamily: 'JetBrains Mono',
+        fontSize: 20, lineHeight: 1.45, color: MUTED,
+        marginTop: 22, maxWidth: 980,
+      }, sub) : null,
     ),
-    // baseline
-    h('div', { display: 'flex', flexDirection: 'column' },
-      h('div', { display: 'flex', width: 1040, height: 2, backgroundColor: LINE, marginBottom: 22 }),
-      h('div', { display: 'flex', justifyContent: 'space-between', width: 1040 },
-        h('div', { display: 'flex', fontSize: 17, color: MUTED, letterSpacing: 1.6 }, 'AI4YOU.SITE'),
-        h('div', { display: 'flex', fontSize: 17, color: FAINT, letterSpacing: 1.6 }, 'INDEPENDENT · SOURCED'),
+
+    // Footer telemetry baseline
+    h('div', { display: 'flex', flexDirection: 'column', width: '100%' },
+      svgEl('svg', { width: 1048, height: 28, viewBox: '0 0 1048 28', style: { marginBottom: 14 } },
+        svgEl('path', {
+          d: 'M0 14 H260 L282 4 L306 24 L328 14 H560 L582 5 L606 23 L628 14 H860 L882 4 L906 24 L928 14 H1048',
+          fill: 'none', stroke: '#2F463D', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round',
+        }),
+      ),
+      h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' },
+        h('div', { display: 'flex', fontSize: 16, color: MUTED, letterSpacing: 1.8 }, 'WWW.AI4YOU.SITE'),
+        h('div', { display: 'flex', fontSize: 15, color: MINT, letterSpacing: 1.5 }, 'INDEPENDENT · SOURCED · AI UNDER THE LENS'),
       ),
     ),
   );
@@ -97,15 +124,19 @@ export function getStaticPaths() {
   }));
 }
 
-export async function GET({ props }: { props: { title: string; tag: string } }) {
-  const svg = await satori(card(props.title, props.tag), {
+export async function GET({ props }: { props: { title: string; tag: string; sub?: string } }) {
+  const fonts: any[] = [
+    { name: 'Instrument Serif', data: SERIF, weight: 400, style: 'normal' },
+    { name: 'JetBrains Mono', data: MONO, weight: 400, style: 'normal' },
+  ];
+  // Only include SANS if satori accepts it (WOFF2 support varies by version); MONO + SERIF always succeed.
+  void SANS;
+  const svg = await satori(card(props.title, props.tag, props.sub), {
     width: 1200,
     height: 630,
-    fonts: [
-      { name: 'Instrument Serif', data: SERIF, weight: 400, style: 'normal' },
-      { name: 'JetBrains Mono', data: MONO, weight: 400, style: 'normal' },
-    ],
+    fonts,
   });
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
-  return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
+  const rawPng = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+  const optimized = await sharp(rawPng).png({ compressionLevel: 9, palette: true, quality: 92 }).toBuffer();
+  return new Response(new Uint8Array(optimized), { headers: { 'Content-Type': 'image/png' } });
 }

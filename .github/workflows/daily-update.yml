@@ -1,11 +1,17 @@
-# AI headlines + tool changelogs every hour → test build → commit → Vercel redeploys.
-# Then, once a day, the brief: a second commit of its own, so that it can never hold up the news.
+# AI headlines + multi-lab updates every hour (100% free) → test build → commit → Vercel redeploys.
+# Daily briefs run locally on the owner's stealth Chrome Ultra session (systemd --user timer) at $0.
+# Paid Gemini/Claude API keys stay stored in GitHub Secrets for manual emergency fallback ONLY.
 name: daily-update
 
 on:
   schedule:
     - cron: '17 * * * *' # every hour; the start of the hour is GitHub's busiest time
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      run_paid_brief:
+        description: 'Run daily brief using paid Gemini/Claude API keys (manual fallback only)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,14 +46,17 @@ jobs:
           git add src/data/auto
           git diff --cached --quiet && exit 0
           npm run build
-          git commit -m "chore(auto): headlines + changelogs"
+          git commit -m "chore(auto): headlines + updates"
           git pull --rebase
           git push
-      - name: Write the daily brief
+      - name: Write the daily brief (manual paid API fallback only)
         id: brief
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_paid_brief == true }}
         timeout-minutes: 25
-        run: node scripts/write-brief.mjs
+        run: node scripts/write-brief.mjs --mode=api --allow-paid-api
         env:
+          ALLOW_PAID_API: '1'
+          BRIEF_PROVIDER: api
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Publish the brief
@@ -61,7 +70,7 @@ jobs:
             git reset -q -- src/data/auto/briefs
             git clean -fdq src/data/auto/briefs
           fi
-          git commit -m "chore(auto): daily brief"
+          git commit -m "chore(auto): daily brief (manual API fallback)"
           publish() { git pull --rebase && git push; }
           publish || { sleep 10; publish; }
           [ $built = yes ]

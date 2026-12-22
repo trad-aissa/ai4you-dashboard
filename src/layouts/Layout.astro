@@ -65,10 +65,16 @@ const base = 'https://www.ai4you.site';
       <link rel="alternate" hreflang="en" href={base + current} />
     </>}
     <slot name="head-extra" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={ar ? "موجز الذكاء الاصطناعي" : "ai4you.site — AI news"} href={ar ? "/ar/rss.xml" : "/rss.xml"} />
+    <link rel="alternate" type="application/rss+xml" title={ar ? "رادار تحديثات الذكاء الاصطناعي" : "ai4you.site — AI Updates Radar"} href={ar ? "/ar/updates.xml" : "/updates.xml"} />
     <link rel="alternate" type="application/json" title="ai4you.site — JSON feed" href="/news.json" />
+    <link rel="alternate" type="application/json" title="ai4you.site — AI updates JSON" href="/updates.json" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
     {/* Loads a page ahead when a reader points at its link, on phones when the link is on
         screen (Chrome and Edge; others skip it). Astro's own prefetch made clicks slower:
@@ -122,18 +128,20 @@ const base = 'https://www.ai4you.site';
           </div>
           <div>
             <h2>{ar ? "أقسام الموقع" : "Sections"}</h2>
-            {ar ? <ul>{menu.map(([label, href]) => <li><a href={href}>{label}</a></li>)}<li><a href="/ar/rss.xml">خلاصة RSS</a></li></ul> : (
+            {ar ? <ul>{menu.map(([label, href]) => <li><a href={href}>{label}</a></li>)}<li><a href="/ar/rss.xml">خلاصة الأخبار RSS</a></li><li><a href="/ar/updates.xml">خلاصة التحديثات RSS</a></li></ul> : (
             <ul>
               <li><a href="/">Today</a></li>
               <li><a href="/news">Headlines</a></li>
               <li><a href="/tools">Tool shelf</a></li>
               <li><a href="/best-writing-tools">Best writing tools</a></li>
               <li><a href="/learn">Learn by doing</a></li>
-              <li><a href="/changelog">Claude Code & Codex updates</a></li>
+              <li><a href="/changelog">AI Updates Radar</a></li>
               <li><a href="/stories">Story archive</a></li>
               <li><a href="/about">About</a></li>
               <li><a href="/rss.xml">RSS feed</a></li>
+              <li><a href="/updates.xml">Updates RSS</a></li>
               <li><a href="/news.json" target="_blank">JSON feed (API)</a></li>
+              <li><a href="/updates.json" target="_blank">Updates JSON</a></li>
             </ul>
             )}
           </div>

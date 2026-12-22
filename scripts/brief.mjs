@@ -176,7 +176,7 @@ export async function arabicEdition(stories, ask, attempt) {
 }
 
 /** Write once, check and correct once. Optional localization cannot lose a verified English brief. */
-export async function writeBrief({ posts, covered, now, client, geminiKey, signal, translate = false }) {
+export async function writeBrief({ posts, covered, now, client, geminiKey, chromeAsk, signal, translate = false }) {
   const attempt = { day: dayOf(now), at: new Date(now).toISOString(), result: 'started', stories: 0, dropped: [], rewritten: [], model: null, calls: [], read: 0, written: 0, usd: 0 };
   const finish = (result, stories = []) => ({
     brief: stories.length ? { day: attempt.day, written: attempt.at, stories } : null,
@@ -184,7 +184,7 @@ export async function writeBrief({ posts, covered, now, client, geminiKey, signa
   });
   const note = (list, number, reason) => list.push({ url: posts[number - 1].url, reason });
 
-  const ask = briefGenerator({ client, geminiKey, signal, attempt });
+  const ask = briefGenerator({ client, geminiKey, chromeAsk, signal, attempt });
   let claudeRewrites = new Set();
 
   const withSource = ({ post, title: headline, summary, why }) => {

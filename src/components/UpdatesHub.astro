@@ -1,0 +1,1456 @@
+---
+// src/components/UpdatesHub.astro — 10x Multi-Lab Bilingual AI Updates Radar (EN + Native AR RTL)
+// Inspired by claude.nagdy.me (grouped release cards, verified docs links, bilingual parity,
+// feature/symbol radar, ⌘K command palette, copyable commands) + 10x multi-lab upgrades:
+//   - 10 official AI ecosystem products across 5 labs (Anthropic, OpenAI, Google, Open-Weights, MCP)
+//   - Unified All-Labs Timeline + Per-Product Focus mode
+//   - Interactive Version-to-Version Diff Explorer ("What changed since my version?")
+//   - 30-day SVG Release Velocity Sparkline & live ecosystem telemetry KPIs
+//   - Local Bookmarks, "New since last visit" tracking, URL-synced filters, Markdown export
+//   - Native Arabic RTL with free Chrome-translated summaries + inline original-notes peek
+import Layout from '../layouts/Layout.astro';
+import changelogs from '../data/auto/changelogs.json';
+import updatesAr from '../data/auto/updates-ar.json';
+import { KIND_META, LAB_FILTERS, buildUpdatesModel } from '../lib/updates.js';
+import { arabicDate } from '../lib/briefs.js';
+
+interface Props {
+  ar?: boolean;
+}
+const { ar = false } = Astro.props;
+
+const model = buildUpdatesModel(changelogs, updatesAr);
+const products = model.products.filter((p) => p.count > 0);
+const timeline = model.timeline;
+
+const fmtDate = (iso: string | null) => {
+  if (!iso) return null;
+  if (ar) return arabicDate(iso);
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+};
+
+const kindLabel = (kind: string) => {
+  const meta = KIND_META[kind as keyof typeof KIND_META] ?? KIND_META.other;
+  return ar ? meta.labelAr : meta.label;
+};
+
+// Sparkline SVG points (30 daily buckets)
+const maxSpark = Math.max(1, ...model.sparkline);
+const sparkW = 240;
+const sparkH = 44;
+const sparkBars = model.sparkline.map((val, i) => {
+  const barW = 5;
+  const gap = 3;
+  const h = val === 0 ? 3 : Math.max(6, Math.round((val / maxSpark) * (sparkH - 6)));
+  return { x: i * (barW + gap), y: sparkH - h, w: barW, h, val };
+});
+
+// Compact client payload for interactive Version Diff Explorer & ⌘K Command Palette
+const diffPayload = Object.fromEntries(
+  products.map((p) => [
+    p.id,
+    {
+      name: p.name,
+      lab: p.lab,
+      installCmd: p.installCmd,
+      docsUrl: p.docsUrl,
+      repo: p.repo,
+      releases: p.releases.map((r) => ({
+        v: r.version,
+        id: r.id,
+        d: r.date ? r.date.slice(0, 10) : '',
+        h: ar && r.ar?.title ? r.ar.title : r.headline,
+        b: r.bullets.slice(0, 16).map((b) => ({ k: b.kind, t: b.plain })),
+      })),
+    },
+  ]),
+);
+
+const INITIAL_VISIBLE = 18;
+const PREVIEW_PER_GROUP = 4;
+
+const T = ar ? {
+  pageTitle: 'رادار تحديثات الذكاء الاصطناعي — إصدارات 10 منصات يوميًا | ai4you.site',
+  pageDesc: 'تتبّع يومي لإصدارات Claude Code وCodex وGemini CLI وOllama وvLLM وMCP وحزم المختبرات الكبرى، مع مقارنة الإصدارات وملخصات عربية موثّقة.',
+  path: '/ar/changelog',
+  crumb: 'التحديثات',
+  kicker: 'تتبّع آلي يومي · 10 منصات رسمية · مصادر موثّقة',
+  h1: 'رادار تحديثات الذكاء الاصطناعي.',
+  lede: 'تتطوّر وكلاء البرمجة وحزم النماذج ومحرّكات التشغيل كل يوم. نجمع الإصدارات الرسمية من 10 مستودعات كبرى في لوحة واحدة قابلة للبحث والمقارنة، مع ملخصات عربية موثّقة وروابط مباشرة للمصدر.',
+  kpiProducts: 'منصة مُتتبَّعة',
+  kpiReleases: 'إصدار مفهرَس',
+  kpiWeek: 'خلال 7 أيام',
+  kpiTranslated: 'ملخصات عربية',
+  velocityLabel: 'وتيرة الإصدارات · آخر 30 يومًا',
+  allLabsTab: 'الكل · خط زمني موحّد',
+  allLabsSub: `${model.stats.totalReleases} إصدار`,
+  compareBtn: 'قارن بين إصدارين',
+  paletteBtn: 'بحث سريع',
+  rssLabel: 'خلاصة RSS',
+  jsonLabel: 'واجهة JSON',
+  searchLabel: 'ابحث في الإصدارات والأوامر ومتغيرات البيئة',
+  searchPlaceholder: 'ابحث: /compact، CLAUDE_CODE، MCP، أمان، إصدار…',
+  timeLabel: 'الفترة الزمنية',
+  timeAll: 'كل الفترات',
+  time7: 'آخر 7 أيام',
+  time30: 'آخر 30 يومًا',
+  time90: 'آخر 90 يومًا',
+  filterAll: 'الكل',
+  filterMajor: 'الأهم والأمان',
+  filterSaved: 'المحفوظات ★',
+  markSeen: 'تعيين الكل كمقروء',
+  seenDone: 'تم التحديث ✓',
+  resetFilters: 'إعادة ضبط الفلاتر',
+  copyCmd: 'نسخ أمر التثبيت',
+  copied: 'تم النسخ ✓',
+  docsLink: 'التوثيق الرسمي',
+  repoLink: 'المستودع',
+  learnLink: 'الدليل التفاعلي',
+  diffTitle: 'ما الذي تغيّر منذ إصدارك؟',
+  diffSub: 'اختر الأداة وحدّد إصدارك الحالي لتجميع كل الإضافات والإصلاحات والتغييرات الجذرية في تقرير واحد.',
+  diffProduct: 'الأداة',
+  diffFrom: 'من الإصدار',
+  diffTo: 'إلى الإصدار',
+  diffCopyMd: 'نسخ تقرير الترقية (Markdown)',
+  diffClose: 'إغلاق',
+  latestBadge: 'الأحدث',
+  newBadge: 'جديد',
+  unseenBadge: 'لم يُقرأ',
+  changesWord: 'تغيير',
+  arSummaryBadge: 'ملخص عربي موثّق',
+  showOriginal: 'عرض ملاحظات الإصدار الأصلية',
+  hideOriginal: 'إخفاء النص الأصلي',
+  showMoreBullets: (n: number) => `عرض ${n} تغييرات إضافية`,
+  showFewerBullets: 'عرض أقل',
+  verifiedSource: 'المصدر الرسمي الموثّق',
+  copyLink: 'نسخ الرابط',
+  copyMd: 'نسخ Markdown',
+  bookmark: 'حفظ الإصدار',
+  loadMore: (n: number) => `عرض ${n} إصدارًا أقدم`,
+  emptyMsg: 'لا توجد إصدارات تطابق خيارات البحث الحالية — جرّب توسيع الفلاتر.',
+  radarTitle: 'رادار الأوامر والرموز الحديثة',
+  radarSub: 'انقر أي أمر أو متغيّر بيئة لتصفية الإصدارات التي ذكرته.',
+  catalogLink: 'فهرس الميزات الكامل ←',
+  cheatLink: 'ورقة الاختصارات ←',
+  paletteTitle: 'الانتقال والبحث السريع',
+  palettePlaceholder: 'اكتب اسم أداة أو إصدارًا أو أمرًا مثل /mcp أو Ollama…',
+  paletteClose: 'إغلاق',
+} : {
+  pageTitle: 'AI Ecosystem Updates Radar — 10 labs & agentic tools tracked daily · ai4you.site',
+  pageDesc: 'Every release across Claude Code, OpenAI Codex, Gemini CLI, Anthropic/OpenAI/Google SDKs, Ollama, HF Transformers, vLLM, and MCP — searchable, diffable, and verified against official repos.',
+  path: '/changelog',
+  crumb: 'Updates',
+  kicker: 'Auto-tracked daily · 10 official repositories · verified sources',
+  h1: 'AI Ecosystem Updates Radar.',
+  lede: 'Coding agents, model SDKs, local runtimes, and MCP ship faster than anyone can read release notes. We index 10 official repos daily — grouped by impact, searchable by symbol, and diffable across versions.',
+  kpiProducts: 'Tracked platforms',
+  kpiReleases: 'Indexed releases',
+  kpiWeek: 'Shipped (7d)',
+  kpiTranslated: 'Arabic briefs',
+  velocityLabel: 'Release velocity · last 30 days',
+  allLabsTab: 'All Labs · Unified Timeline',
+  allLabsSub: `${model.stats.totalReleases} releases`,
+  compareBtn: 'Compare versions',
+  paletteBtn: 'Quick jump',
+  rssLabel: 'RSS feed',
+  jsonLabel: 'JSON API',
+  searchLabel: 'Search releases, commands, flags, and env vars',
+  searchPlaceholder: 'Search /compact, CLAUDE_CODE_, MCP, security, v2.1…',
+  timeLabel: 'Timeframe',
+  timeAll: 'All time',
+  time7: 'Last 7 days',
+  time30: 'Last 30 days',
+  time90: 'Last 90 days',
+  filterAll: 'All',
+  filterMajor: 'Major & Security',
+  filterSaved: 'Saved ★',
+  markSeen: 'Mark all seen',
+  seenDone: 'All caught up ✓',
+  resetFilters: 'Reset filters',
+  copyCmd: 'Copy install command',
+  copied: 'Copied ✓',
+  docsLink: 'Official docs',
+  repoLink: 'Repository',
+  learnLink: 'Interactive guide',
+  diffTitle: 'What changed since your version?',
+  diffSub: 'Pick any tracked product and version range to compile every breaking change, security fix, and feature into one upgrade brief.',
+  diffProduct: 'Product',
+  diffFrom: 'From version',
+  diffTo: 'To version',
+  diffCopyMd: 'Copy upgrade report (Markdown)',
+  diffClose: 'Close',
+  latestBadge: 'latest',
+  newBadge: 'new',
+  unseenBadge: 'unread',
+  changesWord: 'changes',
+  arSummaryBadge: 'Arabic brief',
+  showOriginal: 'View original English notes',
+  hideOriginal: 'Hide original notes',
+  showMoreBullets: (n: number) => `Show ${n} more changes`,
+  showFewerBullets: 'Show fewer',
+  verifiedSource: 'Verified release source',
+  copyLink: 'Copy link',
+  copyMd: 'Copy Markdown',
+  bookmark: 'Bookmark release',
+  loadMore: (n: number) => `Show ${n} older releases`,
+  emptyMsg: 'No releases match the active filters — try broadening your search.',
+  radarTitle: 'Tracked Symbol & Command Radar',
+  radarSub: 'Click any CLI flag, slash command, or env var to filter matching releases.',
+  catalogLink: 'Full Feature Index →',
+  cheatLink: 'Quick Cheat Sheet →',
+  paletteTitle: 'Quick Jump & Search',
+  palettePlaceholder: 'Jump to a tool, version, or symbol (e.g. Claude Code, /mcp, Ollama)…',
+  paletteClose: 'Close',
+};
+---
+
+<Layout title={T.pageTitle} path={T.path} description={T.pageDesc} breadcrumbs={[{ name: T.crumb, path: T.path }]}>
+  <div class="up-root" id="up-root" data-ar={ar ? '1' : '0'}>
+    <!-- Hero + Live Telemetry Strip -->
+    <section class="wrap up-hero">
+      <div class="up-hero-top">
+        <div class="up-hero-copy">
+          <span class="kicker">{T.kicker}</span>
+          <h1>{T.h1}</h1>
+          <p class="up-lede">{T.lede}</p>
+        </div>
+        <div class="up-hero-actions">
+          <button type="button" class="btn btn--primary up-act-btn" id="up-open-diff" aria-expanded="false" aria-controls="up-diff-drawer">
+            <svg viewBox="0 0 18 18" aria-hidden="true" width="15" height="15"><path d="M4 5h10M4 13h10M11 2.5 14 5l-3 2.5M7 10.5 4 13l3 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {T.compareBtn}
+          </button>
+          <button type="button" class="btn btn--ghost up-act-btn" id="up-open-palette">
+            <svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>{T.paletteBtn}</span>
+            <kbd class="up-kbd" dir="ltr">⌘K</kbd>
+          </button>
+          <a class="up-feed-pill" href={ar ? '/ar/updates.xml' : '/updates.xml'}>{T.rssLabel}</a>
+          <a class="up-feed-pill" href="/updates.json">{T.jsonLabel}</a>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards + 30-day SVG Velocity Sparkline -->
+      <div class="up-kpi-grid" aria-label={ar ? 'إحصائيات التحديثات' : 'Updates telemetry'}>
+        <div class="up-kpi">
+          <span class="up-kpi-val" dir="ltr">{model.stats.products}</span>
+          <span class="up-kpi-label">{T.kpiProducts}</span>
+        </div>
+        <div class="up-kpi">
+          <span class="up-kpi-val" dir="ltr">{model.stats.totalReleases}</span>
+          <span class="up-kpi-label">{T.kpiReleases}</span>
+        </div>
+        <div class="up-kpi">
+          <span class="up-kpi-val" dir="ltr">{model.stats.last7}</span>
+          <span class="up-kpi-label">{T.kpiWeek}</span>
+        </div>
+        <div class="up-kpi up-kpi--spark">
+          <div class="up-spark-head">
+            <span class="up-kpi-label">{T.velocityLabel}</span>
+            <span class="up-spark-meta" dir="ltr">{model.stats.last30} / 30d</span>
+          </div>
+          <svg class="up-spark-svg" viewBox={`0 0 ${sparkW} ${sparkH}`} role="img" aria-label={T.velocityLabel}>
+            {sparkBars.map((b) => (
+              <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="2" class:list={['up-spark-bar', { 'is-active': b.val > 0 }]} />
+            ))}
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Version Diff Drawer ("What changed since my version?") -->
+    <section class="wrap up-diff-wrap" id="up-diff-drawer" hidden aria-label={T.diffTitle}>
+      <div class="up-diff-card">
+        <div class="up-diff-head">
+          <div>
+            <h2>{T.diffTitle}</h2>
+            <p>{T.diffSub}</p>
+          </div>
+          <button type="button" class="up-icon-btn" id="up-diff-close" aria-label={T.diffClose}>✕</button>
+        </div>
+        <div class="up-diff-controls">
+          <div class="up-field">
+            <label for="up-diff-product">{T.diffProduct}</label>
+            <select id="up-diff-product">
+              {products.map((p) => <option value={p.id}>{p.name} ({p.lab})</option>)}
+            </select>
+          </div>
+          <div class="up-field">
+            <label for="up-diff-from">{T.diffFrom}</label>
+            <select id="up-diff-from"></select>
+          </div>
+          <div class="up-field">
+            <label for="up-diff-to">{T.diffTo}</label>
+            <select id="up-diff-to"></select>
+          </div>
+          <div class="up-diff-btns">
+            <button type="button" class="btn btn--primary up-btn-sm" id="up-diff-copy">{T.diffCopyMd}</button>
+          </div>
+        </div>
+        <div class="up-diff-out" id="up-diff-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <section class="wrap up-workspace" aria-label={ar ? 'مستكشف التحديثات' : 'Updates explorer'}>
+      <!-- Lab Ecosystem Bar -->
+      <div class="up-lab-bar" id="up-lab-bar" role="group" aria-label={ar ? 'تصفية حسب المختبر' : 'Filter by AI lab'}>
+        {LAB_FILTERS.map((lab, i) => (
+          <button type="button" class="up-pill" data-lab={lab.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {ar ? lab.labelAr : lab.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Product Switcher Grid (All Labs + 10 Official Products) -->
+      <div class="up-products-strip" id="up-products" role="group" aria-label={ar ? 'اختر المنصة' : 'Choose platform'}>
+        <button type="button" class="up-prod-card" data-product="all" data-lab="all" aria-pressed="true">
+          <span class="up-prod-top">
+            <span class="up-prod-name">{T.allLabsTab}</span>
+            <span class="up-prod-ver" dir="ltr">{ar ? `${products.length} منصات` : `${products.length} labs`}</span>
+          </span>
+          <span class="up-prod-meta">{T.allLabsSub}</span>
+        </button>
+        {products.map((p) => (
+          <button type="button" class="up-prod-card" data-product={p.id} data-lab={p.labId} data-latest={p.latest ?? ''} aria-pressed="false">
+            <span class="up-prod-top">
+              <span class="up-prod-name"><bdi dir="ltr">{p.name}</bdi></span>
+              {p.latest && <span class="up-prod-ver" dir="ltr">v{p.latest}</span>}
+            </span>
+            <span class="up-prod-meta">{p.lab} · {ar ? p.categoryAr : p.category} · {p.count}</span>
+            <span class="up-unseen-dot" hidden aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Active Product Action Bar (shown when a single product is focused) -->
+      <div class="up-prod-banner" id="up-prod-banner" hidden>
+        <div class="up-pb-info">
+          <strong id="up-pb-name"></strong>
+          <span id="up-pb-meta"></span>
+        </div>
+        <div class="up-pb-cmd">
+          <code id="up-pb-install" dir="ltr"></code>
+          <button type="button" class="up-mini-btn" id="up-pb-copy">{T.copyCmd}</button>
+        </div>
+        <div class="up-pb-links">
+          <a id="up-pb-docs" href="#" target="_blank" rel="noopener">{T.docsLink}</a>
+          <a id="up-pb-repo" href="#" target="_blank" rel="noopener">{T.repoLink}</a>
+          <a id="up-pb-learn" href={ar ? '/ar/learn' : '/learn'}>{T.learnLink}</a>
+        </div>
+      </div>
+
+      <!-- Search + Multi-Dimensional Filter Matrix -->
+      <div class="up-controls">
+        <div class="up-search-wrap">
+          <label class="visually-hidden" for="up-q">{T.searchLabel}</label>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3 3"/></svg>
+          <input id="up-q" type="search" placeholder={T.searchPlaceholder} autocomplete="off" />
+          <kbd class="up-input-kbd" dir="ltr">/</kbd>
+        </div>
+
+        <div class="up-select-wrap">
+          <label class="visually-hidden" for="up-time">{T.timeLabel}</label>
+          <select id="up-time">
+            <option value="all">{T.timeAll}</option>
+            <option value="7">{T.time7}</option>
+            <option value="30">{T.time30}</option>
+            <option value="90">{T.time90}</option>
+          </select>
+        </div>
+
+        <div class="up-kind-group" id="up-kinds" role="group" aria-label={ar ? 'نوع التغيير' : 'Filter by change type'}>
+          <button type="button" class="up-pill up-pill--sm" data-kind="all" aria-pressed="true">{T.filterAll}</button>
+          {(['added', 'fixed', 'changed', 'security', 'breaking'] as const).map((k) => (
+            <button type="button" class={`up-pill up-pill--sm up-pill--${k}`} data-kind={k} aria-pressed="false">
+              {kindLabel(k)}
+            </button>
+          ))}
+        </div>
+
+        <div class="up-mode-group" role="group" aria-label={ar ? 'فلاتر إضافية' : 'Quick toggles'}>
+          <button type="button" class="up-pill up-pill--sm" id="up-major-btn" aria-pressed="false">{T.filterMajor}</button>
+          <button type="button" class="up-pill up-pill--sm" id="up-saved-btn" aria-pressed="false">{T.filterSaved} <span id="up-saved-count" dir="ltr">(0)</span></button>
+          <button type="button" class="up-pill up-pill--sm" id="up-mark-seen">{T.markSeen}</button>
+          <button type="button" class="up-pill up-pill--sm" id="up-reset" hidden>{T.resetFilters}</button>
+        </div>
+      </div>
+
+      <!-- Two-column layout: Main Release Stream + Sticky Sidebar (Symbol Radar + Version Index) -->
+      <div class="up-grid">
+        <div class="up-stream">
+          <div class="up-status-bar">
+            <p class="up-count" id="up-count" role="status" aria-live="polite">
+              {ar ? `عرض ${Math.min(INITIAL_VISIBLE, timeline.length)} من أصل ${timeline.length} إصدارًا` : `Showing ${Math.min(INITIAL_VISIBLE, timeline.length)} of ${timeline.length} releases`}
+            </p>
+          </div>
+
+          <div id="up-list">
+            {timeline.map((rel, idx) => {
+              const displayHeadline = ar && rel.ar?.title ? rel.ar.title : rel.headline;
+              const displaySummary = ar && rel.ar?.summary ? rel.ar.summary : rel.summary;
+              const searchBlob = [
+                rel.productName,
+                rel.lab,
+                rel.version,
+                rel.headline,
+                rel.ar?.title ?? '',
+                rel.ar?.summary ?? '',
+                ...(rel.ar?.highlights ?? []),
+                ...rel.symbols,
+                ...rel.bullets.slice(0, 12).map((b) => b.plain),
+              ].join(' ').toLowerCase();
+
+              return (
+                <article
+                  id={rel.id}
+                  class:list={['up-card', { 'up-card--older': idx >= INITIAL_VISIBLE }]}
+                  data-release-card
+                  data-id={rel.id}
+                  data-key={rel.key}
+                  data-product={rel.productId}
+                  data-product-name={rel.productName}
+                  data-lab={rel.labId}
+                  data-version={rel.version}
+                  data-date={rel.date ?? ''}
+                  data-age={rel.ageDays !== null ? Math.floor(rel.ageDays) : 9999}
+                  data-kinds={rel.kinds.join(',')}
+                  data-major={rel.isMajor ? '1' : '0'}
+                  data-url={rel.url}
+                  data-headline={displayHeadline}
+                  data-search={searchBlob}
+                >
+                  <header class="up-card-head">
+                    <div class="up-card-meta">
+                      <span class={`chip chip--${rel.accent}`}><bdi dir="ltr">{rel.productName}</bdi></span>
+                      <span class="up-ver-pill" dir="ltr">v{rel.version}</span>
+                      {rel.isLatest && <span class="up-badge up-badge--latest">{T.latestBadge}</span>}
+                      {rel.isRecent && <span class="up-badge up-badge--new">{T.newBadge}</span>}
+                      {rel.kindCounts.security > 0 && <span class="up-badge up-badge--security">{kindLabel('security')}</span>}
+                      {rel.kindCounts.breaking > 0 && <span class="up-badge up-badge--breaking">{kindLabel('breaking')}</span>}
+                      {fmtDate(rel.date) && <time datetime={rel.date ?? undefined} class="up-date">{fmtDate(rel.date)}</time>}
+                      <span class="up-chg-n">{ar ? (rel.bullets.length === 1 ? 'تغيير واحد' : `${rel.bullets.length} ${T.changesWord}`) : `${rel.bullets.length} ${rel.bullets.length === 1 ? 'change' : 'changes'}`}</span>
+                    </div>
+                    <div class="up-card-tools">
+                      <button type="button" class="up-tool-btn" data-action="bookmark" aria-pressed="false" aria-label={T.bookmark} title={T.bookmark}>☆</button>
+                      <button type="button" class="up-tool-btn" data-action="copy-link" aria-label={T.copyLink} title={T.copyLink}>#</button>
+                      <button type="button" class="up-tool-btn" data-action="copy-md" aria-label={T.copyMd} title={T.copyMd}>MD</button>
+                    </div>
+                  </header>
+
+                  <h2 class="up-card-title">
+                    <a href={`#${rel.id}`}><bdi>{displayHeadline}</bdi></a>
+                  </h2>
+
+                  {displaySummary && (
+                    <p class="up-card-summary">
+                      {ar && rel.ar?.summary && <span class="up-ar-tag">{T.arSummaryBadge}</span>}
+                      {displaySummary}
+                    </p>
+                  )}
+
+                  {/* Arabic highlights block when translated via stealth Chrome Ultra */}
+                  {ar && rel.ar?.highlights?.length ? (
+                    <div class="up-ar-highlights">
+                      <ul>
+                        {rel.ar.highlights.map((h: string) => <li>{h}</li>)}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {/* Grouped structured change sections (claude.nagdy.me style + color-coded counts) */}
+                  {ar && rel.ar?.highlights?.length ? (
+                    <details class="up-orig-details">
+                      <summary>{T.showOriginal} ({rel.bullets.length})</summary>
+                      <div class="up-groups" dir="ltr" lang="en">
+                        {rel.groups.map((grp) => (
+                          <section class={`up-group up-group--${grp.kind}`}>
+                            <h3 class="up-group-title">
+                              <span class={`up-dot up-dot--${grp.kind}`} aria-hidden="true"></span>
+                              {grp.meta.label} <span class="up-group-n">({grp.items.length})</span>
+                            </h3>
+                            <ul class="up-bullets">
+                              {grp.items.slice(0, 8).map((b) => (
+                                <li><Fragment set:html={b.html} /></li>
+                              ))}
+                            </ul>
+                          </section>
+                        ))}
+                      </div>
+                    </details>
+                  ) : (
+                    <div class="up-groups" dir="ltr" lang="en">
+                      {rel.groups.map((grp) => {
+                        const visible = grp.items.slice(0, PREVIEW_PER_GROUP);
+                        const rest = grp.items.slice(PREVIEW_PER_GROUP);
+                        return (
+                          <section class={`up-group up-group--${grp.kind}`}>
+                            <h3 class="up-group-title">
+                              <span class={`up-dot up-dot--${grp.kind}`} aria-hidden="true"></span>
+                              {kindLabel(grp.kind)} <span class="up-group-n" dir="ltr">({grp.items.length})</span>
+                            </h3>
+                            <ul class="up-bullets">
+                              {visible.map((b) => <li><Fragment set:html={b.html} /></li>)}
+                            </ul>
+                            {rest.length > 0 && (
+                              <div class="up-more-wrap">
+                                <ul class="up-bullets" hidden>
+                                  {rest.map((b) => <li><Fragment set:html={b.html} /></li>)}
+                                </ul>
+                                <button type="button" class="up-expand-btn" data-more-count={rest.length} aria-expanded="false">
+                                  {T.showMoreBullets(rest.length)}
+                                </button>
+                              </div>
+                            )}
+                          </section>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Clickable extracted symbol tags */}
+                  {rel.symbols.length > 0 && (
+                    <div class="up-symbols" aria-label={ar ? 'الأوامر والمتغيرات المذكورة' : 'Referenced symbols'}>
+                      {rel.symbols.map((sym) => (
+                        <button type="button" class="up-sym-chip" data-symbol={sym} dir="ltr">{sym}</button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Verified Source & Official Docs Footer */}
+                  <footer class="up-card-foot">
+                    <span class="up-verified">
+                      <svg viewBox="0 0 16 16" aria-hidden="true" width="13" height="13"><path d="M8 1.5 13.5 4v4c0 3.3-2.3 5.5-5.5 6.5C4.8 13.5 2.5 11.3 2.5 8V4L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5.5 8 1.7 1.7 3.3-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      {T.verifiedSource}:
+                      <a href={rel.url} target="_blank" rel="noopener"><bdi dir="ltr">{rel.repo}</bdi></a>
+                    </span>
+                    <a class="up-foot-link" href={rel.docsUrl} target="_blank" rel="noopener">{T.docsLink} ↗</a>
+                  </footer>
+                </article>
+              );
+            })}
+          </div>
+
+          <p class="up-empty" id="up-empty" hidden role="status">{T.emptyMsg}</p>
+
+          {timeline.length > INITIAL_VISIBLE && (
+            <div class="up-load-row" id="up-load-row">
+              <button type="button" class="btn btn--ghost" id="up-load-more">
+                {T.loadMore(timeline.length - INITIAL_VISIBLE)}
+              </button>
+            </div>
+          )}
+        </div>
+
+        <!-- Sticky Right/End Sidebar: Symbol & Feature Radar + Quick Learn Links -->
+        <aside class="up-side" aria-label={T.radarTitle}>
+          <div class="up-side-card">
+            <h2>{T.radarTitle}</h2>
+            <p class="up-side-sub">{T.radarSub}</p>
+            <div class="up-radar-list">
+              {model.topSymbols.map(({ symbol, count }) => (
+                <button type="button" class="up-radar-chip" data-symbol={symbol} dir="ltr">
+                  <span>{symbol}</span>
+                  <em>{count}</em>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="up-side-card">
+            <h2>{ar ? 'مرجع وكلاء البرمجة' : 'Agentic Reference'}</h2>
+            <p class="up-side-sub">{ar ? 'استكشف كل الأوامر والخطافات وبروتوكول MCP عمليًا.' : 'Jump from release notes straight into interactive docs and tools.'}</p>
+            <nav class="up-ref-links" aria-label={ar ? 'روابط التعلم' : 'Learning references'}>
+              <a href={ar ? '/ar/learn' : '/learn/features'}>{T.catalogLink}</a>
+              <a href={ar ? '/ar/learn' : '/learn/cheat-sheet'}>{T.cheatLink}</a>
+              <a href={ar ? '/ar/tools' : '/tools'}>{ar ? 'دليل الأدوات ←' : 'AI Tool Shelf →'}</a>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ⌘K Quick Jump Command Palette (native <dialog>) -->
+    <dialog class="up-palette" id="up-palette" aria-labelledby="up-pal-title">
+      <div class="up-pal-head">
+        <h2 id="up-pal-title">{T.paletteTitle}</h2>
+        <button type="button" class="up-icon-btn" id="up-pal-close" aria-label={T.paletteClose}>✕</button>
+      </div>
+      <div class="up-pal-input">
+        <label class="visually-hidden" for="up-pal-q">{T.paletteTitle}</label>
+        <input id="up-pal-q" type="search" placeholder={T.palettePlaceholder} autocomplete="off" />
+      </div>
+      <div class="up-pal-results" id="up-pal-results" role="listbox"></div>
+    </dialog>
+  </div>
+
+  <script type="application/json" id="up-diff-data" set:html={JSON.stringify(diffPayload).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="up-i18n-data" set:html={JSON.stringify({
+    ar,
+    copied: T.copied,
+    copyCmd: T.copyCmd,
+    seenDone: T.seenDone,
+    markSeen: T.markSeen,
+    showFewer: T.showFewerBullets,
+    kinds: Object.fromEntries(Object.entries(KIND_META).map(([k, v]) => [k, ar ? v.labelAr : v.label])),
+  })} />
+</Layout>
+
+<script>
+  const root = document.getElementById('up-root');
+  if (root) {
+    const DIFF_DATA = JSON.parse(document.getElementById('up-diff-data')?.textContent || '{}');
+    const I18N = JSON.parse(document.getElementById('up-i18n-data')?.textContent || '{}');
+    const AR = Boolean(I18N.ar);
+
+    const STORE_SAVED = 'a4u-updates-bookmarks-v1';
+    const STORE_SEEN = 'a4u-updates-seen-v1';
+
+    const readJson = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch { return fallback; }
+    };
+    const writeJson = (key, val) => {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    };
+
+    const savedSet = new Set(readJson(STORE_SAVED, []));
+    const seenMap = readJson(STORE_SEEN, {});
+
+    const cards = [...document.querySelectorAll('[data-release-card]')];
+    const prodBtns = [...document.querySelectorAll('#up-products .up-prod-card')];
+    const labBtns = [...document.querySelectorAll('#up-lab-bar .up-pill')];
+    const kindBtns = [...document.querySelectorAll('#up-kinds .up-pill')];
+    const searchInput = document.getElementById('up-q');
+    const timeSelect = document.getElementById('up-time');
+    const majorBtn = document.getElementById('up-major-btn');
+    const savedBtn = document.getElementById('up-saved-btn');
+    const savedCountEl = document.getElementById('up-saved-count');
+    const resetBtn = document.getElementById('up-reset');
+    const countEl = document.getElementById('up-count');
+    const emptyEl = document.getElementById('up-empty');
+    const loadRow = document.getElementById('up-load-row');
+    const loadMoreBtn = document.getElementById('up-load-more');
+
+    const prodBanner = document.getElementById('up-prod-banner');
+    const pbName = document.getElementById('up-pb-name');
+    const pbMeta = document.getElementById('up-pb-meta');
+    const pbInstall = document.getElementById('up-pb-install');
+    const pbCopy = document.getElementById('up-pb-copy');
+    const pbDocs = document.getElementById('up-pb-docs');
+    const pbRepo = document.getElementById('up-pb-repo');
+    const pbLearn = document.getElementById('up-pb-learn');
+
+    const state = {
+      lab: 'all',
+      product: 'all',
+      kind: 'all',
+      time: 'all',
+      major: false,
+      saved: false,
+      q: '',
+      showAll: false,
+    };
+
+    // Restore filter state from URL query params if shared
+    const params = new URLSearchParams(location.search);
+    if (params.get('lab')) state.lab = params.get('lab');
+    if (params.get('product')) state.product = params.get('product');
+    if (params.get('kind')) state.kind = params.get('kind');
+    if (params.get('time')) state.time = params.get('time');
+    if (params.get('q')) state.q = params.get('q');
+    if (params.get('major') === '1') state.major = true;
+
+    function syncUrl() {
+      const next = new URLSearchParams();
+      if (state.lab !== 'all') next.set('lab', state.lab);
+      if (state.product !== 'all') next.set('product', state.product);
+      if (state.kind !== 'all') next.set('kind', state.kind);
+      if (state.time !== 'all') next.set('time', state.time);
+      if (state.q.trim()) next.set('q', state.q.trim());
+      if (state.major) next.set('major', '1');
+      const qs = next.toString();
+      const target = `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`;
+      history.replaceState(null, '', target);
+    }
+
+    function updateSavedUi() {
+      if (savedCountEl) savedCountEl.textContent = `(${savedSet.size})`;
+      for (const card of cards) {
+        const btn = card.querySelector('[data-action="bookmark"]');
+        const on = savedSet.has(card.dataset.key);
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(on));
+          btn.textContent = on ? '★' : '☆';
+        }
+      }
+    }
+
+    function updateUnseenDots() {
+      for (const btn of prodBtns) {
+        const pid = btn.dataset.product;
+        const latest = btn.dataset.latest;
+        const dot = btn.querySelector('.up-unseen-dot');
+        if (!dot || pid === 'all' || !latest) continue;
+        const prev = seenMap[pid];
+        dot.hidden = !prev || prev === latest;
+      }
+    }
+
+    function updateProductBanner() {
+      const info = DIFF_DATA[state.product];
+      if (!prodBanner || !info) {
+        if (prodBanner) prodBanner.hidden = true;
+        return;
+      }
+      prodBanner.hidden = false;
+      pbName.textContent = info.name;
+      pbMeta.textContent = `${info.lab} · ${info.releases.length} ${AR ? 'إصدار' : 'releases'} · v${info.releases[0]?.v ?? ''}`;
+      pbInstall.textContent = info.installCmd;
+      pbDocs.href = info.docsUrl;
+      pbRepo.href = `https://github.com/${info.repo}`;
+      if (pbLearn) pbLearn.href = AR ? '/ar/learn' : (state.product === 'claude-code' ? '/learn/claude-code-101' : state.product === 'codex' ? '/learn/codex-cli-101' : state.product === 'mcp' ? '/learn/mcp' : '/learn');
+    }
+
+    function applyFilters() {
+      const needle = state.q.trim().toLowerCase();
+      const maxDays = state.time === 'all' ? Infinity : Number(state.time);
+      const isFiltered = state.lab !== 'all' || state.product !== 'all' || state.kind !== 'all' || state.time !== 'all' || state.major || state.saved || needle.length > 0;
+
+      for (const b of labBtns) b.setAttribute('aria-pressed', String(b.dataset.lab === state.lab));
+      for (const b of prodBtns) {
+        const pid = b.dataset.product;
+        b.setAttribute('aria-pressed', String(pid === state.product));
+        b.hidden = state.lab !== 'all' && pid !== 'all' && b.dataset.lab !== state.lab;
+      }
+      for (const b of kindBtns) b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind));
+      majorBtn?.setAttribute('aria-pressed', String(state.major));
+      savedBtn?.setAttribute('aria-pressed', String(state.saved));
+      if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
+      if (timeSelect && timeSelect.value !== state.time) timeSelect.value = state.time;
+      if (resetBtn) resetBtn.hidden = !isFiltered;
+
+      let matched = 0;
+      let visible = 0;
+      for (const card of cards) {
+        const okLab = state.lab === 'all' || card.dataset.lab === state.lab;
+        const okProd = state.product === 'all' || card.dataset.product === state.product;
+        const kinds = (card.dataset.kinds || '').split(',');
+        const okKind = state.kind === 'all' || kinds.includes(state.kind);
+        const age = Number(card.dataset.age || 9999);
+        const okTime = maxDays === Infinity || age <= maxDays;
+        const okMajor = !state.major || card.dataset.major === '1';
+        const okSaved = !state.saved || savedSet.has(card.dataset.key);
+        const okText = !needle || (card.dataset.search || '').includes(needle);
+        const match = okLab && okProd && okKind && okTime && okMajor && okSaved && okText;
+
+        if (match) {
+          matched++;
+          const collapse = !state.showAll && !isFiltered && matched > 18;
+          card.hidden = collapse;
+          card.classList.remove('up-card--older');
+          if (!collapse) visible++;
+        } else {
+          card.hidden = true;
+        }
+      }
+
+      if (emptyEl) emptyEl.hidden = matched > 0;
+      if (loadRow) loadRow.hidden = state.showAll || isFiltered || matched <= visible;
+      if (loadMoreBtn && matched > visible) {
+        const rem = matched - visible;
+        loadMoreBtn.textContent = AR ? `عرض ${rem} إصدارًا أقدم` : `Show ${rem} older releases`;
+      }
+      if (countEl) {
+        countEl.textContent = AR
+          ? `عرض ${visible} من أصل ${matched} إصدارًا مطابقًا`
+          : `Showing ${visible} of ${matched} matching release${matched === 1 ? '' : 's'}`;
+      }
+      updateProductBanner();
+      syncUrl();
+    }
+
+    // Event bindings: Lab, Product, Kind, Toggles, Search
+    for (const b of labBtns) {
+      b.addEventListener('click', () => {
+        state.lab = b.dataset.lab;
+        if (state.product !== 'all') {
+          const cur = prodBtns.find((p) => p.dataset.product === state.product);
+          if (cur && state.lab !== 'all' && cur.dataset.lab !== state.lab) state.product = 'all';
+        }
+        applyFilters();
+      });
+    }
+    for (const b of prodBtns) {
+      b.addEventListener('click', () => {
+        state.product = b.dataset.product;
+        if (state.product !== 'all' && b.dataset.latest) {
+          seenMap[state.product] = b.dataset.latest;
+          writeJson(STORE_SEEN, seenMap);
+          updateUnseenDots();
+        }
+        applyFilters();
+      });
+    }
+    for (const b of kindBtns) {
+      b.addEventListener('click', () => { state.kind = b.dataset.kind; applyFilters(); });
+    }
+    searchInput?.addEventListener('input', () => { state.q = searchInput.value; applyFilters(); });
+    timeSelect?.addEventListener('change', () => { state.time = timeSelect.value; applyFilters(); });
+    majorBtn?.addEventListener('click', () => { state.major = !state.major; applyFilters(); });
+    savedBtn?.addEventListener('click', () => { state.saved = !state.saved; applyFilters(); });
+    resetBtn?.addEventListener('click', () => {
+      Object.assign(state, { lab: 'all', product: 'all', kind: 'all', time: 'all', major: false, saved: false, q: '' });
+      applyFilters();
+    });
+    loadMoreBtn?.addEventListener('click', () => { state.showAll = true; applyFilters(); });
+
+    document.getElementById('up-mark-seen')?.addEventListener('click', (e) => {
+      for (const b of prodBtns) {
+        if (b.dataset.product !== 'all' && b.dataset.latest) seenMap[b.dataset.product] = b.dataset.latest;
+      }
+      writeJson(STORE_SEEN, seenMap);
+      updateUnseenDots();
+      const btn = e.currentTarget;
+      btn.textContent = I18N.seenDone;
+      setTimeout(() => { btn.textContent = I18N.markSeen; }, 1600);
+    });
+
+    pbCopy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pbInstall.textContent || '');
+        pbCopy.textContent = I18N.copied;
+        setTimeout(() => { pbCopy.textContent = I18N.copyCmd; }, 1500);
+      } catch {}
+    });
+
+    // Event delegation on cards: bookmark, copy link, copy Markdown, expand bullets, symbol click
+    root.addEventListener('click', async (e) => {
+      const symBtn = e.target.closest('[data-symbol]');
+      if (symBtn) {
+        state.q = symBtn.dataset.symbol;
+        applyFilters();
+        searchInput?.focus();
+        return;
+      }
+      const expandBtn = e.target.closest('.up-expand-btn');
+      if (expandBtn) {
+        const wrap = expandBtn.closest('.up-more-wrap');
+        const list = wrap?.querySelector('.up-bullets');
+        if (!list) return;
+        const open = !list.hidden;
+        list.hidden = open;
+        expandBtn.setAttribute('aria-expanded', String(!open));
+        const n = expandBtn.dataset.moreCount || '';
+        expandBtn.textContent = open
+          ? (AR ? `عرض ${n} تغييرات إضافية` : `Show ${n} more changes`)
+          : I18N.showFewer;
+        return;
+      }
+      const actionBtn = e.target.closest('[data-action]');
+      if (!actionBtn) return;
+      const card = actionBtn.closest('[data-release-card]');
+      if (!card) return;
+      const action = actionBtn.dataset.action;
+      if (action === 'bookmark') {
+        const key = card.dataset.key;
+        if (savedSet.has(key)) savedSet.delete(key);
+        else savedSet.add(key);
+        writeJson(STORE_SAVED, [...savedSet]);
+        updateSavedUi();
+        if (state.saved) applyFilters();
+      } else if (action === 'copy-link') {
+        const href = `${location.origin}${location.pathname}#${card.dataset.id}`;
+        await navigator.clipboard.writeText(href).catch(() => {});
+        const prev = actionBtn.textContent;
+        actionBtn.textContent = '✓';
+        setTimeout(() => { actionBtn.textContent = prev; }, 1300);
+      } else if (action === 'copy-md') {
+        const bullets = [...card.querySelectorAll('.up-bullets li, .up-ar-highlights li')]
+          .slice(0, 8)
+          .map((li) => `- ${li.textContent.replace(/\s+/g, ' ').trim()}`);
+        const md = [
+          `## ${card.dataset.productName} v${card.dataset.version} — ${card.dataset.headline}`,
+          ...bullets,
+          `Source: ${card.dataset.url} (via ${location.origin}${location.pathname}#${card.dataset.id})`,
+        ].join('\n');
+        await navigator.clipboard.writeText(md).catch(() => {});
+        const prev = actionBtn.textContent;
+        actionBtn.textContent = '✓';
+        setTimeout(() => { actionBtn.textContent = prev; }, 1300);
+      }
+    });
+
+    // ---------- Interactive Version Diff Explorer ----------
+    const diffDrawer = document.getElementById('up-diff-drawer');
+    const openDiffBtn = document.getElementById('up-open-diff');
+    const closeDiffBtn = document.getElementById('up-diff-close');
+    const diffProd = document.getElementById('up-diff-product');
+    const diffFrom = document.getElementById('up-diff-from');
+    const diffTo = document.getElementById('up-diff-to');
+    const diffOut = document.getElementById('up-diff-out');
+    const diffCopy = document.getElementById('up-diff-copy');
+    let lastDiffMd = '';
+
+    function populateDiffVersions() {
+      const info = DIFF_DATA[diffProd.value];
+      if (!info) return;
+      const opts = info.releases.map((r) => `<option value="${r.v}">v${r.v}${r.d ? ` (${r.d})` : ''}</option>`).join('');
+      diffFrom.innerHTML = opts;
+      diffTo.innerHTML = opts;
+      diffTo.selectedIndex = 0;
+      diffFrom.selectedIndex = Math.min(4, Math.max(0, info.releases.length - 1));
+      renderDiff();
+    }
+
+    function renderDiff() {
+      const info = DIFF_DATA[diffProd.value];
+      if (!info || !diffOut) return;
+      const fromIdx = info.releases.findIndex((r) => r.v === diffFrom.value);
+      const toIdx = info.releases.findIndex((r) => r.v === diffTo.value);
+      if (fromIdx < 0 || toIdx < 0) return;
+      const start = Math.min(fromIdx, toIdx);
+      const end = Math.max(fromIdx, toIdx);
+      const slice = start === end ? [info.releases[start]] : info.releases.slice(start, end);
+      const byKind = { breaking: [], security: [], added: [], changed: [], fixed: [], other: [] };
+      const seen = new Set();
+      for (const rel of slice) {
+        for (const item of rel.b) {
+          const norm = item.t.toLowerCase();
+          if (seen.has(norm)) continue;
+          seen.add(norm);
+          (byKind[item.k] || byKind.other).push({ v: rel.v, t: item.t });
+        }
+      }
+      const fromV = info.releases[end].v;
+      const toV = info.releases[start].v;
+      const header = AR
+        ? `ملخص الترقية: ${info.name} من v${fromV} إلى v${toV} (${slice.length} إصدار · ${seen.size} تغيير)`
+        : `Upgrade report: ${info.name} v${fromV} → v${toV} (${slice.length} release${slice.length === 1 ? '' : 's'} · ${seen.size} changes)`;
+
+      const mdLines = [`# ${header}`, `Upgrade command: \`${info.installCmd}\``, ''];
+      diffOut.textContent = '';
+
+      const headBar = document.createElement('div');
+      headBar.className = 'up-diff-summary';
+      const titleEl = document.createElement('strong');
+      titleEl.textContent = header;
+      const cmdEl = document.createElement('code');
+      cmdEl.dir = 'ltr';
+      cmdEl.textContent = info.installCmd;
+      headBar.append(titleEl, cmdEl);
+      diffOut.append(headBar);
+
+      const grid = document.createElement('div');
+      grid.className = 'up-diff-grid';
+      for (const kind of ['breaking', 'security', 'added', 'changed', 'fixed', 'other']) {
+        const list = byKind[kind];
+        if (!list.length) continue;
+        mdLines.push(`## ${I18N.kinds[kind] || kind} (${list.length})`);
+        const box = document.createElement('div');
+        box.className = `up-diff-box up-group--${kind}`;
+        const h3 = document.createElement('h3');
+        h3.textContent = `${I18N.kinds[kind] || kind} (${list.length})`;
+        const ul = document.createElement('ul');
+        ul.dir = 'ltr';
+        for (const row of list.slice(0, 14)) {
+          mdLines.push(`- [v${row.v}] ${row.t}`);
+          const li = document.createElement('li');
+          const ver = document.createElement('span');
+          ver.className = 'up-diff-v';
+          ver.textContent = `v${row.v}`;
+          li.append(ver, ' ', row.t);
+          ul.append(li);
+        }
+        if (list.length > 14) {
+          const more = document.createElement('li');
+          more.textContent = `+${list.length - 14} more…`;
+          ul.append(more);
+        }
+        mdLines.push('');
+        box.append(h3, ul);
+        grid.append(box);
+      }
+      diffOut.append(grid);
+      lastDiffMd = mdLines.join('\n');
+    }
+
+    openDiffBtn?.addEventListener('click', () => {
+      const opening = diffDrawer.hidden;
+      diffDrawer.hidden = !opening;
+      openDiffBtn.setAttribute('aria-expanded', String(opening));
+      if (opening) {
+        if (state.product !== 'all' && DIFF_DATA[state.product]) diffProd.value = state.product;
+        populateDiffVersions();
+        diffDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+    closeDiffBtn?.addEventListener('click', () => {
+      diffDrawer.hidden = true;
+      openDiffBtn?.setAttribute('aria-expanded', 'false');
+    });
+    diffProd?.addEventListener('change', populateDiffVersions);
+    diffFrom?.addEventListener('change', renderDiff);
+    diffTo?.addEventListener('change', renderDiff);
+    diffCopy?.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(lastDiffMd).catch(() => {});
+      const prev = diffCopy.textContent;
+      diffCopy.textContent = I18N.copied;
+      setTimeout(() => { diffCopy.textContent = prev; }, 1500);
+    });
+
+    // ---------- ⌘K Quick Jump Command Palette ----------
+    const palette = document.getElementById('up-palette');
+    const palOpen = document.getElementById('up-open-palette');
+    const palClose = document.getElementById('up-pal-close');
+    const palInput = document.getElementById('up-pal-q');
+    const palResults = document.getElementById('up-pal-results');
+
+    function renderPalette() {
+      if (!palResults) return;
+      const q = (palInput?.value || '').trim().toLowerCase();
+      palResults.textContent = '';
+      const entries = [];
+      for (const [pid, info] of Object.entries(DIFF_DATA)) {
+        if (!q || info.name.toLowerCase().includes(q) || info.lab.toLowerCase().includes(q)) {
+          entries.push({ type: 'product', label: info.name, meta: `${info.lab} · v${info.releases[0]?.v ?? ''}`, pid });
+        }
+        for (const r of info.releases.slice(0, 6)) {
+          if (!q || r.v.toLowerCase().includes(q) || r.h.toLowerCase().includes(q) || info.name.toLowerCase().includes(q)) {
+            entries.push({ type: 'release', label: `${info.name} v${r.v}`, meta: r.h.slice(0, 82), id: r.id, pid });
+          }
+        }
+      }
+      for (const item of entries.slice(0, 14)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'up-pal-item';
+        const strong = document.createElement('strong');
+        strong.textContent = item.label;
+        const span = document.createElement('span');
+        span.textContent = item.meta;
+        btn.append(strong, span);
+        btn.addEventListener('click', () => {
+          palette.close();
+          if (item.type === 'product') {
+            state.product = item.pid;
+            state.lab = 'all';
+            applyFilters();
+          } else {
+            state.product = 'all';
+            state.lab = 'all';
+            state.q = '';
+            state.showAll = true;
+            applyFilters();
+            const target = document.getElementById(item.id);
+            target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        palResults.append(btn);
+      }
+    }
+
+    function openPalette() {
+      if (!palette) return;
+      if (!palette.open) palette.showModal();
+      if (palInput) { palInput.value = ''; palInput.focus(); }
+      renderPalette();
+    }
+    palOpen?.addEventListener('click', openPalette);
+    palClose?.addEventListener('click', () => palette?.close());
+    palInput?.addEventListener('input', renderPalette);
+    palette?.addEventListener('click', (e) => { if (e.target === palette) palette.close(); });
+
+    // Keyboard shortcuts: ⌘K / Ctrl+K for palette, / for search
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openPalette();
+      } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) {
+        e.preventDefault();
+        searchInput?.focus();
+      }
+    });
+
+    // Seed seen-map on very first visit so returning readers get "new" dots next time
+    if (!Object.keys(seenMap).length) {
+      for (const b of prodBtns) {
+        if (b.dataset.product !== 'all' && b.dataset.latest) seenMap[b.dataset.product] = b.dataset.latest;
+      }
+      writeJson(STORE_SEEN, seenMap);
+    }
+
+    // If URL has a specific release hash, expand list so the anchor is visible
+    if (location.hash && document.getElementById(location.hash.slice(1))) {
+      state.showAll = true;
+    }
+
+    updateSavedUi();
+    updateUnseenDots();
+    applyFilters();
+  }
+</script>
+
+<style>
+  .up-root { padding-bottom: 84px; overflow-wrap: anywhere; }
+
+  /* --- Hero & KPI Telemetry --- */
+  .up-hero { padding-top: 34px; padding-bottom: 24px; }
+  .up-hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 32px; flex-wrap: wrap; }
+  .up-hero-copy { flex: 1 1 480px; min-width: 0; }
+  .up-hero h1 {
+    font-family: var(--display); font-weight: 400; letter-spacing: -0.02em;
+    font-size: clamp(32px, 4.4vw, 54px); line-height: 1.06; margin: 10px 0 12px;
+  }
+  :global(html[dir='rtl']) .up-hero h1 { font-weight: 700; letter-spacing: normal; line-height: 1.35; font-size: clamp(28px, 3.8vw, 44px); }
+  .up-lede { font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 66ch; margin: 0; }
+  :global(html[dir='rtl']) .up-lede { line-height: 1.9; }
+
+  .up-hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .up-act-btn { padding: 10px 15px; font-size: 13.5px; }
+  .up-kbd, .up-input-kbd {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 11px;
+    border: 1px solid var(--hairline-strong); border-radius: 5px;
+    padding: 1px 6px; color: var(--muted); background: var(--canvas);
+  }
+  .up-feed-pill {
+    display: inline-flex; align-items: center; min-height: 36px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    text-decoration: none; border: 1px solid var(--hairline-strong);
+    border-radius: 8px; padding: 0 12px; background: var(--surface);
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .up-feed-pill:hover { border-color: var(--ink); color: var(--ink); }
+
+  .up-kpi-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.8fr);
+    gap: 12px; margin-top: 22px;
+  }
+  .up-kpi {
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .up-kpi-val {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+    font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--ink);
+  }
+  .up-kpi-label { font-size: 12.5px; color: var(--muted); }
+  .up-spark-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .up-spark-meta { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 11.5px; color: var(--pale-green-fg); }
+  .up-spark-svg { width: 100%; height: 42px; display: block; }
+  .up-spark-bar { fill: var(--hairline-strong); }
+  .up-spark-bar.is-active { fill: var(--pale-green-fg); }
+
+  /* --- Version Diff Drawer --- */
+  .up-diff-wrap { margin-bottom: 24px; }
+  .up-diff-card {
+    background: var(--surface); border: 1px solid var(--hairline-strong);
+    border-radius: 14px; padding: 20px;
+  }
+  .up-diff-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+  .up-diff-head h2 { margin: 0 0 4px; font-size: 20px; font-family: var(--display); font-weight: 400; }
+  :global(html[dir='rtl']) .up-diff-head h2 { font-weight: 700; }
+  .up-diff-head p { margin: 0; font-size: 14px; color: var(--muted); }
+  .up-icon-btn {
+    border: 1px solid var(--hairline-strong); background: var(--canvas); color: var(--ink);
+    width: 34px; height: 34px; border-radius: 8px; cursor: pointer; flex: none;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .up-icon-btn:hover { border-color: var(--ink); }
+  .up-diff-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+  .up-field { display: flex; flex-direction: column; gap: 5px; }
+  .up-field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .up-field select {
+    width: 100%; font: 500 13.5px/1.4 var(--sans); color: var(--ink);
+    background: var(--canvas); border: 1px solid var(--hairline-strong);
+    border-radius: 8px; padding: 9px 10px; min-height: 40px;
+  }
+  .up-btn-sm { padding: 10px 14px; font-size: 13px; min-height: 40px; }
+  .up-diff-out { margin-top: 18px; border-top: 1px solid var(--hairline); padding-top: 16px; }
+  .up-diff-out :global(.up-diff-summary) {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .up-diff-out :global(.up-diff-summary code) {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 12.5px;
+    background: var(--canvas); border: 1px solid var(--hairline-strong); border-radius: 6px; padding: 4px 10px;
+  }
+  .up-diff-out :global(.up-diff-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .up-diff-out :global(.up-diff-box) {
+    background: var(--canvas); border: 1px solid var(--hairline); border-radius: 10px; padding: 14px;
+  }
+  .up-diff-out :global(.up-diff-box h3) { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .up-diff-out :global(.up-diff-box ul) { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .up-diff-out :global(.up-diff-box li) { font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .up-diff-out :global(.up-diff-v) {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 11px;
+    color: var(--muted); background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 4px; padding: 1px 5px; margin-right: 4px;
+  }
+
+  /* --- Lab & Product Switcher --- */
+  .up-lab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .up-pill {
+    border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font: 500 13px/1.2 var(--sans);
+    cursor: pointer; min-height: 34px; display: inline-flex; align-items: center; gap: 6px;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .up-pill:hover { border-color: var(--ink); }
+  .up-pill[aria-pressed='true'] { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+  .up-pill--sm { padding: 5px 12px; font-size: 12.5px; min-height: 32px; }
+
+  .up-products-strip {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 10px; margin-bottom: 16px;
+  }
+  .up-prod-card {
+    position: relative; text-align: start;
+    border: 1px solid var(--hairline-strong); background: var(--surface);
+    border-radius: 10px; padding: 11px 13px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .up-prod-card:hover { border-color: var(--ink); }
+  .up-prod-card[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); background: var(--hover); }
+  .up-prod-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .up-prod-name { font: 600 13.5px/1.3 var(--sans); color: var(--ink); }
+  .up-prod-ver {
+    flex: none;
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 11px;
+    color: var(--pale-green-fg); background: var(--pale-green-bg);
+    border-radius: 999px; padding: 2px 8px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .up-prod-meta { font-size: 11.5px; color: var(--muted); }
+  .up-unseen-dot {
+    position: absolute; top: 8px; inset-inline-end: 8px;
+    width: 7px; height: 7px; border-radius: 999px; background: var(--pale-green-fg);
+  }
+
+  /* Active Product Command Banner */
+  .up-prod-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--hairline-strong);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .up-pb-info { display: flex; flex-direction: column; gap: 2px; }
+  .up-pb-info strong { font-size: 15px; }
+  .up-pb-info span { font-size: 12.5px; color: var(--muted); }
+  .up-pb-cmd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .up-pb-cmd code {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 12.5px;
+    background: var(--canvas); border: 1px solid var(--hairline); border-radius: 6px; padding: 6px 10px;
+  }
+  .up-mini-btn {
+    border: 1px solid var(--hairline-strong); background: var(--canvas); color: var(--ink);
+    border-radius: 6px; padding: 6px 10px; font: 500 12px/1 var(--sans); cursor: pointer; min-height: 32px;
+  }
+  .up-mini-btn:hover { border-color: var(--ink); }
+  .up-pb-links { display: flex; gap: 14px; font-size: 13px; font-weight: 500; }
+  .up-pb-links a { color: var(--link); text-decoration: none; }
+  .up-pb-links a:hover { text-decoration: underline; }
+
+  /* --- Search & Filter Matrix --- */
+  .up-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 14px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--hairline); margin-bottom: 20px;
+  }
+  .up-search-wrap { position: relative; flex: 1 1 260px; min-width: 0; }
+  .up-search-wrap svg {
+    position: absolute; inset-inline-start: 11px; top: 50%; transform: translateY(-50%);
+    width: 14px; height: 14px; stroke: var(--faint); stroke-width: 1.6; fill: none;
+  }
+  .up-search-wrap input {
+    width: 100%; font: 400 14px/1.4 var(--sans); color: var(--ink);
+    background: var(--canvas); border: 1px solid var(--hairline-strong);
+    border-radius: 8px; padding: 9px 36px 9px 32px; min-height: 40px;
+  }
+  .up-input-kbd { position: absolute; inset-inline-end: 9px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .up-select-wrap select {
+    font: 500 13px/1.4 var(--sans); color: var(--ink);
+    background: var(--canvas); border: 1px solid var(--hairline-strong);
+    border-radius: 8px; padding: 8px 10px; min-height: 40px;
+  }
+  .up-kind-group, .up-mode-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  /* --- Main Stream + Sidebar Grid --- */
+  .up-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 28px; align-items: start; }
+  .up-stream { min-width: 0; }
+  .up-status-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .up-count { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
+
+  /* --- Release Cards --- */
+  .up-card {
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 16px;
+    scroll-margin-top: 88px;
+    transition: border-color 140ms ease;
+  }
+  .up-card:hover { border-color: var(--hairline-strong); }
+  .up-card--older { display: none; }
+
+  .up-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .up-card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .up-ver-pill {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 13.5px; font-weight: 600;
+    color: var(--ink); background: var(--canvas); border: 1px solid var(--hairline-strong);
+    border-radius: 6px; padding: 2px 8px;
+  }
+  .up-badge {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.05em; border-radius: 999px; padding: 2px 8px;
+  }
+  .up-badge--latest { background: var(--pale-green-bg); color: var(--pale-green-fg); }
+  .up-badge--new { background: var(--pale-blue-bg); color: var(--pale-blue-fg); }
+  .up-badge--security { background: var(--pale-red-bg); color: var(--pale-red-fg); }
+  .up-badge--breaking { background: var(--pale-yellow-bg); color: var(--pale-yellow-fg); }
+  .up-date, .up-chg-n { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .up-card-tools { display: flex; gap: 5px; }
+  .up-tool-btn {
+    border: 1px solid var(--hairline); background: var(--canvas); color: var(--muted);
+    border-radius: 6px; min-width: 30px; height: 28px; padding: 0 7px;
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 11.5px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .up-tool-btn:hover, .up-tool-btn[aria-pressed='true'] { border-color: var(--ink); color: var(--ink); }
+
+  .up-card-title { margin: 0 0 8px; font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.25; }
+  :global(html[dir='rtl']) .up-card-title { font-weight: 700; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.55; }
+  .up-card-title a { text-decoration: none; }
+  .up-card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .up-card-summary { margin: 0 0 14px; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+  :global(html[dir='rtl']) .up-card-summary { line-height: 1.9; color: var(--ink); }
+  .up-ar-tag {
+    display: inline-block; font-size: 11.5px; font-weight: 600;
+    background: var(--pale-green-bg); color: var(--pale-green-fg);
+    border-radius: 999px; padding: 1px 9px; margin-inline-end: 8px;
+  }
+
+  .up-ar-highlights {
+    background: var(--canvas); border: 1px solid var(--hairline);
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;
+  }
+  .up-ar-highlights ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .up-ar-highlights li { font-size: 14.5px; line-height: 1.85; color: var(--ink); }
+
+  .up-orig-details { margin-bottom: 10px; }
+  .up-orig-details summary {
+    cursor: pointer; font-size: 13px; font-weight: 600; color: var(--link);
+    padding: 6px 0; user-select: none;
+  }
+
+  /* Grouped sections inside a release card */
+  .up-groups { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .up-group { border-top: 1px solid var(--hairline); padding-top: 10px; }
+  .up-group:first-child { border-top: none; padding-top: 0; }
+  .up-group-title {
+    margin: 0 0 6px; font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted); display: flex; align-items: center; gap: 7px;
+  }
+  .up-group-n { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-weight: 500; }
+  .up-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--faint); flex: none; }
+  .up-dot--added { background: var(--pale-green-fg); }
+  .up-dot--fixed { background: var(--pale-yellow-fg); }
+  .up-dot--changed { background: var(--pale-blue-fg); }
+  .up-dot--security, .up-dot--breaking { background: var(--pale-red-fg); }
+
+  .up-bullets { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .up-bullets li { position: relative; padding-left: 16px; font-size: 13.8px; line-height: 1.6; color: var(--ink); }
+  .up-bullets li::before {
+    content: ''; position: absolute; left: 3px; top: 10px;
+    width: 4px; height: 4px; border-radius: 999px; background: var(--faint);
+  }
+  .up-bullets li :global(code) {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 12px;
+    background: var(--canvas); border: 1px solid var(--hairline); border-radius: 4px; padding: 0 5px;
+  }
+  .up-expand-btn {
+    margin-top: 8px; background: none; border: 1px solid var(--hairline-strong);
+    border-radius: 999px; font: 500 12px/1 var(--sans); color: var(--muted);
+    padding: 6px 12px; cursor: pointer; min-height: 28px;
+  }
+  .up-expand-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .up-symbols { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .up-sym-chip {
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 11.5px;
+    color: var(--ink); background: var(--canvas); border: 1px solid var(--hairline-strong);
+    border-radius: 6px; padding: 3px 8px; cursor: pointer;
+  }
+  .up-sym-chip:hover { border-color: var(--ink); background: var(--hover); }
+
+  .up-card-foot {
+    margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--hairline);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted);
+  }
+  .up-verified { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .up-verified svg { color: var(--pale-green-fg); flex: none; }
+  .up-verified a, .up-foot-link { color: var(--link); text-decoration: none; font-weight: 500; }
+  .up-verified a:hover, .up-foot-link:hover { text-decoration: underline; }
+
+  .up-empty { padding: 36px 20px; text-align: center; color: var(--muted); background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; }
+  .up-load-row { display: flex; justify-content: center; margin-top: 16px; }
+
+  /* --- Sticky Sidebar --- */
+  .up-side { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 16px; }
+  .up-side-card {
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 14px; padding: 16px;
+  }
+  .up-side-card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .up-side-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .up-radar-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .up-radar-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 11.5px;
+    color: var(--ink); background: var(--canvas); border: 1px solid var(--hairline-strong);
+    border-radius: 6px; padding: 4px 8px; cursor: pointer;
+  }
+  .up-radar-chip:hover { border-color: var(--ink); background: var(--hover); }
+  .up-radar-chip em { font-style: normal; color: var(--muted); font-size: 10.5px; }
+  .up-ref-links { display: flex; flex-direction: column; gap: 8px; }
+  .up-ref-links a { font-size: 13.5px; font-weight: 600; color: var(--link); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
+  .up-ref-links a:hover { text-decoration: underline; }
+
+  /* --- ⌘K Command Palette Dialog --- */
+  .up-palette {
+    width: min(580px, calc(100vw - 32px)); padding: 0; border-radius: 14px;
+    border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--ink);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  }
+  .up-palette::backdrop { background: rgba(16, 15, 13, 0.55); backdrop-filter: blur(2px); }
+  .up-pal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--hairline); }
+  .up-pal-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .up-pal-input { padding: 12px 16px; border-bottom: 1px solid var(--hairline); }
+  .up-pal-input input {
+    width: 100%; font: 400 14.5px/1.4 var(--sans); color: var(--ink);
+    background: var(--canvas); border: 1px solid var(--hairline-strong);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .up-pal-results { max-height: 340px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .up-pal-results :global(.up-pal-item) {
+    width: 100%; text-align: start; border: none; background: transparent; color: var(--ink);
+    border-radius: 8px; padding: 9px 12px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .up-pal-results :global(.up-pal-item:hover),
+  .up-pal-results :global(.up-pal-item:focus-visible) { background: var(--hover); outline: none; }
+  .up-pal-results :global(.up-pal-item strong) { font-size: 13.5px; }
+  .up-pal-results :global(.up-pal-item span) { font-size: 12px; color: var(--muted); }
+
+  /* --- Responsive --- */
+  @media (max-width: 960px) {
+    .up-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .up-diff-controls { grid-template-columns: 1fr 1fr; }
+    .up-grid { grid-template-columns: 1fr; }
+    .up-side { position: static; }
+  }
+  @media (max-width: 640px) {
+    .up-diff-controls { grid-template-columns: 1fr; }
+    .up-products-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .up-card { padding: 16px; }
+  }
+</style>

@@ -1,15 +1,5 @@
 ---
-import Section from '../../layouts/ArabicSection.astro';
-import releases from '../../data/auto/changelogs.json';
-const products = [['Claude Code', releases['claude-code']], ['Codex', releases.codex]];
+// src/pages/ar/changelog.astro — 10x Multi-Lab AI Updates Radar (Native Arabic RTL)
+import UpdatesHub from '../../components/UpdatesHub.astro';
 ---
-<Section title="تحديثات أدوات البرمجة" description="أحدث إصدارات Claude Code وCodex. افتح رقم الإصدار لقراءة التغييرات بلغة الناشر الأصلية.">
-  {products.map(([name, list]) => <section>
-    <h2><bdi>{name}</bdi></h2>
-    {list.map(({ version, bullets }) => <details>
-      <summary>الإصدار <bdi>{version}</bdi> · عدد التغييرات {bullets.length}</summary>
-      <ul dir="ltr" lang="en">{bullets.map((line) => <li>{line.replace(/<[^>]*>/g, '')}</li>)}</ul>
-    </details>)}
-  </section>)}
-</Section>
-<style>details { margin-block: 12px; overflow-wrap: anywhere; } summary { cursor: pointer; padding-block: 6px; } li { margin-block: 8px; }</style>
+<UpdatesHub ar={true} />

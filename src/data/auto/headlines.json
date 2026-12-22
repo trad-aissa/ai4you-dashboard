@@ -1,7 +1,39 @@
 {
-  "updated": "2026-12-22T13:06:28.031Z",
+  "updated": "2026-12-22T15:02:26.577Z",
   "count": 80,
   "items": [
+    {
+      "id": "bb5b5535dff8",
+      "title": "Are we in the middle of the next crypto war?",
+      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+      "source": "TechCrunch",
+      "date": "2026-12-22T15:00:00.000Z",
+      "snippet": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a longstanding fight over who controls encryption."
+    },
+    {
+      "id": "f3e7113f70ed",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source": "Google DeepMind",
+      "date": "2026-12-22T14:02:46.000Z",
+      "snippet": "An early assessment of Google DeepMind’s built-in security oversight agent."
+    },
+    {
+      "id": "5ea2b5edf09c",
+      "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "source": "TechCrunch",
+      "date": "2026-12-22T13:33:18.000Z",
+      "snippet": "Meta’s Muse faces an antitrust challenge in India just days after its debut."
+    },
+    {
+      "id": "4f1781f0ccba",
+      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "source": "The Verge",
+      "date": "2026-12-22T13:27:18.000Z",
+      "snippet": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and…"
+    },
     {
       "id": "ea13722bb676",
       "title": "Meta Muses can now talk to each other",
@@ -25,8 +57,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T06:05:14.000Z",
       "snippet": "",
-      "points": 920,
-      "comments": 248
+      "points": 1184,
+      "comments": 330
     },
     {
       "id": "139e0500aea2",
@@ -35,8 +67,16 @@
       "source": "Hacker News",
       "date": "2026-12-22T02:18:16.000Z",
       "snippet": "",
-      "points": 826,
-      "comments": 390
+      "points": 944,
+      "comments": 456
+    },
+    {
+      "id": "28d968d7b7b0",
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "source": "OpenAI",
+      "date": "2026-12-22T00:00:00.000Z",
+      "snippet": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
     },
     {
       "id": "ab58cf1a1316",
@@ -79,8 +119,8 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 544,
-      "comments": 83
+      "points": 596,
+      "comments": 94
     },
     {
       "id": "73718ec6f837",
@@ -145,8 +185,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T19:52:37.000Z",
       "snippet": "",
-      "points": 825,
-      "comments": 254
+      "points": 857,
+      "comments": 256
     },
     {
       "id": "03f0f5320e88",
@@ -179,7 +219,7 @@
       "source": "Hacker News",
       "date": "2026-12-21T18:40:23.000Z",
       "snippet": "",
-      "points": 405,
+      "points": 406,
       "comments": 92
     },
     {
@@ -269,8 +309,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T14:47:45.000Z",
       "snippet": "",
-      "points": 900,
-      "comments": 468
+      "points": 902,
+      "comments": 469
     },
     {
       "id": "e83611b2fea1",
@@ -287,8 +327,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T14:00:00.000Z",
       "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "points": 628,
-      "comments": 416
+      "points": 631,
+      "comments": 417
     },
     {
       "id": "130099018c78",
@@ -366,7 +406,7 @@
       "date": "2026-12-21T00:50:08.000Z",
       "snippet": "",
       "points": 580,
-      "comments": 280
+      "comments": 281
     },
     {
       "id": "eac6358bcb59",
@@ -403,7 +443,7 @@
       "source": "Hacker News",
       "date": "2026-12-20T23:50:36.000Z",
       "snippet": "",
-      "points": 1754,
+      "points": 1760,
       "comments": 908
     },
     {
@@ -430,7 +470,7 @@
       "date": "2026-12-20T19:52:05.000Z",
       "snippet": "",
       "points": 847,
-      "comments": 240
+      "comments": 241
     },
     {
       "id": "a0b59f8d6d20",
@@ -473,44 +513,12 @@
       "snippet": "Anthropic said, \"We expect this approach to be unpopular.\""
     },
     {
-      "id": "62ac0a4ffafc",
-      "title": "The year AI got better, and the backlash got worse",
-      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "source": "The Verge",
-      "date": "2026-12-19T15:00:00.000Z",
-      "snippet": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to…"
-    },
-    {
-      "id": "e6d959b1ae83",
-      "title": "Of course AI can’t make GTA VI",
-      "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
-      "source": "The Verge",
-      "date": "2026-12-19T14:00:00.000Z",
-      "snippet": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge…"
-    },
-    {
-      "id": "628588c4c4ef",
-      "title": "Our favorite Installer things of 2026",
-      "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
-      "source": "The Verge",
-      "date": "2026-12-19T13:00:00.000Z",
-      "snippet": "Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you're new here, welcome, stay warm, and also you can read all the old editions at the Installer homepage.) This…"
-    },
-    {
       "id": "1e81f7a864f1",
       "title": "Expanding our safeguards on AI research",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "source": "Anthropic",
       "date": "2026-12-18T23:59:59.000Z",
       "snippet": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
-    },
-    {
-      "id": "2cdcfbd5f187",
-      "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
-      "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
-      "source": "TechCrunch",
-      "date": "2026-12-18T23:43:27.000Z",
-      "snippet": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him."
     },
     {
       "id": "153fb1ae792c",
@@ -662,14 +670,6 @@
       "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
       "source": "Google DeepMind",
       "date": "2026-12-15T17:53:30.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "ff2380d1c077",
-      "title": "Gemini Decision 2: A frontier decision model",
-      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-      "source": "Google DeepMind",
-      "date": "2026-12-15T09:55:26.000Z",
       "snippet": ""
     }
   ]

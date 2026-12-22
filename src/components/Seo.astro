@@ -1,40 +1,45 @@
 ---
-// src/components/Seo.astro — canonical + Open Graph + Twitter cards + JSON-LD
+// src/components/Seo.astro — canonical + Open Graph + Twitter/WhatsApp cards + JSON-LD
 interface Crumb { name: string; path: string }
 interface Props {
   title: string;
   description?: string;
-  path?: string;          // e.g. "/tools" (no trailing slash)
+  path?: string;          // e.g. "/tools" or "/ar/changelog"
   image?: string;         // absolute or root-relative og image
   type?: 'website' | 'article';
   publishedTime?: string;
   breadcrumbs?: Crumb[];  // emitted as BreadcrumbList JSON-LD
 }
-import { OG_CARDS, ogSlug } from '../data/og-cards.js';
+import { normalizePath, ogImageForPath } from '../data/og-cards.js';
 
 const { title, description, path = '', image, type = 'website', publishedTime, breadcrumbs } = Astro.props;
 
 const SITE = 'https://www.ai4you.site';
-const canonical = `${SITE}${path || '/'}`;
-// Per-page card where we have copy for one (src/data/og-cards.js, rendered to
-// PNG at build time by src/pages/og/[...slug].png.ts), otherwise the shared
-// default. PNG because no major platform renders an SVG og:image.
-const cardPath = path && OG_CARDS[path] ? `/og/${ogSlug(path)}.png` : '/og-default.png';
+const normPath = normalizePath(path || Astro.url.pathname);
+const isAr = normPath === '/ar' || normPath.startsWith('/ar/');
+const canonical = normPath === '/' ? `${SITE}/` : `${SITE}${normPath}`;
+
+const cardPath = ogImageForPath(normPath);
 const ogImage = image ? (image.startsWith('http') ? image : `${SITE}${image}`) : `${SITE}${cardPath}`;
-const ogImageType = ogImage.endsWith('.svg') ? 'image/svg+xml' : ogImage.endsWith('.jpg') ? 'image/jpeg' : 'image/png';
-const ogImageAlt = `${title} — ai4you.site`;
-const desc = description ?? 'A calm, sourced briefing on AI: model releases, pricing changes and industry moves — plus the tools actually worth your money.';
+const ogImageType = ogImage.endsWith('.svg') ? 'image/svg+xml' : ogImage.endsWith('.jpg') || ogImage.endsWith('.jpeg') ? 'image/jpeg' : 'image/png';
+const cleanTitle = title.replace(/\s*[·|]\s*ai4you\.site$/i, '').trim();
+const ogImageAlt = `${cleanTitle} — ai4you.site`;
+const desc = description ?? (isAr
+  ? 'موجز يومي موثّق بالمصادر لأخبار الذكاء الاصطناعي وتحديثات النماذج والأدوات التي تستحق وقتك.'
+  : 'A calm, sourced briefing on AI: model releases, multi-lab changelogs, and the tools actually worth your money.');
 
 const breadcrumbLd = breadcrumbs?.length ? {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [path.startsWith('/ar/') ? { name: 'الرئيسية', path: '/ar' } : { name: 'Home', path: '/' }, ...breadcrumbs].map((c, i) => ({
+  itemListElement: [isAr ? { name: 'الرئيسية', path: '/ar' } : { name: 'Home', path: '/' }, ...breadcrumbs].map((c, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: c.name,
-    item: `${SITE}${c.path}`,
+    item: `${SITE}${normalizePath(c.path)}`,
   })),
 } : null;
+
+const isHome = normPath === '/' || normPath === '/ar';
 ---
 
 <!-- Primary -->
@@ -42,22 +47,25 @@ const breadcrumbLd = breadcrumbs?.length ? {
 <meta name="description" content={desc} />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="ai4you.site" />
+<meta name="application-name" content="ai4you.site" />
 
-<!-- Open Graph -->
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram, Discord) -->
 <meta property="og:site_name" content="ai4you.site" />
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={desc} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:secure_url" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content={ogImageType} />
 <meta property="og:image:alt" content={ogImageAlt} />
-<meta property="og:locale" content={path.startsWith('/ar') ? 'ar_DZ' : 'en_US'} />
+<meta property="og:locale" content={isAr ? 'ar_AR' : 'en_US'} />
+<meta property="og:locale:alternate" content={isAr ? 'en_US' : 'ar_AR'} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
-<!-- Twitter -->
+<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={desc} />
@@ -70,8 +78,26 @@ const breadcrumbLd = breadcrumbs?.length ? {
   '@type': 'Organization',
   name: 'ai4you.site',
   url: SITE,
-  logo: `${SITE}/favicon.svg`,
-  description: 'Independent AI news, model releases and tool recommendations.',
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE}/icon-512.png`,
+    width: 512,
+    height: 512,
+  },
+  sameAs: [
+    'https://www.youtube.com/@AIUnderTheLens',
+    'https://www.tiktok.com/@aiunderthelens',
+  ],
+  description: 'Independent AI news, multi-lab changelogs, model releases, and tool recommendations in English and Arabic.',
 })} />
+
+{isHome && <script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: isAr ? 'ai4you.site — نشرة الذكاء الاصطناعي' : 'ai4you.site — the AI wire',
+  url: canonical,
+  inLanguage: isAr ? 'ar' : 'en',
+  description: desc,
+})} />}
 
 {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}

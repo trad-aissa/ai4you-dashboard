@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-22T13:04:24.969Z",
+  "updated": "2026-12-22T15:02:35.787Z",
   "claude-code": [
     {
       "version": "2.1.355",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Bug fixes and reliability improvements"
       ]
@@ -11,6 +12,7 @@
     {
       "version": "2.1.354",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added Claude Opus 5.6 (<code>claude-opus-5-6</code>), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok",
         "Added Claude Sonnet 5.6 (<code>claude-sonnet-5-6</code>), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok",
@@ -47,6 +49,7 @@
     {
       "version": "2.1.353",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Skills from MCP servers are now generally available",
         "Added <code>earlier_results</code> to <code>claude -p --output-format json</code>: the answers of earlier turns, when background work starts another turn",
@@ -83,6 +86,7 @@
     {
       "version": "2.1.352",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>/code-review --stack</code> to review a branch and those it is stacked on in one run, with findings grouped by branch. With <code>--comment</code>, each finding goes to its own branch's pull request",
         "Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as <code>mcp__github__create_pull_request(repo:acme*)</code>",
@@ -119,6 +123,7 @@
     {
       "version": "2.1.351",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Bug fixes and reliability improvements"
       ]
@@ -126,6 +131,7 @@
     {
       "version": "2.1.350",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Bug fixes and reliability improvements"
       ]
@@ -133,6 +139,7 @@
     {
       "version": "2.1.349",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp, and share feedback at https://github.com/anthropics/claude-code/issues",
         "Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in <code>/plugin</code>",
@@ -169,6 +176,7 @@
     {
       "version": "2.1.348",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>attachments</code> to the input of <code>UserPromptSubmit</code> hooks: the images and documents sent with the prompt, with a file path for each image",
         "Added keys to select text and open links in fullscreen mode: <code>Shift+Left</code> at an empty prompt shows a cursor to select from, and <code>Ctrl+]</code> opens the link under it",
@@ -205,6 +213,7 @@
     {
       "version": "2.1.347",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>/eval-builder</code> (beta on paid Claude plans) to test <code>/code-review</code> on your past pull requests and see if a <code>REVIEW.md</code> change helps",
         "Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press <code>ctrl+x y</code> to always allow it or <code>ctrl+x o</code> to allow it once",
@@ -241,6 +250,7 @@
     {
       "version": "2.1.346",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>sandbox.allowNewRepositories</code> for macOS: with it on, sandboxed commands can clone or create git repositories inside your project",
         "Added a warning to <code>claude plugin uninstall</code> and <code>/plugin</code> when a plugin's saved options or secrets may not have been deleted, with what to do next",
@@ -277,6 +287,7 @@
     {
       "version": "2.1.345",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added a way to resume workflows that failed or that you stopped: press <code>p</code> in <code>/workflows</code>. Agents that had finished don't run again",
         "Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code",
@@ -313,6 +324,7 @@
     {
       "version": "2.1.341",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>customHeadersHelper</code>, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
         "Fixed sessions starting in auto mode when <code>&quot;defaultMode&quot;: &quot;default&quot;</code> is at the top level of your managed or user settings; they now start in manual mode",
@@ -349,6 +361,7 @@
     {
       "version": "2.1.340",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>lockedEffortLevel</code> to managed settings, so admins can lock the effort level for their organization",
         "Added Google sign-in in <code>/login</code> for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials",
@@ -385,6 +398,7 @@
     {
       "version": "2.1.339",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added Haiku 5.5 to <code>/model</code> on Bedrock, Vertex and Foundry",
         "Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy",
@@ -421,6 +435,7 @@
     {
       "version": "2.1.337",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>overflowY=&quot;scroll&quot;</code> for a mod's pane, unbound chords in <code>ui.key</code>, a spinner for a running <code>Progress</code>, and clickable file paths in a mod's Markdown",
         "Added <code>/plugin install </code> in the terminal: type or paste a <code>git@</code>, <code>https://</code> or <code>owner/repo</code> address to install a plugin and use it right away",
@@ -457,6 +472,7 @@
     {
       "version": "2.1.336",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console",
         "Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in Anthropic's Enterprise Admin Console",
@@ -493,6 +509,7 @@
     {
       "version": "2.1.335",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added <code>claude mcp add --web</code> to add a remote MCP server as a claude.ai connector from your terminal, on paid plans",
         "Added Tab completion for <code>/model</code>, <code>/effort</code>, <code>/mcp</code>, <code>/advisor</code>, <code>/tui</code> and <code>/color</code> arguments; in these and the <code>/plugin</code> and <code>/config</code> menus, Enter runs what you typed unless you arrow to a row",
@@ -529,6 +546,7 @@
     {
       "version": "2.1.334",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added a search box to <code>/model</code> when the list has more than 25 models, matching names and model IDs; press ↓ for <code>s</code> and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237)",
         "Windows: Added <code>/desktop</code> and <code>claude --desktop</code> on Arm computers",
@@ -565,6 +583,7 @@
     {
       "version": "2.1.333",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added REVIEW.md support to <code>/code-review</code>: local reviews now follow the root REVIEW.md on your repository's default branch",
         "Added the ability for Claude to stop one running agent of a workflow while the others continue",
@@ -601,6 +620,7 @@
     {
       "version": "2.1.332",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added skills from MCP servers (beta). They show as <code>server:skill</code> in the <code>/</code> menu; other skills keep their names",
         "Added a <code>PreSkillShellCommand</code> hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start",
@@ -637,6 +657,7 @@
     {
       "version": "2.1.331",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS",
         "Added <code>oidc.groups_jsonpath</code> to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535)",
@@ -673,6 +694,7 @@
     {
       "version": "2.1.330",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after <code>claude auth login</code>, Claude Code applies the organization's settings and uses its cloud provider or gateway",
         "Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in <code>/config</code>",
@@ -709,6 +731,7 @@
     {
       "version": "2.1.329",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added a trust dialog warning that says where a folder's hooks are declared",
         "Added a warning in the conversation, in Claude Desktop and other non-interactive hosts, when hooks in managed settings fail to load",
@@ -745,6 +768,7 @@
     {
       "version": "2.1.328",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added auto mode for Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude apps gateway; interactive sessions with no permission mode start in it",
         "Added <code>&quot;onFailure&quot;: &quot;block&quot;</code> for <code>mcp_tool</code> hooks, as for command and HTTP hooks: a hook whose call fails blocks the action",
@@ -781,6 +805,7 @@
     {
       "version": "2.1.327",
       "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "bullets": [
         "Added a confirmation before <code>/install-github-app</code> changes a repository",
         "Added <code>claude mcp add-json -</code> to read the server's JSON from stdin, so tokens can stay off the command line; not available inside a Claude Code session",
@@ -817,143 +842,1529 @@
   ],
   "codex": [
     {
-      "version": "0.180.0-alpha.25",
-      "date": "2026-12-22T10:32:34.000Z",
+      "version": "0.180.0-alpha.26",
+      "title": "0.180.0-alpha.26",
+      "date": "2026-12-22T13:27:39.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.26",
       "bullets": [
-        "Release 0.180.0-alpha.25"
+        "0.180.0-alpha.26"
+      ]
+    },
+    {
+      "version": "0.180.0-alpha.25",
+      "title": "0.180.0-alpha.25",
+      "date": "2026-12-22T10:32:34.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.25",
+      "bullets": [
+        "0.180.0-alpha.25"
       ]
     },
     {
       "version": "0.180.0-alpha.24",
+      "title": "0.180.0-alpha.24",
       "date": "2026-12-22T08:43:26.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.24",
       "bullets": [
-        "Release 0.180.0-alpha.24"
+        "0.180.0-alpha.24"
       ]
     },
     {
       "version": "0.180.0-alpha.23",
+      "title": "0.180.0-alpha.23",
       "date": "2026-12-22T07:21:31.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.23",
       "bullets": [
-        "Release 0.180.0-alpha.23"
+        "0.180.0-alpha.23"
       ]
     },
     {
       "version": "0.180.0-alpha.22",
+      "title": "0.180.0-alpha.22",
       "date": "2026-12-22T05:12:58.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.22",
       "bullets": [
-        "Release 0.180.0-alpha.22"
+        "0.180.0-alpha.22"
       ]
     },
     {
       "version": "0.180.0-alpha.21",
+      "title": "0.180.0-alpha.21",
       "date": "2026-12-22T03:45:51.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.21",
       "bullets": [
-        "Release 0.180.0-alpha.21"
+        "0.180.0-alpha.21"
       ]
     },
     {
       "version": "0.180.0-alpha.20",
+      "title": "0.180.0-alpha.20",
       "date": "2026-12-22T01:27:43.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20",
       "bullets": [
-        "Release 0.180.0-alpha.20"
+        "0.180.0-alpha.20"
       ]
     },
     {
       "version": "0.180.0-alpha.19",
+      "title": "0.180.0-alpha.19",
       "date": "2026-12-21T20:57:22.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.19",
       "bullets": [
-        "Release 0.180.0-alpha.19"
+        "0.180.0-alpha.19"
       ]
     },
     {
       "version": "0.180.0-alpha.18",
+      "title": "0.180.0-alpha.18",
       "date": "2026-12-21T18:02:07.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
       "bullets": [
-        "Release 0.180.0-alpha.18"
+        "0.180.0-alpha.18"
       ]
     },
     {
       "version": "0.180.0-alpha.16",
+      "title": "0.180.0-alpha.16",
       "date": "2026-12-21T10:23:41.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16",
       "bullets": [
-        "Release 0.180.0-alpha.16"
+        "0.180.0-alpha.16"
       ]
     },
     {
       "version": "0.180.0-alpha.15",
+      "title": "0.180.0-alpha.15",
       "date": "2026-12-21T06:34:25.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.15",
       "bullets": [
-        "Release 0.180.0-alpha.15"
+        "0.180.0-alpha.15"
       ]
     },
     {
       "version": "0.180.0-alpha.14",
+      "title": "0.180.0-alpha.14",
       "date": "2026-12-21T05:00:42.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.14",
       "bullets": [
-        "Release 0.180.0-alpha.14"
+        "0.180.0-alpha.14"
       ]
     },
     {
       "version": "0.180.0-alpha.13",
+      "title": "0.180.0-alpha.13",
       "date": "2026-12-21T00:37:03.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.13",
       "bullets": [
-        "Release 0.180.0-alpha.13"
+        "0.180.0-alpha.13"
       ]
     },
     {
       "version": "0.180.0-alpha.12",
+      "title": "0.180.0-alpha.12",
       "date": "2026-12-20T22:30:07.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12",
       "bullets": [
-        "Release 0.180.0-alpha.12"
+        "0.180.0-alpha.12"
       ]
     },
     {
       "version": "0.180.0-alpha.8",
+      "title": "0.180.0-alpha.8",
       "date": "2026-12-18T22:17:00.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.8",
       "bullets": [
-        "Release 0.180.0-alpha.8"
+        "0.180.0-alpha.8"
       ]
     },
     {
       "version": "0.180.0-alpha.7",
+      "title": "0.180.0-alpha.7",
       "date": "2026-12-18T17:34:19.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.7",
       "bullets": [
-        "Release 0.180.0-alpha.7"
+        "0.180.0-alpha.7"
       ]
     },
     {
       "version": "0.180.0-alpha.5",
+      "title": "0.180.0-alpha.5",
       "date": "2026-12-18T04:19:12.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
       "bullets": [
-        "Release 0.180.0-alpha.5"
+        "0.180.0-alpha.5"
       ]
     },
     {
       "version": "0.180.0-alpha.4",
+      "title": "0.180.0-alpha.4",
       "date": "2026-12-18T04:07:15.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4",
       "bullets": [
-        "Release 0.180.0-alpha.4"
+        "0.180.0-alpha.4"
+      ]
+    }
+  ],
+  "gemini-cli": [
+    {
+      "version": "0.76.0-nightly.20261218.gd2cc59adf",
+      "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
+      "date": "2026-12-18T01:11:33.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf",
+      "bullets": [
+        "fix(core): fail fast on MCP discovery error and separate discovery timeout",
+        "fix(core): enforce tool output byte cap on JSON-escaped UTF-8 length",
+        "fix(core): honor settings.json overrides for Browser Agent",
+        "fix(cli): handle registry ports when deriving sandbox container names"
       ]
     },
     {
-      "version": "0.179.0",
-      "date": "2026-12-17T22:51:58.000Z",
+      "version": "0.76.0-nightly.20261217.g34a994f4e",
+      "title": "Release v0.76.0-nightly.20261217.g34a994f4e",
+      "date": "2026-12-17T01:16:32.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217.g34a994f4e",
       "bullets": [
-        "- Press <code>Ctrl+X</code> then <code>o</code> to hide both sidebars and focus on the conversation without losing your draft. (#68006) - Use Vim-style motions to copy transcript text and press <code>Enter</code> to open links in select mode. (#67780, #67667) - Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable. (#68016, #68029) - Open files and reveal them in your desktop file manager from the TUI sidebar on macOS and Linux. (#68082, #68294) - Expand individual commands within grouped transcript entries. (#68270) - Autocomplete MCP server names when using <code>/mcp login</code>. (#67641) - Require separate approval when retrying a sandboxed command without sandbox restrictions. (#67933) - Preserve read-only sandbox restrictions when accessing directories through symlinks. (#68036) - Restore MCP tools on subsequent turns after temporary HTTP startup failures. (#67948) - Keep mouse-wheel scrolling working when TUI mouse capture is disabled. (#67596) - Fix pasting clipboard images that are available only as PNGs in WSL. (#67665) - Prevent duplicate or incomplete replies from appearing after reconnecting to Cloud threads. (#67796, #68277) - Refresh the <code>$openai-docs</code> skill’s model migration and prompting guidance, including how to update reasoning and Fast mode settings. (#67984) - Bundle a statically linked ripgrep binary for Linux ARM64 so file searches work on Alpine Linux. (#68001) - Reduce startup overhead by overlapping Linux accessibility checks and avoiding redundant Git operations. (#67550, #67583, #67700) - Reuse HTTP connections across model requests to reduce connection setup overhead. (#68026, #68027, #68028) Full Changelog: https://github.com/openai/codex/compare/rust-v0.178.0...rust-v0.179.0 - #67540 Retry interrupted model refreshes during initial TUI thread setup @etraut-openai - #67550 Overlap the Linux reduced-motion lookup with TUI startup @fcoury-oai - #67583 Reuse the thread's initial Git snapshot in the rollout header @chess-oai - #67596 Keep wheel scrolling working when TUI mouse capture is disabled @etraut-openai - #67597 Fix bidirectional text rendering in TUI Markdown headings @etraut-openai - #67617 Support Vim motions for Command Center navigation in the TUI @bc-openai - #67628 Tighten automatic approval criteria for TUI changes @bc-openai - #67630 Keep TUI sidebar titles and resize guides aligned across emoji redraws @bc-openai - #67635 Preload visible Cloud threads in the TUI agents overview @bc-openai - #67641 Add server name completion for <code>/mcp login</code> in the TUI @bc-openai - #67646 Open Cloud tasks in the TUI editor while they connect @bc-openai - #67661 Keep TUI model choices available during workspace routing refreshes @bc-openai - #67665 Support pasting PNG-only clipboard images in WSL @bc-openai - #67667 Open links with <code>Enter</code> in transcript select mode @bc-openai - #67680 Require consent to share Cloud thread history with a report @bc-openai - #67699 End active TUI voice sessions when Windows goes to sleep @bc-openai - #67700 Skip unnecessary Git enrichment and hide Git consoles on Windows @chess-oai - #67732 Handle Linux system sleep during TUI voice sessions @bc-openai - #67735 Use the live model catalog for managed Guardian reviews @ioanbudea-OAI - #67743 Handle existing realtime voice calls in the Cloud app-server client @bc-openai - #67745 Detect system sleep during TUI calls on macOS @bc-openai - #67747 Keep Cloud voice calls bound to their owning backend and account @bc-openai - #67749 Use the same side chat archive prompt for <code>Ctrl+C</code> and <code>/archive</code> @etraut-openai - #67780 Add Vim-style yank motions to TUI transcript select mode @bc-openai - #67791 Skip empty drives and unrecognized volumes in the MXC sandbox @chess-oai - #67795 Default SQLite to incremental auto-vacuum on Windows @chess-oai - #67796 Discard superseded partial replies when reconnecting to Cloud @bc-openai - #67809 Avoid reloading project files on workspace routing cache hits @malsamiri-oai - #67878 Show the selected model next to <code>/model</code> in the TUI slash menu @matthieucordier-oai - #67891 Test <code>Ctrl+D</code> response time separately from TUI shutdown @jif-oai - #67898 Offer TLS 1.3 for Statsig metrics under managed network policies on macOS @jif-oai - #67900 Preserve the installed apps snapshot after a failed refresh @jif-oai - #67913 Warn once per client when Statsig metrics exports fail TLS on macOS @jif-oai - #67916 Clarify how Guardian v3 reviews coordination between agents @felixxia-oai - #67933 Require fresh approval for command retries outside the sandbox @jif-oai - #67936 Add an option to auto-close Command Center after switching chats @fcoury-oai - #67948 Retry transient MCP HTTP startup failures on later turns @jif-oai - #67955 Defer MCP resource tools for models that opt in @dylan-hurd-oai - #67960 Pass provider info explicitly to realtime client setup @jiahao-oai - #67963 Add a local history check to existing realtime call validation @jiahao-oai - #67964 Stop retrying when an access program requires stronger sign-in @igorrybalka-oai - #67965 Preserve inherited access programs when helpers lack catalog metadata @eagle-oai - #67966 Add explicit session isolation for host-supplied instructions @Aismit - #67973 Support isolated dynamic tools in app-server <code>thread/start</code> @Aismit - #67975 Offer a Daybreak Blue model switch after cyber refusals in the TUI @eagle-oai - #67976 Use the Windows DNS resolver for network proxy TCP connections @chess-oai - #67977 Let <code>skills.list</code> discover host skills without exposing local paths @adaley-openai - #67978 Reuse unaffected MCP status catalogs when the OAuth store changes @jif-oai - #67979 Show saved side chat shortcuts only when available in the TUI @etraut-openai - #67980 Add <code>--log-dir</code> for direct app-server launches @bc-openai - #67981 Skip TUI status timer redraws when animations are disabled @etraut-openai - #67983 Keep TUI side chats from inheriting persistent reasoning effort @jif-oai - #67984 Update <code>$openai-docs</code> migration guidance for GPT-6.3 Astra @kkahadze-oai - #67985 Let users page through long questions in the TUI @imac-oai - #67990 Enable TUI multi-backend support by default without delaying startup @bc-openai - #67991 Distinguish MCP servers behind a shared HTTP proxy by upstream URL @zeno-oai - #67995 Preserve delegated and scheduled prompts in turn summaries @btraut-openai - #67996 Stop at group starts and list ends in Agent Center section navigation @bc-openai - #67998 Retry transient GitHub asset download failures when publishing to R2 @imac-oai - #68000 Give idle cloud plugin prewarming a full lookup budget @jaychen-openai - #68001 Bundle static ripgrep for Linux ARM64 @seanh-oai - #68003 Keep the TUI retry status visible across thread renames and goal refreshes @etraut-openai - #68004 Keep inline code distinct in Markdown replies on 256-color terminals @fcoury-oai - #68005 Retry macOS stapler operations on CloudKit ticket lookup disconnects @imac-oai - #68006 Add a Conversation only shortcut to the TUI @fcoury-oai - #68009 Repair interrupted thread archives during rollout scans @chess-oai - #68010 Enable durable read state for agent-created chats @yiqian-oai - #68011 Refresh the TUI palette when Orca regains focus @fcoury-oai - #68012 Preserve cached MCP inputs across repeated <code>Ready</code> reports @won-openai - #68014 Log timing and HTTP status for Apple Notary submissions @imac-oai - #68015 Keep the TUI responsive while loading visible cloud threads @bc-openai - #68016 Support cloud thread pins in the TUI agents overview @bc-openai - #68017 Report Linux sandbox launch routes and bubblewrap sealing metrics @iceweasel-oai - #68020 Respect ambiguous character widths in the Windows TUI @fcoury-oai - #68021 Preview shortcuts by holding modifiers in the TUI keyboard guide @bc-openai - #68023 Skip unnecessary work when building app and code mode prompts @dkovalenko-oai - #68024 Keep remote plugin cache writes serialized and bound receipt reads @TAFOYA-OAI - #68026 Reuse the Responses HTTP connection pool within a turn @dkovalenko-oai - #68027 Drain chunked SSE bodies after completion to allow connection reuse @dkovalenko-oai - #68028 Reuse direct HTTP connections on macOS when trust settings match @dkovalenko-oai - #68029 Support device-local pins for Cloud tasks in the TUI @bc-openai - #68030 Expose realtime history recovery status on <code>CodexThread</code> @kchainani-oai - #68032 Configure skill tool deferral and description length per model @paris-oai - #68036 Preserve sandbox restrictions across symlink aliases @viyatb-oai - #68038 Tag MCP discovery metrics with the session protocol flag and transport @tsarlandie-oai - #68042 Report remote plugin archive download failures separately from verification @caseysilver-oai - #68043 Let the standalone network proxy consult a Unix policy socket @viyatb-oai - #68044 Use the current thread Daybreak setting for automatic goal turns @sayan-oai - #68048 Control environment context deferral per model @anp-oai - #68050 Add an animated 2026 Codex recap to the TUI @etraut-openai - #68053 Include <code>originator</code> in Responses API client metadata @marksteinbrick-oai - #68057 Enable live palette notifications in iTerm2 and Herdr panes @fcoury-oai - #68058 Remove unused Landlock filesystem enforcement from the Linux sandbox @ioanbudea-OAI - #68060 Park the hidden cursor above the approval footer to avoid IME scrolling @etraut-openai - #68066 Parse and validate workspace announcements in managed requirements @willwang-openai - #68070 Support supervised startup of <code>codex-network-proxy</code> @viyatb-oai - #68071 Collect Git metadata with fewer subprocesses @dylan-hurd-oai - #68072 Encode local plugin mentions as links in TUI prompts @bc-openai - #68079 Record the launch environment in command execution analytics @anorth-oai - #68082 Open local files and reveal them in Finder from the macOS TUI sidebar @fcoury-oai - #68087 Keep tool search available on Codex model catalog misses @charliemarsh-oai - #68091 Accept hex color styles on Mermaid flowchart nodes @etraut-openai - #68094 Add environment-scoped credential masking for context text @viyatb-oai - #68097 Tie the Linux network proxy lifetime to a policy session @viyatb-oai - #68098 Reuse MCP tool catalogs across turns without retaining live bindings @apanasenko-oai - #68109 Queue remote Guardian checkpoints before delivering review decisions @bromano-oai - #68111 Read subagent media attachments through the sender's executor @anp-oai - #68119 Preserve <code>--approve-for-me</code> when leaving the resume picker with Esc @etraut-openai - #68147 Tag executor skill catalog metrics by discovery version @TAFOYA-OAI - #68162 Use bracketed paste for <code>/quit</code> in the late DA1 mouse report test @jif-oai - #68167 Preserve nested <code>guardianv2</code> settings across boolean overrides @ioanbudea-OAI - #68198 Separate sandbox denial detection from diagnostic recording @ioanbudea-OAI - #68222 Generate the fallback thread ID only when the session ID is absent @jif-oai - #68224 Cache thread ID strings when sorting stage 1 memory outputs @jif-oai - #68225 Log sandbox violations directly from denials and blocked requests @ioanbudea-OAI - #68227 Deliver each Guardian v3 inbox post as a separate reviewer input @felixxia-oai - #68229 Budget Guardian inbox evidence alongside the pending action @felixxia-oai - #68232 Honor Guardian review input limits and share one omission notice @felixxia-oai - #68237 Use <code>contains</code> to deduplicate <code>host_executable</code> paths @jif-oai - #68238 Avoid repeated ID scans during realtime handoff cleanup @jif-oai - #68246 Make Guardian v2 async scoring inherit sync budgeting by default @ioanbudea-OAI - #68252 Align unified exec start times across Windows sandbox backends @iceweasel-oai - #68258 Extend the <code>gh</code> timeout for TUI branch summaries @etraut-openai - #68262 Use the step context as the single source of turn state for tool calls @jif-oai - #68266 Skip the installed version check when the TUI reuses a daemon @bc-openai - #68270 Let users expand individual commands in TUI transcript groups @etraut-openai - #68274 Allow <code>skills.read</code> to resolve unlisted skills by exact name @adaley-openai - #68276 Allow turn-specific MCP config refreshes to defer prewarming @TAFOYA-OAI - #68277 Retry TUI cloud recovery when history lags behind a live reply @bc-openai - #68281 Start cloud plugin discovery during child turn startup @bromano-oai - #68283 Omit interruption markers from inherited V2 child forks @rhan-oai - #68285 Keep resume thread IDs positional in the TypeScript SDK @pakrym-oai - #68286 Enable external agent memory import by default @aramaraju-oai - #68289 Skip automatic gateway browser sign-in when device login is preferred @vishnu-oai - #68291 Use server-confirmed permissions for fresh TUI threads @etraut-openai - #68292 Let the app server resolve permissions for new TUI sessions @etraut-openai - #68293 Preserve non-UTF-8 paths in Linux sandbox mounts @viyatb-oai - #68294 Enable sidebar file actions on Linux desktops @fcoury-oai - #68297 Tag local compaction prompts as harness-generated content @jif-oai - #68303 Preserve custom model slugs in configured Vertex AI catalogs @andrewgu-oai - #68306 Gate requests by path in the runtime auth test proxy @won-openai - #68307 Avoid serializing the tool inventory twice for WebSocket requests @dkovalenko-oai - #68308 Export OTLP exponential histograms alongside fixed-bucket histograms @bromano-oai - #68311 Expose managed workspace announcements in <code>configRequirements/read</code> @willwang-openai - #68315 Exclude reasoning from the suffix retained after async compaction @rka-oai - #68319 Let models frame messages retained after async compaction @rka-oai - #68324 Add native Rex file links to the visible TUI transcript @fcoury-oai - #68325 Request a background update check for older local daemons on TUI startup @etraut-openai - #68326 Refresh the automatic TUI theme after color detection on Windows @etraut-openai - #68327 Defer inline visualization permission checks during TUI history replay @bc-openai - #68335 Handle oversized and malformed MCP responses with <code>rmcp</code> 3.14.0 @callie-openai - #68336 Pass per-call host data to thread reattach hooks @chiam-oai - #68337 Enable local Windows text previews in TUI sidebar tabs @fcoury-oai - #68341 Allow custom titles and dismiss button labels for workspace announcements @willwang-openai - #68345 Enforce offline Windows sandbox loopback restrictions with WFP @chess-oai - #68346 Honor loopback IPs and explicit ports in MCP OAuth callbacks @chess-oai - #68347 Warn once per TUI launch about deprecated <code>-c</code> overrides @bc-openai - #68348 List skills across enabled authorities by default @adaley-openai - #68354 Hide redundant authority labels in the grouped skill catalog @adaley-openai - #68355 Archive tasks in the background in Agent Command Center @bc-openai - #68356 Allow one-time HTTP request approval through the proxy policy socket @viyatb-oai - #68357 Update the managed background server with <code>codex update</code> @etraut-openai - #68359 Pass prepared image metadata to attachment stores @bkotsopoulos - #68365 Add subagent flags for new local <code>codex exec</code> threads @bc-openai"
+        "fix(core): make older tool response collapsing idempotent and batch-gated",
+        "fix(ci): scope linter cache by runtime and ignore .gemini-linters",
+        "fix(core): fail closed on unclosed untrusted_context tags and preserve delimiters on truncation",
+        "fix(core,cli): add directory content signatures and filter CLI-managed files during extension copy",
+        "Added: @whosedream made their first contribution in https://github.com/google-gemini/gemini-cli/pull/30597"
       ]
     },
     {
-      "version": "0.180.0-alpha.3",
-      "date": "2026-12-17T21:39:44.000Z",
+      "version": "0.75.0-preview.1",
+      "title": "Release v0.75.0-preview.1",
+      "date": "2026-12-17T20:53:56.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.1",
       "bullets": [
-        "Release 0.180.0-alpha.3"
+        "fix(patch): cherry-pick 34a994f to release/v0.75.0-preview.0-pr-30864 to patch version v0.75.0-preview.0 and create version 0.75.0-preview.1",
+        "Changed: **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-preview.0...v0.75.0-preview.1"
       ]
     },
     {
-      "version": "0.179.0-alpha.5.2",
-      "date": "2026-12-17T19:41:19.000Z",
+      "version": "0.74.1",
+      "title": "Release v0.74.1",
+      "date": "2026-12-17T20:49:21.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1",
       "bullets": [
-        "Release 0.179.0-alpha.5.2"
+        "fix(patch): cherry-pick 34a994f to release/v0.74.0-pr-30864 to patch version v0.74.0 and create version 0.74.1",
+        "Changed: **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.74.0...v0.74.1"
+      ]
+    },
+    {
+      "version": "0.76.0-nightly.20261216.g92fd5619b",
+      "title": "Release v0.76.0-nightly.20261216.g92fd5619b",
+      "date": "2026-12-16T01:12:04.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261216.g92fd5619b",
+      "bullets": [
+        "Changed: Changelog for v0.75.0-preview.0",
+        "Changed: Changelog for v0.74.0",
+        "Changed: chore(release): bump version to 0.76.0-nightly.20261215.ga637190d5",
+        "Changed: **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261215.ga637190d5...v0.76.0-nightly.20261216.g92fd5619b"
+      ]
+    },
+    {
+      "version": "0.75.0-preview.0",
+      "title": "Release v0.75.0-preview.0",
+      "date": "2026-12-15T21:05:24.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.0",
+      "bullets": [
+        "Changed: chore(release): bump version to 0.75.0-nightly.20261208.g47337ee16",
+        "Changed: Changelog for v0.74.0-preview.0",
+        "Changed: Changelog for v0.73.0",
+        "fix(cli): warn on unsupported SessionStart compact matcher in migrate",
+        "fix(core,cli): require HTTPS in GoogleCredentialProvider and exclude proxy/TLS env vars from workspace .env loading",
+        "fix(core): keep error reports out of the shared temp directory",
+        "fix(core): preserve literal backslashes in POSIX paths during normalization",
+        "fix(core): harden wrapped Git policy checks and Git safety classifiers",
+        "fix(core): stop InvalidStream and hook-terminated turns from falling through to checkNextSpeaker",
+        "fix(core): recognize symlinked agent markdown files",
+        "fix(core): skip unrecognized non-numeric lines in background PID parsing",
+        "fix(core,cli): validate Vertex region format and workspace .env loading",
+        "fix(core): align shell comment and line-continuation parsing with bash word boundaries",
+        "fix(core): show either exit code or signal in list_background_processes",
+        "fix(core): validate base64 options and paths in command safety",
+        "fix(core,cli): include bounded sanitized subagent context in /bug reports"
+      ]
+    },
+    {
+      "version": "0.75.0-nightly.20261215.ga637190d5",
+      "title": "Release v0.75.0-nightly.20261215.ga637190d5",
+      "date": "2026-12-15T01:21:43.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261215.ga637190d5",
+      "bullets": [
+        "fix(core): show either exit code or signal in list_background_processes",
+        "fix(core): validate base64 options and paths in command safety",
+        "fix(core,cli): include bounded sanitized subagent context in /bug reports",
+        "Added: @ssabat94 made their first contribution in https://github.com/google-gemini/gemini-cli/pull/30736"
+      ]
+    },
+    {
+      "version": "0.74.0",
+      "title": "Release v0.74.0",
+      "date": "2026-12-15T21:16:30.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0",
+      "bullets": [
+        "fix(core): add a time limit to web search and stop retries on abort",
+        "refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime",
+        "Changed: chore(deps): update workspace dependencies and sandbox runtime pins",
+        "Changed: chore(gcp): tag superseded sandbox images with update-available lifecycle tags",
+        "Changed: chore(docker): omit global npm/npx from default sandbox image and document opt-in",
+        "fix(patch): cherry-pick 35ffa2f to release/v0.74.0-preview.0-pr-30711 to patch version v0.74.0-preview.0 and create version 0.74.0-preview.1",
+        "Added: @sanvisasanapuri made their first contribution in https://github.com/google-gemini/gemini-cli/pull/30415"
+      ]
+    },
+    {
+      "version": "0.74.0-preview.1",
+      "title": "Release v0.74.0-preview.1",
+      "date": "2026-12-15T00:47:53.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0-preview.1",
+      "bullets": [
+        "fix(patch): cherry-pick 35ffa2f to release/v0.74.0-preview.0-pr-30711 to patch version v0.74.0-preview.0 and create version 0.74.0-preview.1",
+        "Changed: **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.74.0-preview.0...v0.74.0-preview.1"
+      ]
+    },
+    {
+      "version": "0.75.0-nightly.20261214.g1ae374fd5",
+      "title": "Release v0.75.0-nightly.20261214.g1ae374fd5",
+      "date": "2026-12-14T01:16:10.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261214.g1ae374fd5",
+      "bullets": [
+        "fix(core): align shell comment and line-continuation parsing with bash word boundaries",
+        "Changed: **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261213.g2ecf9dce4...v0.75.0-nightly.20261214.g1ae374fd5"
+      ]
+    },
+    {
+      "version": "0.75.0-nightly.20261213.g2ecf9dce4",
+      "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
+      "date": "2026-12-13T01:28:47.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4",
+      "bullets": [
+        "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4"
+      ]
+    },
+    {
+      "version": "0.75.0-nightly.20261212.g2ecf9dce4",
+      "title": "Release v0.75.0-nightly.20261212.g2ecf9dce4",
+      "date": "2026-12-12T01:16:46.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261212.g2ecf9dce4",
+      "bullets": [
+        "fix(core): stop InvalidStream and hook-terminated turns from falling through to checkNextSpeaker",
+        "fix(core): recognize symlinked agent markdown files",
+        "fix(core): skip unrecognized non-numeric lines in background PID parsing",
+        "fix(core,cli): validate Vertex region format and workspace .env loading"
+      ]
+    }
+  ],
+  "anthropic-sdk": [
+    {
+      "version": "1.24.0",
+      "date": "2026-12-21T19:31:46.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.24.0",
+      "bullets": [
+        "Added: **api:** add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)",
+        "Added: **api:** add resource-named ID fields to more delete responses and deprecate <code>id</code>",
+        "Added: **api:** add support for Academy enrollments",
+        "Added: **api:** add the cmek_not_approved error code to message creation",
+        "Added: **api:** remove the endpoint that deletes Admin API keys",
+        "**internal:** generate the reuse of temporary AWS credentials",
+        "**api:** note that adjacent AI research can trigger frontier_llm refusals",
+        "**api:** say which credentials can read a compliance review item",
+        "**api:** update the frontier_llm refusal category description"
+      ]
+    },
+    {
+      "version": "1.23.0",
+      "date": "2026-12-18T18:43:18.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.23.0",
+      "bullets": [
+        "Added: **api:** add Claude Science to the product filter of the usage and cost reports",
+        "Added: **api:** add connector file upload and download counts to user analytics",
+        "Added: **api:** add each user's tagged request count to the analytics users report",
+        "Added: **api:** add images in MCP tool results",
+        "Added: **api:** add none to Workspace safeguards_storage for zero data retention",
+        "Added: **api:** add organization_mcp_servers_disabled and organization_media_urls_disabled error codes",
+        "Added: **api:** add resource-named ID fields to Claude Tag delete responses and deprecate <code>id</code>",
+        "Added: **api:** add the schema_compilation_rate_limit_exceeded error code",
+        "Fixed: **api:** declare organization_mcp_servers_disabled and organization_media_urls_disabled as 403 errors",
+        "Fixed: **tools:** keep the agent toolset's file tools in their directories while symlinks change",
+        "Fixed: **tools:** keep the glob tool and the browser toolset's file policy inside their directories",
+        "Fixed: **tools:** keep the memory tool and the memory sync inside their folders",
+        "Fixed: **tools:** read a skill's zip archive in process",
+        "Fixed: **tools:** run ripgrep in the grep tool with a time limit and without the process's environment",
+        "Fixed: **tools:** stop the <code>bash</code> tool's jobs in their own process group too",
+        "**api:** deprecate five webhook event types that are never sent"
+      ]
+    },
+    {
+      "version": "1.22.0",
+      "date": "2026-12-16T16:43:51.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.22.0",
+      "bullets": [
+        "Added: **api:** add IAM user and root user caller types for Amazon Bedrock",
+        "Added: **api:** add plugin IDs to organization plugin analytics",
+        "Added: **api:** add support for telemetry destinations outside beta",
+        "Added: **api:** remove deprecated fields from beta telemetry destinations",
+        "Fixed: **aws:** don't reuse fallback credentials in place of a named profile's",
+        "Fixed: **client:** correct the token usage reported for server-side and streamed fallbacks, including on OpenTelemetry spans",
+        "**deps:** bump vite and cross-spawn in the dev lockfile",
+        "**deps:** update the AWS dependencies of the Bedrock and AWS packages",
+        "**docs:** clarify when Compliance Access Keys are accepted",
+        "**docs:** describe plugin retry codes, scan findings and rate limits",
+        "**docs:** name flat fees as a case where the Analytics API model field is null",
+        "**docs:** update field descriptions for Amazon Bedrock",
+        "**docs:** use us-east-1 in the External Storage region examples",
+        "**internal:** add a cache for temporary credentials",
+        "**internal:** add a script that updates the lockfile",
+        "**internal:** generate the clients for other platforms"
+      ]
+    },
+    {
+      "version": "google-cloud-sdk-v1.2.2",
+      "date": "2026-12-16T16:44:10.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/google-cloud-sdk-v1.2.2",
+      "bullets": [
+        "**internal:** generate the clients for other platforms",
+        "**internal:** remove unused dev dependencies"
+      ]
+    },
+    {
+      "version": "1.21.0",
+      "date": "2026-12-14T20:12:50.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.21.0",
+      "bullets": [
+        "Added: **api:** add <code>skill_id</code>, <code>message_batch_id</code> and similar fields to delete responses and deprecate their <code>id</code>",
+        "Added: **api:** add allow_on_chats_and_sessions to Project tag keys",
+        "Added: **api:** add chat and session tags to the usage and cost reports",
+        "Added: **api:** add Claude Meetings to the product filter of the usage and cost reports",
+        "Added: **api:** add named resource IDs such as session_id to webhook event data and deprecate data.id",
+        "Added: **api:** add read-only repositories to Claude Tag Bundles",
+        "Added: **api:** add support for plugins and plugin marketplaces outside beta",
+        "Added: **api:** add telemetry_destination_id to the telemetry destination delete response and deprecate id",
+        "Added: **api:** add the mcp_server_name_invalid error code",
+        "Added: **api:** filter the API key list by type and principal, list Admin API keys, and add <code>key_type</code>",
+        "Added: **api:** read, update and delete Admin API keys",
+        "Added: **api:** report automatic approvals of spend-limit increases",
+        "Added: **client:** add the refusal category to OpenTelemetry spans",
+        "Added: **types:** accept a plain map for a custom tool's input schema",
+        "Fixed: **api:** accept null traces when creating telemetry destinations",
+        "Fixed: **api:** document the storage_quota_exceeded error on Skills uploads"
+      ]
+    },
+    {
+      "version": "google-cloud-sdk-v1.2.1",
+      "date": "2026-12-14T20:13:09.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/google-cloud-sdk-v1.2.1",
+      "bullets": [
+        "**internal:** tidy tests and tool configs"
+      ]
+    },
+    {
+      "version": "1.20.0",
+      "date": "2026-12-10T18:11:12.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.20.0",
+      "bullets": [
+        "Added: **api:** add claude.ai Project filtering and grouping to the usage and cost reports",
+        "Added: **api:** add delivery_health.traces to beta telemetry destinations",
+        "Added: **api:** add Project tag filtering and grouping to the usage and cost reports",
+        "Added: **api:** add support for Project tags in the Admin API",
+        "Fixed: **client:** apply the request timeout to reading the response body",
+        "Fixed: **client:** record the created resource's ID on spans for union responses",
+        "Fixed: **credentials:** use <code>fetchOptions</code> for token requests",
+        "Fixed: **middleware:** include the request in errors from streams that ctx.parse() returns",
+        "**docs:** clarify plugin usage and unified chat counts in analytics",
+        "**docs:** correct the descriptions of plugin warnings and <code>reach</code>",
+        "**docs:** simplify descriptions of analytics counts",
+        "**docs:** state the 456-day limit on how far back usage reports can start",
+        "**internal:** fix a test that fails on some random data",
+        "**internal:** support per-branch baselines in breaking change detection",
+        "**internal:** tell reviewers how public names are cased",
+        "**api:** clarify when linked_billing_required is returned"
+      ]
+    },
+    {
+      "version": "1.19.0",
+      "date": "2026-12-09T18:49:25.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.19.0",
+      "bullets": [
+        "Added: **api:** add async tools and Managed Agents custom tool policies",
+        "Added: Adds <code>status</code> on tool results, the <code>wait_20261101</code> tool and <code>capabilities.async_tools</code>. Managed Agents gains <code>async_tools</code> on sessions and deployments, and <code>permission_policy</code> on custom tools.",
+        "Added: **api:** add Claude Tag Bundle repositories and plugins endpoints",
+        "Added: **api:** add compliance_api_in_use error for compliance settings updates",
+        "Added: **api:** add Connectors, Connector Requests and Connector Request Blocks to the Admin API",
+        "Added: **api:** add cryptanalysis refusal category",
+        "Added: **api:** add error codes for JSON value and document text limits",
+        "Added: **api:** add session error types for images and documents that an agent went on without",
+        "Added: **api:** add support for reading and replacing the IP allowlist",
+        "Added: **api:** add the baa_confirmation_required error to workspace create and update",
+        "Added: **api:** add the inference_geo_required error code to messages",
+        "Added: **api:** add the linked_billing_required error code",
+        "Added: **api:** add the media_download_failed and media_processing_failed error codes",
+        "Added: **api:** name the compliance review case action refusal",
+        "Added: **client:** support using the client's error classes as types",
+        "Added: support importing package.json from each package"
+      ]
+    },
+    {
+      "version": "google-cloud-sdk-v1.2.0",
+      "date": "2026-12-09T18:49:45.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/google-cloud-sdk-v1.2.0",
+      "bullets": [
+        "Added: support importing package.json from each package",
+        "Fixed: **google-cloud:** send compliance routes to the organization endpoint"
+      ]
+    },
+    {
+      "version": "1.18.0",
+      "date": "2026-12-07T18:38:07.000Z",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.18.0",
+      "bullets": [
+        "Added: **api:** add plugin_id to organization skills analytics",
+        "Added: **api:** add policy attestations and eligibility lists to beta user profiles",
+        "Added: The beta user profiles resource no longer sends a beta value by default and has the same fields as the generally available resource, plus policy_attestations. It keeps the enrollment URL method.",
+        "Added: policy_attestations, eligibility list methods (list, retrieve, download), programs, enforcement_status, enforcement_actions and a filter on enforcement status when listing.",
+        "Added: **api:** add storage_capacity_reached error code on workspaces",
+        "Added: **api:** add typed errors for the eligibility list methods",
+        "Added: **api:** add user_profile_ids filter to list workspaces",
+        "Fixed: **client:** finish a call whose middleware stops reading a parsed stream early",
+        "Fixed: **client:** hide sensitive values when a response is printed",
+        "Fixed: **client:** let middleware retry after a timeout, and stop retrying errors that middleware or <code>prepareRequest</code> throws",
+        "Fixed: **client:** raise APIConnectionError when a connection drops on Cloudflare Workers or Bun 1.3",
+        "Fixed: **client:** raise APIConnectionError when a token request loses its connection",
+        "Fixed: **client:** trace when the application has another version of <code>@opentelemetry/api</code>",
+        "Fixed: **environments:** fail a <code>write</code> or <code>edit</code> that the memory store does not save",
+        "Fixed: **environments:** protect memory folders and read-only directories from paths with another spelling",
+        "Fixed: **environments:** report memory files that are not saved after <code>bash</code>"
+      ]
+    }
+  ],
+  "openai-sdk": [
+    {
+      "version": "7.80.0",
+      "date": "2026-12-19T19:55:28.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.80.0",
+      "bullets": [
+        "Added: **api:** support tool changes in Responses configuration updates (#3336) (5e49c0f)",
+        "Fixed: **api:** enforce request timeouts while reading HTTP error bodies (#3331) (db2a691)",
+        "Fixed: **examples:** report missing targets for strict schema references (#3341) (300a1e9)",
+        "Fixed: **streaming:** distinguish interrupted SSE reads from caller stops (#3340) (37f3d4c)",
+        "Changed: **streaming:** reduce CPU per server-sent event (#3327) (0f3e3fe)",
+        "**api:** correct audio and image reference examples (#3338) (14f7cab)"
+      ]
+    },
+    {
+      "version": "7.79.0",
+      "date": "2026-12-18T17:14:03.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.79.0",
+      "bullets": [
+        "Added: **api:** add Live speech eagerness, audio delegation and WebRTC video (#3334) (6543969)"
+      ]
+    },
+    {
+      "version": "7.78.0",
+      "date": "2026-12-18T03:39:36.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.78.0",
+      "bullets": [
+        "Added: **api:** support audio in Responses tool results (#3325) (cec662d)",
+        "Added: **api:** support saved agent environments in sessions (#3332) (8bdfeb4)",
+        "Fixed: **api:** use Retry-After when retry-after-ms is invalid (#3315) (8071af7)",
+        "Fixed: **deps-dev:** update Vitest's Vite peer to 8.1.7 (#3326) (b124f8b)",
+        "Fixed: **examples:** check that streamed responses finish (#3319) (fad5a5c)",
+        "Fixed: **examples:** flag malformed image URLs and point to the schema root (#3318) (002d942)",
+        "Fixed: **examples:** report when the API removes reasoning from a follow-up (#3317) (41ad89d)",
+        "Fixed: **examples:** suggest a compatible Chat effort for function tools (#3321) (5797d9d)",
+        "Fixed: **helpers:** support no-argument tools with closed empty Standard Schema inputs (#3330) (122f831)",
+        "Changed: reduce query encoding and header merge overhead (#3324) (755aad2)",
+        "**ci:** use a patched runtime for Node 26 tests (#3329) (1062977)",
+        "**examples:** warn about scheduled model shutdowns during type checks (#3311) (a71bdd0)",
+        "**examples:** avoid partial conversation history and duplicate audio requests (#3313) (355b250)",
+        "use Files for pagination and retire obsolete helper examples (#3322) (159ca71)"
+      ]
+    },
+    {
+      "version": "7.77.0",
+      "date": "2026-12-16T22:29:24.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.77.0",
+      "bullets": [
+        "Added: **api:** expose agent session outcome status (#3294) (56edfea)",
+        "Added: **api:** support agent session outcome commands and events (#3309) (e6df88f)",
+        "Fixed: **api:** skip formatting disabled response logs (#3310) (65beb16)",
+        "Changed: reduce memory use for embeddings and streaming responses (#3308) (e7518f1)",
+        "**api:** inline request option resolution in resource methods (#3306) (03add76)"
+      ]
+    },
+    {
+      "version": "7.76.0",
+      "date": "2026-12-16T06:50:40.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.76.0",
+      "bullets": [
+        "Added: **api:** manage organization webhook endpoints (#3304) (ead9626)",
+        "**api:** clarify when a transcription update disables turn detection (#3303) (b025eda)",
+        "**api:** document the current Realtime transcription update event (#3301) (2d66cac)"
+      ]
+    },
+    {
+      "version": "7.75.0",
+      "date": "2026-12-16T01:54:13.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.75.0",
+      "bullets": [
+        "Added: **api:** add gpt-6.3-astra-law to Responses models (#3283) (6f6e6ba)",
+        "Added: **api:** filter agent sessions by fleet (#3293) (1b805cf)",
+        "Added: **api:** support agent budget percentage events (#3299) (7f675c8)",
+        "Added: **api:** support image results in web search (#3282) (6a92398)",
+        "Added: **api:** support prompt cache breakpoints for video inputs (#3289) (bf19443)",
+        "Fixed: **api:** clarify model choices for chat, audio and images (#3297) (1c41956)",
+        "Fixed: **deps-dev:** bump @types/node from 26.6.6 to 26.6.11 (#3277) (9bad420)",
+        "Fixed: **deps-dev:** bump google-auth-library from 11.3.3 to 11.3.4 (#3274) (3ee7b8b)",
+        "Fixed: **deps-dev:** bump oxfmt from 0.75.0 to 0.81.0 (#3275) (f843415)",
+        "Fixed: **deps:** bump @smithy/signature-v4 from 5.7.5 to 5.7.6 (#3276) (7a1e136)",
+        "Fixed: **deps:** bump dotenv from 18.0.9 to 18.0.10 (#3278) (3a9c8e1)",
+        "Fixed: **deps:** update semver in the Vercel Edge fixture (#3298) (2073330)",
+        "**api:** clarify session review field (#3292) (1b977fe)",
+        "**api:** clarify when the API stores chat completions (#3290) (6764757)",
+        "**deps:** trim development and ecosystem test dependencies (#3295) (ddfb5e0)",
+        "migrate SDK tooling and fixtures to checked TypeScript (#3296) (8498f54)"
+      ]
+    },
+    {
+      "version": "7.74.1",
+      "date": "2026-12-14T22:07:57.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.74.1",
+      "bullets": [
+        "Fixed: **api:** document two deprecated Responses model aliases (#3281) (a9566cd)",
+        "**api:** use native constants for additional fixed schema values (#3279) (0c58fbe)"
+      ]
+    },
+    {
+      "version": "7.74.0",
+      "date": "2026-12-12T04:27:41.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.74.0",
+      "bullets": [
+        "Added: **api:** flag mixed query parameters and request options (#3270) (befe4b3)",
+        "Added: **api:** support agent session expiration (#3271) (e341595)",
+        "Added: expose retry waits and call summaries in the TypeScript SDK (#3268) (50d78b1)"
+      ]
+    },
+    {
+      "version": "7.73.0",
+      "date": "2026-12-11T19:44:19.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.73.0",
+      "bullets": [
+        "Added: **api:** add GPT-6.3 Astra to Responses and Chat Completions (cd99538)",
+        "Added: **api:** add hosted and client-side video reads (cd99538)",
+        "Added: **api:** add organization and project text watermarking settings (#3265) (6e66b0c)",
+        "Added: **api:** add persistent reasoning and clock tools to Responses (cd99538)",
+        "Added: **api:** add Responses audio inputs and WebSocket audio buffering (cd99538)",
+        "Added: **api:** add three Healthcare models for Responses (cd99538)",
+        "**api:** use native constants for more fixed schema values (#3262) (029eed5)",
+        "**ci:** document the Windows Steady bootstrap fallback (#3264) (2f056f9)"
+      ]
+    },
+    {
+      "version": "7.72.0",
+      "date": "2026-12-09T22:20:14.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.72.0",
+      "bullets": [
+        "Added: **api:** add moderation options to image edits (#3249) (0834439)",
+        "Added: **api:** add subagent token usage (#3239) (e84f0bd)",
+        "Added: **api:** expose image model IDs in responses (#3260) (9f39ec3)",
+        "Added: **api:** support cyber access programs on agent sessions (#3248) (390bef2)",
+        "Fixed: **api:** include SDK metadata in WebSocket connections (#3255) (9477000)",
+        "Fixed: **deps-dev:** bump vitest from 5.1.1 to 5.1.2 (#3254) (750110e)",
+        "Fixed: **deps:** bump @aws-sdk/credential-provider-node from 3.972.97 to 3.972.99 (#3252) (a01873c)",
+        "Fixed: **deps:** bump undici from 8.12.2 to 8.14.0 (#3251) (91b6ac9)",
+        "Fixed: **deps:** bump ws from 8.23.0 to 8.23.1 (#3250) (348315b)",
+        "Fixed: **examples:** stop logging request bodies in streaming proxies (#3244) (83efc42)",
+        "**api:** clarify invite roles and image context compression (#3259) (92a854a)",
+        "**api:** fix the Ruby ChatKit thread deletion example (#3257) (7655362)",
+        "**api:** mask the signing secret in the external storage example (#3256) (d69cffc)",
+        "**api:** use native constants for fixed schema values (#3258) (3c39299)"
+      ]
+    },
+    {
+      "version": "7.71.0",
+      "date": "2026-12-05T04:19:34.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.71.0",
+      "bullets": [
+        "Added: **api:** group Completions usage and costs by completion window (#3243) (03107ed)",
+        "Fixed: **examples:** stage offline Node media before verification (#3242) (9460357)"
+      ]
+    },
+    {
+      "version": "7.70.0",
+      "date": "2026-12-05T02:59:42.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.70.0",
+      "bullets": [
+        "Breaking: **api:** On external storage list, retrieve, and validate results, TypeScript callers must check <code>provider.type !== 'custom_endpoint'</code> before reading <code>provider.region</code>, even if they only use buckets. The same applies to <code>create()</code> when the request is typed as <code>ExternalStorageCreateParams</code>. (#3240)",
+        "Added: **agents:** wait for delayed turn usage on demand (#3233) (0cbc6ac)",
+        "Added: **api:** add memory and history to beta agents (#3238) (0abe342)",
+        "Added: **api:** add model and token category to organization costs (#3226) (1799f19)",
+        "Added: **api:** add organization profile and policy management (#3237) (a3e6f23)",
+        "Added: **api:** add project API key status filters (#3235) (38f33f5)",
+        "Added: **api:** support custom HTTPS providers for external storage (#3240) (3b367c1)",
+        "Fixed: **polling:** ignore out-of-range server intervals (#3241) (b253ab2)",
+        "Changed: **agents:** skip the idle lookup for known idle sessions (#3231) (cb67f74)",
+        "**api:** clarify agent session deletion (#3229) (bb4b67a)",
+        "**agents:** Show how to import tool types (#3234) (2e8226e)"
+      ]
+    }
+  ],
+  "google-genai": [
+    {
+      "version": "3.12.0",
+      "date": "2026-12-18T16:29:44.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.12.0",
+      "bullets": [
+        "Added: **interactions:** update sdk model enum (a2f143d)",
+        "Added: **interactions:** update sdk model enum (0013d25)"
+      ]
+    },
+    {
+      "version": "3.11.1",
+      "date": "2026-12-16T23:26:49.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.11.1",
+      "bullets": [
+        "Fixed: remove unused Live Interactions fields from generated GenAI SDKs (98b98a2)"
+      ]
+    },
+    {
+      "version": "3.11.0",
+      "date": "2026-12-16T17:09:25.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.11.0",
+      "bullets": [
+        "Added: expose &quot;auto&quot; video processing mode in Interactions API SDKs (c5e8e3b)",
+        "Added: publish Live Interactions audio, transcript, standby, and input_mode surface to public SDKs (793dba5)",
+        "Fixed: allow multiSpeakerVoiceConfig in Live API speechConfig (1fd0461)"
+      ]
+    },
+    {
+      "version": "3.10.0",
+      "date": "2026-12-15T20:20:24.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.10.0",
+      "bullets": [
+        "Added: add MediaProcessing.AUTO enum value for video processing (d8639c0)",
+        "Added: **interactions:** update sdk model enum (74ac6ca)",
+        "Added: sync Speakeasy OpenAPI generator to v2.973.0 and regenerate SDKs (2143e78)",
+        "Fixed: **interactions:** omit input-only cache_control from Interaction response models (e161d09)",
+        "Fixed: validate URL path parameters in template formatting, Files, and downloadMedia (a11cf4e)"
+      ]
+    },
+    {
+      "version": "3.9.0",
+      "date": "2026-12-09T23:44:37.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.9.0",
+      "bullets": [
+        "Added: Add language_code to AudioTranscription and WordInfo (ac0446e)",
+        "Added: expose <code>Agent.environment</code>, <code>Agent.environment_id</code>, and <code>AgentEnvironment</code> in the GenAI SDKs (89e9b52)",
+        "Added: expose cache_control on GenerateContentConfig (73028c0)",
+        "Added: **interactions:** add request-level cache_control (mode = off) support (e5cadd6)",
+        "Added: **live:** expose historyConfig on LiveConnectConfig (18f80c3)",
+        "Added: update discovery doc (3947e11)"
+      ]
+    },
+    {
+      "version": "3.8.0",
+      "date": "2026-12-08T02:52:22.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.8.0",
+      "bullets": [
+        "Added: Add <code>ImageConfig.background</code>, <code>ImageConfig.task</code> and <code>Part.image_metadata</code> (6637766)",
+        "Added: Add image config, metadata, and citation fields to Interactions API (651b3f7)",
+        "Added: retry HTTP 529 by default; 529 is raised as a server error, and 429 is still retried (this feature will be ready after Jan 15 2027) (e736610)",
+        "Fixed: expose service_tier on GenerateContentResponseUsageMetadata (4bfaaac)"
+      ]
+    },
+    {
+      "version": "3.7.0",
+      "date": "2026-12-03T00:07:20.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.7.0",
+      "bullets": [
+        "Added: Add <code>stream_function_call_arguments</code> to <code>GenerationConfig</code> (97f0e98)",
+        "Added: Add <code>SystemInputStep</code> to the Interactions API (1a4805f)",
+        "Added: Add <code>text_normalization</code> to <code>SpeechConfig</code> (Gemini API). (f5834e0)",
+        "Added: add Agent Templates (<code>client.agents.templates</code>) and <code>agents.update</code> to the GenAI SDKs (1246c02)",
+        "Added: **environments:** expose CreateEnvironmentRequest.env on the gemini platform (6fe408e)",
+        "Added: **interactions:** handle interaction.requires_reconnection on clean close (d433052)",
+        "Added: support server-side tool invocations on Gemini Enterprise API (b2bfbe5)",
+        "Fixed: preserve Candidate.finishMessage in Gemini Developer API responses (16d74ab)"
+      ]
+    },
+    {
+      "version": "3.6.1",
+      "date": "2026-11-18T21:52:37.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.6.1",
+      "bullets": [
+        "Fixed: update sdk enum (634630d)"
+      ]
+    },
+    {
+      "version": "3.6.0",
+      "date": "2026-11-18T07:18:47.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.6.0",
+      "bullets": [
+        "Added: **sdk:** Add tool retrieval and function result schemas in public SDK (3fb59de)"
+      ]
+    },
+    {
+      "version": "3.5.0",
+      "date": "2026-11-18T02:50:26.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.5.0",
+      "bullets": [
+        "Added: **environments:** introduce self-hosted BYOS mode, system_instruction, custom_config, and environment_key in SDKs and CLI (814b960)",
+        "Added: Generate Live Interactions types and auth-token client in the public SDKs. (5698aa9)",
+        "Added: **interactions:** add experimental Live Interactions (WebSocket and WebRTC) SDK support (5e86b32)",
+        "Fixed: return GenerateContentResponse instances for batch inlined responses (3ee5c10), refs #1433"
+      ]
+    },
+    {
+      "version": "3.4.0",
+      "date": "2026-11-16T20:43:05.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.4.0",
+      "bullets": [
+        "Added: Add tool search types to the Interactions SDKs (dd109f4)",
+        "Added: **interactions:** expose static file processing options (9f081ac)",
+        "Added: support batch inputs and usage metadata for Gemini embedding models on Gemini Enterprise API (2efab95)",
+        "Fixed: keep the SDK version bump in release imports (97e941f)"
+      ]
+    },
+    {
+      "version": "3.3.0",
+      "date": "2026-11-12T20:47:03.000Z",
+      "url": "https://github.com/googleapis/js-genai/releases/tag/v3.3.0",
+      "bullets": [
+        "Added: Add <code>XHIGH</code> and <code>xhigh</code> to <code>ThinkingLevel</code> across GenAI SDKs and CLI. (9f4d0ed)",
+        "Added: Add missing enum values to FinishReason and ReinforcementTuningThinkingLevel (3a4907d)",
+        "Added: **interactions:** add gemini-4-hydrogen to Model enum (a606282)"
+      ]
+    }
+  ],
+  "ollama": [
+    {
+      "version": "0.40.25",
+      "date": "2026-12-19T09:09:59.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "bullets": [
+        "Changed: mlxrunner: draft the next block behind a lone verification",
+        "Changed: mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import",
+        "Changed: cmd: skip opening a browser for signin on headless Linux",
+        "Changed: mlxrunner: tokenize message text that spells a control token as text",
+        "Changed: llama.cpp: version bump b13494",
+        "Changed: Add muse-glimmer-1.5"
+      ]
+    },
+    {
+      "version": "0.40.24",
+      "date": "2026-12-17T22:05:01.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "bullets": [
+        "Ai2's molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots.",
+        "Note: MolmoWeb2 is a browser agent and runs through Ai2's Chrome extension. Setup steps are on the model page.",
+        "Changed: Clef 2 now runs on Windows and Linux by @dhiltgen in #20602",
+        "Changed: <code>ollama launch pi</code> now sets up Pi through the Ollama plugin by @hoyyeva in #19798",
+        "Changed: More reliable tool calling through the OpenAI-compatible API by @Sampsonyu in #20564 and @milennalim in #20587",
+        "Changed: Qwen models no longer return an error when a reply contains a malformed tool call and no tools were requested by @jaingaurav in #20597",
+        "Fixed a crash when loading Qwen4 with a draft model on Apple silicon by @jaingaurav in #20592",
+        "Changed: Better memory tracking on macOS by @Lanqiao-Luca in #19897",
+        "Updated dependencies by @pdevine in #20635",
+        "Added: @Sampsonyu made their first contribution in https://github.com/ollama/ollama/pull/20564",
+        "Added: @Lanqiao-Luca made their first contribution in https://github.com/ollama/ollama/pull/19897",
+        "Added: @jayd609 made their first contribution in https://github.com/ollama/ollama/pull/20606"
+      ]
+    },
+    {
+      "version": "0.40.23",
+      "date": "2026-12-14T20:48:44.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+      "bullets": [
+        "ollama run nemotron-3.5-decision &quot;Our checkout is down.&quot; --ask &quot;Is this urgent?&quot;",
+        "ollama run clef-2 &quot;Invoice from Acme: total 1,250 USD, status overdue.&quot; \\",
+        "--ask &quot;Is the total above 1000 USD?&quot;",
+        "Note: clef-2 is supported on Apple silicon in this release.",
+        "Changed: Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon by @dhiltgen in #20340, #20342 and #20343",
+        "Changed: GGUF models now report an error when a reply is cut off, instead of showing it as complete by @milennalim in #20107",
+        "Changed: Better tool calling with Nemotron Bolt models by @pdevine in #20464",
+        "Changed: SDKs generated from the OpenAPI spec now include timing and token counts for chat streams by @ltianyi992 in #16218",
+        "New docs for audio transcription, Teams and API error codes by @anra8571 in #20369, #20395 and #20368",
+        "Updated MLX and llama.cpp by @dhiltgen in #20488 and #20489",
+        "Added: @ltianyi992 made their first contribution in https://github.com/ollama/ollama/pull/16218"
+      ]
+    },
+    {
+      "version": "0.40.22",
+      "date": "2026-12-05T16:41:42.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+      "bullets": [
+        "ollama run deepseek-v4.1-flash",
+        "Changed: Inkling 2 Mini performance improvements on MLX",
+        "Improved concurrency performance for drafting models on MLX",
+        "Changed: MLX models now honor stop sequences, ending generation at the first match with",
+        "Changed: The Go SDK and desktop app report an interruption when a chat or generate",
+        "Changed: <code>ollama run</code> now sets thinking levels from the model's capabilities, so Qwen4",
+        "Changed: <code>ollama launch</code> with Claude now uses the context size Ollama allocated for",
+        "Changed: EmbeddingGemma 2 image embeddings now use the reference 280-token budget,",
+        "Changed: Malformed registry responses can no longer crash the server during pull or",
+        "Changed: Molmo 3 ends the turn instead of generating to the token limit when a chat",
+        "Changed: The desktop app's chat sidebar opens immediately with long histories",
+        "Added B300 (sm103) support to the Windows CUDA build, and updated MLX and"
+      ]
+    },
+    {
+      "version": "0.40.21",
+      "date": "2026-12-04T03:20:31.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "bullets": [
+        "Alibaba's new Qwen4-35B-A3B is now available.",
+        "Changed: build: add sm120 to cuda woa preset",
+        "Changed: llama.cpp: version bump b12973",
+        "Changed: docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125",
+        "Added: @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125",
+        "Added: @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138"
+      ]
+    },
+    {
+      "version": "0.40.20",
+      "date": "2026-11-28T23:06:39.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+      "bullets": [
+        "Medgemma 2 is Google's most advanced open model for health AI, built for real-world clinical workflows.",
+        "Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes. It adds stronger multi-image, 3D and spatial understanding, with support for pointing and segmentation. By @pdevine in #20126 and #20131.",
+        "Note: Molmo 3 is supported on Apple silicon in this release. Support for other platforms is coming.",
+        "Changed: Chats on Apple silicon now retain restore points by @jmorganca in #20012",
+        "Changed: Faster Inkling speculative decoding for batched requests on Apple silicon by @dhiltgen in #20016",
+        "Changed: Gemma 4 now respects larger image budgets by @jaingaurav in #20054",
+        "Changed: Gemma 4 tool calls changes by @milennalim in #20049 and #20046",
+        "Changed: ollama launch claude fixed local model context limits by @hoyyeva in #17058",
+        "Changed: ollama show multiple licenses by @dhiltgen in #20106",
+        "Changed: OpenAI-compatible completion endpointschanges by @milennalim in #20077 #20105 and #20080",
+        "Updated MLX and llama.cpp by @pdevine in #19953 and @dhiltgen in #20086 and #20088",
+        "Added: @milennalim made their first contribution in #20049"
+      ]
+    },
+    {
+      "version": "0.40.19",
+      "date": "2026-11-26T17:52:02.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+      "bullets": [
+        "Changed: inkling2: faster short histories, draft proposals and conv snapshots",
+        "Changed: mlxrunner: compact Engram history buffers",
+        "Changed: bump llama-server",
+        "Changed: **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0"
+      ]
+    },
+    {
+      "version": "0.40.18",
+      "date": "2026-11-24T04:18:13.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
+      "bullets": [
+        "Changed: mlx: fuse Inkling residual mixing on Metal",
+        "Changed: mlxrunner: share tensor helpers and model setup across architectures",
+        "Changed: llama.cpp: version bump b12651 + remove jetpack5 support",
+        "Changed: inkling2: faster Metal decode, prefill and draft rounds"
+      ]
+    },
+    {
+      "version": "0.40.17",
+      "date": "2026-11-10T22:25:00.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.17",
+      "bullets": [
+        "Inkling 2 Mini from Thinking Machines is a 26B parameter model with 5.4B active.",
+        "Its looped layers give it more computation per token than its size suggests, and it still fits on a Mac at about 20GB. It handles text and images, tool calls, and thinking, and scores 79.2% on SWE-Bench Verified).",
+        "ollama run inkling-2-mini",
+        "Note: inkling-2-mini is supported on Apple silicon only in this release. PC support will follow in an upcoming release.",
+        "Changed: <code>ollama launch claude</code> supports Claude Code's deferred tool loading, so MCP tools are loaded when needed instead of all at",
+        "Changed: Ollama on Apple silicon now serves multiple requests at once.",
+        "Changed: <code>ollama launch opencode</code> sets thinking options from the model's metadata",
+        "Changed: <code>ollama launch pi</code> refreshes Pi's model list after sign-in and passes along prompt arguments",
+        "Changed: <code>ollama launch chatgpt --restore</code> asks before switching an active profile and preserves existing settings and chat history;",
+        "Changed: Running <code>ollama</code> with no arguments in a non-interactive shell prints help instead of erroring",
+        "Changed: Ctrl+C or Ctrl+G while in a multiline <code>&quot;&quot;&quot;</code> block leaves multiline mode instead of swallowing the next line",
+        "Changed: Changing the context shift setting no longer reloads the model",
+        "Changed: Vulkan now uses mmap for integrated GPUs, fixing <code>Failed to allocate pinned memory</code> load failures on shared-memory GPUs",
+        "Changed: On Windows iGPUs, partially offloaded models no longer fail to allocate the KV cache",
+        "Changed: Tool definitions passed through the API keep JSON schema keywords Ollama doesn't model instead of dropping them",
+        "Changed: Disabling thinking now maps to the model's lowest supported reasoning level rather than being ignored"
+      ]
+    },
+    {
+      "version": "0.40.16",
+      "date": "2026-11-09T18:21:19.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.16",
+      "bullets": [
+        "Ripple Preview from Ricursive Intelligence is a 65B dense model built for agentic coding.",
+        "ollama run ripple-preview",
+        "Changed: Qwen3.8 Flash Next uses about 27 GiB less memory on Apple silicon",
+        "Changed: <code>ollama launch claude</code> always routes Claude Code to the selected model",
+        "Changed: <code>ollama launch</code> explains when a cloud model has been retired",
+        "Changed: <code>/v1/responses</code> respects <code>truncation</code> and no longer silently truncates by default",
+        "Changed: <code>/v1/models</code> returns an empty list instead of <code>null</code> when no models are installed",
+        "Changed: CUDA 13.5 support for Windows on ARM",
+        "Updated llama.cpp"
+      ]
+    },
+    {
+      "version": "0.40.15",
+      "date": "2026-11-03T22:52:31.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.15",
+      "bullets": [
+        "Xiaomi MiMo's mimo-v2.6, a 9B model built for code and agent workflows, is now supported in Ollama.",
+        "Added: ollama run autotrust-jev &quot;A customer says their card was charged twice.&quot; --ask &quot;Is this a billing issue?&quot;",
+        "Added: Note: autotrust-jev is supported on Apple silicon in this release.",
+        "Changed: ollama launch now supports Kimi Code CLI — the successor to kimi-cli — and offers to migrate existing kimi-cli setups",
+        "Changed: ollama launch now fills in Pi's model list automatically so models can be picked inside Pi, and Claude Desktop's model",
+        "Changed: Recurrent and vision GGUF models can now serve more than one request at a time",
+        "Changed: Qwen3 and Qwen3.5 models using long-context (YaRN) scaling",
+        "Changed: Running ollama with no arguments opens the welcome launcher"
+      ]
+    },
+    {
+      "version": "0.40.14",
+      "date": "2026-11-03T01:40:40.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.14",
+      "bullets": [
+        "Changed: <code>ollama launch claude</code> now applies the model's output token limit for Claude Code, so cloud models no longer run into the 128k default cap",
+        "Changed: Cloud web search responses on <code>/api/chat</code> are now decoded correctly, including compressed responses",
+        "Changed: OpenAI-compatible endpoints no longer override a model's packaged sampler defaults — clients that send no <code>temperature</code>/<code>top_p</code> get the model's own values instead of 1.0, matching <code>/api/chat</code>",
+        "Changed: <code>/v1/responses</code> now preserves readable input content, including prior assistant refusals, instead of flattening it",
+        "Changed: Ollama's app can now retry ChatGPT disconnect failures instead of leaving the connection in a broken state",
+        "Changed: <code>ollama launch codex</code> verifies ChatGPT routing before configuring, and reports a clear error when routing is unavailable",
+        "Changed: Faster top-k sampling on MLX for large vocabularies"
+      ]
+    }
+  ],
+  "transformers": [
+    {
+      "version": "5.27.1",
+      "title": "Patch release v5.27.1",
+      "date": "2026-12-11T15:38:15.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+      "bullets": [
+        "This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below:",
+        "Keep the Inkling 2 Loop message gates' down_proj out of quantization (#51740) by @qgallouedec",
+        "Move Inkling 2's relative bias and dynamic conv into named functions (#51374) by @kashif",
+        "Pass position_ids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756) by @qgallouedec",
+        "Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation (#51449) by @Kaif10"
+      ]
+    },
+    {
+      "version": "5.27.0",
+      "title": "Release v5.27.0",
+      "date": "2026-12-07T17:05:26.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "bullets": [
+        "**Links:** Documentation",
+        "Add Cohere ASR v2 (#51833) by @ebezzam in #51833",
+        "Breaking: :rotating_light: Granite docling v2 naming (#51383) by @nassarofficial",
+        "Breaking: 🚨 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova",
+        "Breaking: 🚨 Experts: &quot;auto&quot; implementation, the default, picks batched_mm or grouped_mm on every forward (#51523) by @IlyasMoutawwakil",
+        "Breaking: 🚨 [CB] Measure forward passes to size the cache (#51031) by @remi-or",
+        "Restore MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU (#51614) by @jiqing-feng in [#51614]",
+        "Fix hub kernel initialization when Accelerate supplies integer device… (#51810) by @sywangyi in [#51810]",
+        "Load models on a GPU given by an integer index in <code>device_map</code> with kernels enabled (#51748) by @albertvillanova in [#51748]",
+        "Fix liquid_codec kernels tests (causal_conv1d width 7 needs half precision) (#51736) by @eustlb in [#51736]",
+        "Fixed: [Cohere transcribe v2] Skip test_flash_attn_2_fp32_ln (#51838) by @ebezzam in [#51838]",
+        "Fixed: [Indexers] Pass the forward's kwargs to the indexers' and compressors' module-level functions (#51751) by @albertvillanova in [#51751]",
+        "Fix default model entry for any-to-any pipeline (#51705) by @JeremyL691 in [#51705]",
+        "Fixed: Update CONTRIBUTING.md (#51741) by @Rocketknight1 in [#51741]",
+        "Fixed: Shard the Qwen3-VL, Emu3, LFM2 and LFM3 decoders under tensor parallelism (#51680) by @dacorvo in [#51680]",
+        "Fixed: Start the text after a video after the video's positions in Qwen2-VL, Qwen2.5-VL and Ernie-4.5-VL (#51634) by @THuynh-91 in [#51634]"
+      ]
+    },
+    {
+      "version": "5.26.0",
+      "title": "Release v5.26.0",
+      "date": "2026-12-04T02:09:29.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+      "bullets": [
+        "**Links:** Documentation",
+        "Add qwen4 (#51678) by @vasqu in #51678",
+        "**Links:** Documentation | Paper",
+        "Add molmo3 (#51689) by @guarin in #51689",
+        "Add WeatherNext 2 weather forecasting model (#47874) by @kashif in #47874",
+        "Add Liquid Codec (#50987) by @eustlb in #50987",
+        "Breaking: 🚨 [PR3] [Modular Cleanup] *RotaryEmbedding canonical parents and renaming (#50537) by @itazap",
+        "Breaking: :rotating_light: [<code>Indexer</code>] Refactor Indexers (#51202) by @vasqu",
+        "[Atlas Inference] Re-enable the Atlas GDN hub kernels cache rename and backward fixed (#51665) by @AzeezIsh in [#51665]",
+        "[<code>kernels</code>] fix sonicmoe revision/version (#51647) by @vasqu in [#51647]",
+        "[<code>Kernels</code>] Adjust kernels compat (#51621) by @vasqu in [#51621]",
+        "[kernels] Use mamba-ssm v6 and flash-attn4 v2 (#51587) by @kashif in [#51587]",
+        "Fix deferred generate check for linear attention &amp; encoder-decoder models (#51675) by @Cyrilvallez in [#51675]",
+        "Allow Flash Attention for Gemma 4 checkpoints without bidirectional attention over images (#51558) by @albertvillanova in [#51558]",
+        "Flash attention: keep every query in non-causal cross-attention with padded keys (#51280) by @arywk40-hue in [#51280]",
+        "Fixed: Add mtp (#51701) by @vasqu in [#51701]"
+      ]
+    },
+    {
+      "version": "5.25.1",
+      "title": "Patch release v5.25.1",
+      "date": "2026-12-02T17:30:34.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+      "bullets": [
+        "A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below:",
+        "Honor tokenizer-configured control-token sanitization in chat templates (#51599) by @younggyoseo",
+        "Fix Gemma 4 per-layer inputs under tensor parallelism (#51566) by @dacorvo",
+        "Fix activate_past_recording default value (#51640) by @Cyrilvallez",
+        "[kernels] Use mamba-ssm v6 and flash-attn4 v2 (#51587) by @kashif",
+        "[Kernels] Adjust kernels compat (#51621) by @vasqu"
+      ]
+    },
+    {
+      "version": "5.25.0",
+      "title": "Release v5.25.0",
+      "date": "2026-12-01T18:05:19.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+      "bullets": [
+        "**Links:** Documentation | Model weights | Official Post",
+        "Add new model Ergo (#51575) by @jfc4050 in #51575",
+        "**Links:** Documentation",
+        "Add kolibri 1.1 (#51176) by @Cyrilvallez in #51176",
+        "Add MiniCPM5-15B-A2.5B support (#51218) by @cyxu0401 in #51218",
+        "Add pi05 (#50161) by @molbap in #50161",
+        "Add support for BharatGen's Param2MoE model architecture (#46395) by @bhargav-patel-29 in #46395",
+        "Add LLaVA-OneVision-1.5 model and related configurations (#41095) by @g1050 in #41095",
+        "Add Ovis2.5 model support (#47659) by @sushmanthreddy in #47659",
+        "🚨 Kernels=True ?! (#47773) by @vasqu in #47773",
+        "Breaking: 🚨 Molmo2: sample video frames like the Hub processor's <code>sample_frames</code> (#51325) by @lucamotz",
+        "Breaking: 🚨 Molmo2: per-image and per-video pooling indices (#51309) by @lucamotz",
+        "Breaking: :rotating_light: Kernels=True ?! (#47773) by @vasqu",
+        "Breaking: 🚨 Rework slightly subprocessor loading (#50428) by @zucchini-nlp",
+        "Breaking: 🚨 Make the causal conv1d, Mamba scan and Mamba2 SSD of linear attention layers kernelizable (#49186) by @hmellor",
+        "Breaking: 🚨 [modular fix] remove failing freeze_encoder (#51252) by @ebezzam"
+      ]
+    },
+    {
+      "version": "5.24.1",
+      "title": "Patch release v5.24.1",
+      "date": "2026-11-24T16:13:08.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.24.1",
+      "bullets": [
+        "A patch to fix a bunch of stuff for vLLM, a few distributed issues, and some model fixes (llama4, dory); see the full list",
+        "Fix backward compatibility of the cache rename for remote code (#51085) by @hmellor",
+        "Restore modeling_attn_mask_utils for remote code (one-off to unblock vLLM) (#51124) by @hmellor",
+        "Expose past_key_values in MBartDecoderLayer.forward signature for remote code (#51177) by @hmellor",
+        "[OmniASR] Support a padding_mask kept on the CPU in the audio encoder (#51100) by @El-euchidali",
+        "Fix Llama4 forward crash on missing image_outputs (#51144) by @kylesayrs",
+        "Fix dory static cache (#50993) by @ArthurZucker",
+        "Allow expert parallelism alone with tp_plan={} (#50996) by @3outeille",
+        "Fix strided checkpoint reads on PyTorch 2.9 (#51042) by @satsuki2486441738"
+      ]
+    },
+    {
+      "version": "5.24.0",
+      "title": "Release v5.24.0",
+      "date": "2026-11-21T12:28:26.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.24.0",
+      "bullets": [
+        "**Links:** Documentation | Blog Post | HF Blog Post",
+        "Add Inkling2 Mini (#51050) by @guarin",
+        "**Links:** Documentation",
+        "Apertus 1.5: add model (#47662) by @RaphaelKreft",
+        "Add Dory model support (#50099) by @shan18",
+        "Add HY4-VL (#50877) by @vasqu",
+        "**CTC** (<code>OmniASRForCTC</code>): a linear projection to the vocabulary, decoded non-autoregressively with greedy CTC.",
+        "**Audio language model** (<code>OmniASRForConditionalGeneration</code>): audio embeddings are projected into a Llama decoder that generates the transcription. It optionally takes a language code (e.g. <code>&quot;eng_Latn&quot;</code>), which generally improves transcription quality.",
+        "Adding Omnilingual ASR models (#43265) by @ebezzam",
+        "Add Lara Mini (#50819) by @ValeGian",
+        "Add SarvamMLA model (sarvamai/sarvam-105b) (#44569) by @aashay-sarvam",
+        "Add SarvamMoE (sarvamai/sarvam-30b) (#51023) by @hmellor",
+        "Add EXAONE (#50966) by @hmellor",
+        "Added: **Ling 3.1 Flash** now loads natively through <code>BailingHybrid</code>, like Ling 3.0 in v5.20.0 (#49737) by @icavan",
+        "Added: **Beam** gains a <code>BeamForTokenClassification</code> head (#50634) by @AymenKallala",
+        "🚨🚨 Rename <code>past_key_values</code>/<code>cache_params</code> to <code>cache</code> (#50585) by @Cyrilvallez"
+      ]
+    },
+    {
+      "version": "5.23.0",
+      "title": "Release v5.23.0",
+      "date": "2026-11-13T14:10:57.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.23.0",
+      "bullets": [
+        "**Links:** Documentation | Blog Post",
+        "Add inkling2 (#50682) by @guarin in #50682",
+        "**Note:** JEV and the decision pipeline are currently experimental. Their APIs, configuration, and behavior may change as development continues. They should be used with caution in production environments.",
+        "**Links:** Documentation",
+        "Add Jev + decision core (#50054) by @ArthurZucker in #50054",
+        "[Model] LFM3 Family: LFM3-Text (#50322) by @paulpak58 in #50322",
+        "Add dots3-note Preview model support (#47844) by @miraclezqc in #47844",
+        "[Model] LFM3 Family: LFM3-VL (#50392) by @paulpak58 in #50392",
+        "Add IQuestCoder (#50579) by @hmellor in #50579",
+        "Add InternLM3 (#50578) by @hmellor in #50578",
+        "Breaking: 🚨 Remove the <code>ep_router</code> expert-parallel style (#49615) by @IlyasMoutawwakil",
+        "Breaking: 🚨 Run MXFP4 GPT-OSS experts through <code>ep_dispatch_experts</code> (#49613) by @IlyasMoutawwakil",
+        "Breaking: 🚨 <code>deepgemm_megamoe</code> EP implementation for DeepGEMM Mega MoE (#49606) by @IlyasMoutawwakil",
+        "Breaking: 🚨 Slim down <code>[audio]</code> to torchaudio + soundfile + soxr (drop librosa and phonemizer) (#50610) by @eustlb",
+        "Breaking: 🚨 Deprecate Wav2Vec2ProcessorWithLM and pyctcdecode/kenlm LM decoding (#50408) by @eustlb",
+        "Breaking: 🚨 Exporters: <code>ExportedModel</code>, Hub save/load, one backend registry (#50029) by @IlyasMoutawwakil"
+      ]
+    },
+    {
+      "version": "5.22.2",
+      "title": "Patch release v5.22.2",
+      "date": "2026-11-06T15:43:27.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.22.2",
+      "bullets": [
+        "Some in between patch for security and distributed fixes. See the included commits :hugs:",
+        "[Distributed] Set device_id only for NCCL (#50281) by @michaelbenayoun and @3outeille",
+        "Harden our Jinja sandboxing (#50431) by @Rocketknight1",
+        "**Full Changelog**: https://github.com/huggingface/transformers/compare/v5.22.1...v5.22.2"
+      ]
+    },
+    {
+      "version": "5.22.1",
+      "title": "Patch release v5.22.1",
+      "date": "2026-10-30T09:36:03.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.22.1",
+      "bullets": [
+        "We just had to fix the documentation!",
+        "** [Fix] Remove WIP doc for Ml4 (https://github.com/huggingface/transformers/pull/50124) from @remi-or"
+      ]
+    },
+    {
+      "version": "5.22.0",
+      "title": "v5.22.0: Mistral Large 4 (Le Chonk)",
+      "date": "2026-10-29T14:15:39.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.22.0",
+      "bullets": [
+        "Added: Mistral Large 4 includes the following architectural choices:",
+        "Added: **~1T total / ~52B active parameters**: granular Mixture-of-Experts with 128 routed experts (4 active per token) and 1 shared expert.",
+        "Added: **1M context length**, for long-context workloads.",
+        "Added: **Multimodal input**: accepts text and image input, with text output. Pixtral-style vision encoder trained to handle variable image sizes and aspect ratios.",
+        "Added: **Instruct and Reasoning functionalities** with function calls, reasoning effort configurable per request.",
+        "Added: **Reasoning Mode**: three reasoning efforts — <code>low</code>, <code>medium</code>, <code>high</code> (default) — so the same model can answer a quick chat reply or work through a complex agentic run.",
+        "Added: **Vision**: analyzes images, charts, technical drawings, and documents, with state-of-the-art visual grounding among open weights.",
+        "Added: **Multilingual**: natively fluent in 160+ languages, including all official languages of the European Union.",
+        "Added: **System Prompt**: strong adherence and support for system prompts.",
+        "Added: **Agentic**: native function calling, JSON output, and strict JSON schema enforcement.",
+        "Added: **Cybersecurity**: state of the art among open-weight models for security work, while refusing malicious requests.",
+        "Added: **Large Context Window**: supports a 1M context window.",
+        "**Reasoning Effort**:",
+        "<code>'low'</code> / <code>'medium'</code> / <code>'high'</code> — default is <code>'high'</code>.",
+        "Use <code>reasoning_effort=&quot;high&quot;</code> for complex prompts and agentic usage, <code>'low'</code> for fast chat replies and <code>'medium'</code> for day to day usage.",
+        "**Sampling**: for all reasoning efforts, we recommend the following sampling parameters:"
+      ]
+    },
+    {
+      "version": "5.21.1",
+      "title": "Patch release v5.21.1",
+      "date": "2026-10-29T08:35:02.000Z",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.21.1",
+      "bullets": [
+        "** Fix rope_scaling setter for configs that assign it during init (#50080 )",
+        "We broke remote code loading in vllm, this fixes it sorry everyone!"
+      ]
+    }
+  ],
+  "vllm": [
+    {
+      "version": "0.35.0",
+      "date": "2026-12-08T11:07:57.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "bullets": [
+        "Added: This release features 1709 commits from 571 contributors (193 new)!",
+        "Added: **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement (#68296, #68875, #68839, #70300); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin (#67325, #67880, #69028, #69165, #70185); NVIDIA Nemotron Shortcut (text, MTP, vision-language) (#68198) and Nemotron Labs Diffusion 3B/8B (#58387); Liquid AI LFM3-Omni (#65829); MiniCPM5-15B-A2.5B (#69127); IBM Granite Docling (#66581); ShieldGemma 2 for <code>/classify</code> (#68447); Base Labs mammoth-1 and elephant-1 (#63114); OmniASR (#69683) and Youtu-LLM (#69689) via the Transformers backend; plus DeepSeek-V4.1 support on A100 (SM80) and H100 (SM90) (#66497).",
+        "Added: **Python 3.14, CUDA 13.2, and ROCm 10.1**: all release Docker images (CUDA, ROCm, XPU, CPU) move from Python 3.12 to Python 3.14 by default (#68457); the default CUDA build moves from CUDA 13.0 to CUDA 13.2.1 with FlashInfer 0.7.6.post1 (#55387, #70075, #71868); and ROCm release images and wheels upgrade to ROCm 10.1 with AITER v0.1.30.post2 and MORI v1.2.4 (#62536, #69442).",
+        "Added: **Major NVIDIA decode and prefill speedups**: GLM-5.3-Flash enables <code>latency_specialized</code> by default on GB300 (+27.0% E2E throughput, #63102, #67099), skips unused MTP post-attention rows (+4.2% E2E throughput, #67104), and enables fused all-reduce + mHC + RMSNorm on Hopper (+8.7% E2E throughput, #69001); MiniMax-M3.1-Flash CuTe DSL specialized decode on GB300 (32-33% faster decode step at concurrency 1, #66324); Hopper SM90 MegaMoE for MXFP4 and block-FP8 via DeepGEMM and FlashInfer MoE-EP (#64061, #62603, #64289, #66812); Qwen4Exp Blackwell FP8 QSA (2.63x decode/verify, 1.37-1.42x prefill, -4.4% median TPOT, #66512, #70187, #69735) and <code>tcgen05</code> / CuTe DSL hyperconnection kernels (#70160, #70329, #70750); copy-engine PP transport on by default over NVLink (#65896, #66677); and <code>flashinfer_nvlink_one_sided</code> all2all on by default on Blackwell and Rubin (+10.5% on Qwen3.5 397B NVFP4 disaggregated serving, #54268).",
+        "Added: **AMD ROCm**: ROCm 10.1 + AITER v0.1.30.post2 + MORI v1.2.4 (#62536, #69442); DeepSeek-V4.1-Flash TP8 <code>--monokernel</code> on gfx942 (2.16x faster decode step at c=1, 1.71x at c=4 on 8x MI300X, #67540), fused K2+K1 TP8 launches on MI355X (#65461), AITER MegaMoE with dynamic EPLB (+5.2-6.4% p90 interactivity, #66644, #70258), and per-tensor FP8 KV cache (+12.5% capacity, up to +7.6% throughput, #66036); <code>mxfp4_mla</code> KV cache (3.76x tokens per GiB vs BF16, #60321); Kimi-K3 vanilla MonoKernel decode (+46.2% output throughput at c=1 on MI355X, #61498); Muse Spark persistent FlyDSL DSpark draft and Markov sampling monokernels (#65985, #66051); Qwen3.5 eager breakable-graph model on by default (#66320); <code>ROCM_RDNA_ATTN</code> (#63383), RDNA4 Octave KV (#67844), and gfx1170/gfx1171 enablement (#65202).",
+        "Added: **Engine core and large-scale serving**: DSpine speculative decoding (#67094), anchor-first DFlash/DFlash2 (#68827), and <code>prefill_context_kv_only</code> for P/D prefillers (#65217); configurable <code>--async-scheduling-depth</code> (#64145); dual-batch overlap under pure TP (#63483); <code>/health_generate</code> readiness endpoint in Python and Rust frontends (#60505, #70361); multiple structured-output backends on one server (#67335); HiSparse extended to GLM-5.3-Flash (3.4-4.8x more concurrent long requests, #61243), HY4 Flash (#69026), QSA (#59209), Hopper FlashInfer SM90 (#61277), and Mooncake host-pool imports (#66502); GDS KV offloading (#66805), async CPU tier init (#66583), Mooncake EP all2all backend (#58375), and cross-engine NVLink/RDMA Engram &amp; PLE pools (#67539, #68684, #68685).",
+        "Added: **Rust frontend and API**: incremental streaming tool-call arguments for DeepSeek DSML, Kimi K3, MiniMax M3, and Muse (#66529, #66530, #66531, #68766, #67021); <code>/v1/decisions</code>, <code>/v1/systemone</code>, <code>/generative_scoring</code>, <code>/health_generate</code>, scale-out render routes, and gRPC <code>Render</code> / <code>GrpcLlm</code> (#70031, #70077, #68612, #70361, #67889, #65994, #65503, #70224); client-executed tool search on <code>/v1/responses</code> (#69211); <code>--renderer-num-workers</code> defaults to 4 (#69041); and linear-time tool/lexer parsing fixes (#69500, #69636, #69637).",
+        "Added: **Security hardening**: 24 security PRs covering int64 pointer widening in CUDA kernels (#53131), auth middleware <code>--root-path</code> bypass fix (#52794), <code>PyNvVideoCodec &gt;= 2.2.4</code> FFmpeg CVE fixes (#68991), pre-decode checks for embedding zip archives and video frames (#67316, #67314), per-prompt media preprocessing and tokenization bounds (#69098, #67348, #53473, #68904, #69939), and Sentence Transformers module path containment (#61430).",
+        "Added: **Breaking changes and removals**: Mamba1 models and kernels removed (#68177); <code>lm-format-enforcer</code> structured-outputs backend removed (#69564); <code>--mamba-cache-mode</code> (#63830), <code>--log-config-file</code> / <code>indexer_tp_shard_min_rows</code> (#67679), and <code>--disable-cascade-attn</code> (#68789) removed; DBRX (#70133), TeleChat2/3 (#67035), TeleFLM (#69929), OpenPangu-VL (#67632), and <code>JinaEmbeddingsV5Model</code> (#70800) removed; embedding/lm_head LoRA is now opt-in (#69354); legacy <code>grpc_server</code>, <code>api_server</code>, <code>run_batch</code> (#66688) and the TorchAO quantization backend (#69066) are deprecated for removal in v0.37.0.",
+        "Source distribution tarball",
+        "CUDA 13.2 Python wheels for x86_64 and arm64",
+        "CPU Python wheels for x86_64, arm64, and macOS",
+        "XPU Python wheel for x86_64",
+        "Added: **New models**:",
+        "Added: **Kimi K3.1 Pro** is now servable end-to-end across NVIDIA Blackwell and AMD MI355X: TP8 KV cache and attention support (#66037, #66604), NVIDIA specialized decode and AMD TP8 model updates (#66532), ROCm DCP, P/D for packed hybrid caches, and indexer top-k (#65685), CuTe DSL sparse MLA DCP A2A reduce and ShardQ (#66027), and GQA sliding-window DSpark drafts on the specialized drafter (#68701, #68093).",
+        "Added: **Tencent HY4 and HY4 Flash**: full text and multimodal serving with Flash hybrid attention, latent MoE, Engram, BF16/FP8/MXFP4 loading, Rust frontend integration, and checkpoint-native DFly speculative decoding (#68296, #68875), plus ROCm MI355X enablement (#68839, #70004), pipeline parallelism and DFly with NIXL/Mooncake P/D (#70300), data-parallel multimodal encoder (#69676), metadata-only EPD inputs (#69426), <code>fp8_ds_mla</code> on sliding-window layers (#68365), and Hopper native small-head FlashMLA (+36.5% output tok/s on 4x H20-3e, #68321)."
+      ]
+    },
+    {
+      "version": "0.34.0",
+      "date": "2026-11-16T23:22:00.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+      "bullets": [
+        "**1,061 commits from 412 contributors (120 new).** Thank you!",
+        "**10 new models** (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!)",
+        "**Extensible KV cache is on by default:** vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now **remove <code>gpu_memory_utilization</code>** from your configs.",
+        "**Model Runner V1 is gone.** Model Runner V2 is now the only GPU runner.",
+        "**Big speedups** on Blackwell and MI355X: up to 1.95× decode (Step5 on GB200), 1.6× throughput (GLM-5.3-Flash), 1.24–1.40× faster long-prompt TTFT (GLM-5.3).",
+        "**Upgrade check:** default block size is now 64, ROCm 7.2 images are gone, and <code>huggingface_hub &gt;= 2.0.0</code> is required. See Before you upgrade.",
+        "On CUDA and ROCm, the KV cache is sized from memory actually free **after** CUDA graph capture and warmup, not from an estimate (#56492).",
+        "**Result:** a larger cache (e.g. MiniMax-M3 on H200: 433k → 672k tokens), so throughput is higher and TTFT lower at high concurrency.",
+        "**Trade-off:** per-token decode latency can rise on some models (TPOT +6–18% on some H200 models at concurrency 128). Opt out with <code>--gpu-memory-utilization 0.9</code> or <code>--no-enable-extensible-kv-cache</code>.",
+        "Hardened with fixes for allocator fragmentation, startup OOMs and KV connectors (#67296, #67485, #66731, #66523, #66197, #65137, #66605, #66674).",
+        "Added: Model Runner V1 is removed (#63373).",
+        "Added: Dual-batch overlap now runs on MRV2, including with speculative decoding and DCP (#61464).",
+        "**Suffix decoding** runs on MRV2 with a GPU speculator; Arctic Inference is no longer needed (#60339).",
+        "**Custom speculators:** declarative configs plus a <code>register_speculative_method</code> plugin API (#63205).",
+        "**CUDA graphs** for MRV2 draft-model speculators (#60989).",
+        "**Adaptive verification** works with XPress (#65175)."
+      ]
+    },
+    {
+      "version": "0.33.0rc3",
+      "title": "v0.33.0",
+      "date": "2026-11-02T10:10:05.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3",
+      "bullets": [
+        "Added: This release features 927 commits from 389 contributors (122 new)!",
+        "Added: **New models**: Reflection Beam-1.0 (501B MoE, 23B active) with its DFlash2 drafter (#62074), Yandex AliceAI-Foundation-80B-A3B (#57963), Recursive Flint (40B MoE, 2.5B active) (#62938), Muse Spark Open (#61879), Step-5 Preview (#61727, #63147), NVIDIA Alpamayo 2 Super (#62957), Nemotron-Labs Dory1.0-4B (#60149), Nemotron Parse 3.5 (#61651), MiniCPM-OCR 1.0 (#63095), Domyn Edge (#62544) and the ColUltraVBERT visual document retriever (#62237).",
+        "Added: **PyTorch 2.14**: vLLM is upgraded to PyTorch 2.14.0, with torchvision 0.29.0 and Triton 3.8.0 (#52183).",
+        "Added: **CUDA 12.9 dropped**: release wheels and images are CUDA 13.0 only. The CUDA 12.9 wheels and the <code>-cu129</code> / <code>-cu129-ubuntu2404</code> images are no longer published (#62575); use the default CUDA 13.0 artifacts instead.",
+        "Added: **libtorch ABI stable CUDA wheel**: the CUDA wheel is now ABI stable with libtorch.",
+        "Added: **AWS EFA image**: a new <code>vllm/vllm-openai:v0.33.0-efa</code> image (x86_64 and aarch64) bundles the AWS EFA libraries and the EFA build of the Mooncake transfer engine, for KV transfer and multi-node serving on EFA-enabled EC2 instances (#58768).",
+        "Added: **<code>vllm/vllm</code> image alias**: every release image is now also published under the shorter <code>vllm/vllm</code> name, e.g. <code>vllm/vllm:v0.33.0</code>, <code>vllm/vllm:v0.33.0-efa</code> and <code>vllm/vllm:v0.33.0-rocm</code>.",
+        "Added: **Speculative decoding**: the new XPress refiner for block-diffusion drafters such as DFlash and DSpark (#54448); FLy, an opt-in lossy verification policy with 1.04-1.31x decode throughput on MI355X and B300 (#53987); DFlash/DSpark no longer reserve draft slots in the token budget, taking DeepSeek-V4.1-Flash + DSpark on GB300 from 1373 to 3390 output tok/s in the PR's benchmark (#59468); quantized draft <code>lm_head</code> (<code>draft_lm_head_quantization</code>, +18% decode at concurrency 1) (#59973); lookahead block hashes so EAGLE/MTP prefix-cache hits keep their last block, on by default (#61589); and MTP drafts in the Transformers modeling backend (#61270).",
+        "Added: **Faster decode on NVIDIA**: opt-in latency-specialized decode on GB300 for Kimi-K3 (1.5-2x at TP8/TP16, #61867) and DeepSeek-V4.1-Flash (18.3% faster decode step at batch 1, #61868); DeepSeek-V4/V4.1 MXFP4 experts run as block FP8 through Humming on Hopper (+9-21% decode on 4x H200, #61875); FA4 sparse MLA decode on Blackwell (#55866); FlashInfer DCP prefill on trtllm-gen with 39-48% lower mean TTFT at 100k input on 8xB200 (#62029); and decode-only full CUDA graphs under MRV2 prefill context parallelism (2.6x over eager, #62377).",
+        "Added: **AMD ROCm**: the default ROCm image and wheels move to ROCm 10.0, with ROCm 7.2 still published as <code>-rocm72</code> (#58761); MonoKernel decode via <code>--monokernel</code> for DeepSeek-V4.1-Flash on MI300X/MI325X (2.32x P50 interactivity at concurrency 1, #60731) and on every MI355X layer (#61082), and for MiniMax-M3-MXFP4 on MI355X (16.6% lower TPOT, #62712, #62994); the <code>ROCM_OCTAVE</code> 3-4 bit KV cache (4.6x the KV tokens of fp16 on RX 7900 XTX, #59774); and gfx1250 enablement for gpt-oss-120b, DeepSeek-R1, DeepSeek-V4-Flash and MiniMax-M3 (#58800).",
+        "Added: **API and serving**: the OpenAI-compatible <code>/v1/decisions</code> endpoint, on by default for supported generation models (#60465, #61550); token embeddings with optional late chunking on <code>/v1/embeddings</code> (#61772, #63051, #60164); <code>output_mode=&quot;derender&quot;</code> on <code>/inference/v1/generate</code> (#60082); a large Rust frontend parity push, including no more HTTP 500 on long conversations (#62374) and unsupported flags failing at startup (#62431); concurrent worker startup with TP &gt; 1 (#60028); and a watchdog that dumps stack traces from stuck engine and worker processes (#55700).",
+        "Added: **Breaking changes**: Medusa and the MLP speculator removed (#61701); the legacy Ray compiled-graph executor removed (#61712, #62228); <code>--mamba-cache-mode</code> deprecated (#60043); requests sent while generation is paused now get HTTP 503 (#51488); the NIXL connector needs NIXL 1.5 or newer (#61032); LM Format Enforcer and <code>--ir-op-priority</code> deprecated (#63423, #63371).",
+        "Source distribution tarball",
+        "CUDA 13.0 Python wheels for x86_64 and arm64",
+        "CPU Python wheels for x86_64, arm64, and macOS",
+        "XPU Python wheel for x86_64"
+      ]
+    },
+    {
+      "version": "0.32.0",
+      "date": "2026-10-18T06:50:48.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0",
+      "bullets": [
+        "Added: This release features 814 commits from 363 contributors (121 new)!",
+        "Added: **Structured decisions and generic parsers**: the new <code>POST /v1/systemone</code> endpoint answers <code>choice</code>, <code>noul</code> and <code>score</code> questions over a structured state (#59299), is served by default (#60677, #60696), and also runs on <code>Cloudflare/clef-omni</code> (#61064), <code>LiquidAI/d1-3B</code> (#60676) and DiffusionGemma (#60466). The new <code>hf</code> tool and reasoning parser (<code>--tool-call-parser hf</code>, <code>--reasoning-parser hf</code>) reads the checkpoint's <code>response_template</code>, so models that ship it need no model-specific parser (#58604, #58602), in both the Python and Rust frontends (#59005).",
+        "Added: **Low-precision KV cache everywhere**: NVFP4 KV cache now runs on SM8x and SM12x (#46963), SM90 (#60620) and with XQA decode on SM12x (#60452), and on MiniMax-M3 sparse attention on SM100 (#59300); GLM-5.x defaults to an FP8 KV cache on SM100, halving KV memory per rank with 2.3-5.5% more throughput at a 7-11% TTFT cost in the PR's benchmark (#60140, #60281); <code>fp8_ds_mla</code> on SM90 gives GLM-5.3-Flash up to 31% more output throughput (#59246); ROCm gains the 4-bit <code>ultraquant_4bit</code> KV cache with about 2x the density of FP8 (#57057).",
+        "Added: **Model Runner V2**: a GPU n-gram speculator with variable-length drafts (#40704), Elastic EP (#53934), pipeline parallelism with prefill context parallelism for MLA models (#59139), a stock torch.compile mode (#59079), and MRV2 is now the default on ROCm with the model-specific MRV1 exceptions removed (#56360).",
+        "Added: **Faster startup and serving**: <code>vllm download-kernels</code> installs FlashInfer's precompiled kernels (#58765); <code>vllm preload --preload-autotune</code> keeps the FlashInfer autotune table warm across restarts (#60085); a shared-memory tensor arena broadcasts large multimodal tensors to workers with one copy (#51207); tokenizers and processors load from the local snapshot (#60825); and with <code>--api-server-count</code> above 1 each connection goes to the least-loaded API worker, for 43-85% more req/s on short requests (Qwen3-0.6B, 32 input / 1 output tokens) in the PR's benchmark (#60723).",
+        "Added: **Model support**: new EmbeddingGemma 2 omni-modal embeddings (#60254), MiniCPM-V 4.7 (#58674) and Nemotron 3.5 ASR (#59827); video input in the Transformers modeling backend (#57441); GLM-5.3 sparse MLA index conversions reused across layers (3.5-3.9x on that kernel, #59464) and fused multi-step draft decode (13.3% at concurrency 1, #57443); HiSparse per-request residency caching for up to 58% more throughput on GLM-5.3-NVFP4 on B200 with long, fully GPU-resident contexts at high concurrency (#60083).",
+        "Added: **Security**: fixes for GHSA-4hhp-h66f-j5j7 (chat template resource exhaustion, #50300), GHSA-q97c-p368-75c4 (tokenizer <code>max_token_id</code>, #59491) and GHSA-frvg-qw88-hww9 (P2P ZMQ socket exhaustion, #51504); CORS no longer allows every origin by default (#61009); untrusted images are limited to raster formats (#60022); shared-memory multimodal cache handles are signed (#59357); and JSON schemas nested deeper than 64 levels are rejected (#60036).",
+        "Added: **Breaking changes**: Python 3.10 dropped (#60402); default CORS origins restricted (#61009); <code>transformers&gt;=5.16.1,=0.23.2</code> (#57387, #59796); torch.compile sequence parallelism and AsyncTP passes removed (#60517); cascade attention removed (#61126); <code>mamba_cache_mode=&quot;all&quot;</code> removed (#58997); <code>max_tokens</code> no longer reserved from the context window (#57035); Responses API reasoning stream events renamed (#59652).",
+        "Source distribution tarball",
+        "CUDA 12.9 Python wheels for x86_64 and arm64",
+        "CUDA 13.0 Python wheels for x86_64 and arm64",
+        "CPU Python wheels for x86_64, arm64, and macOS",
+        "XPU Python wheel for x86_64",
+        "Added: **New models**: EmbeddingGemma 2 (<code>google/embeddinggemma-2</code>), an omni-modal text/image/audio/video embedding model, with unused modality encoders skipped through <code>--limit-mm-per-prompt</code> (#60254, #60289); MiniCPM-V 4.7 (#58674); Nemotron 3.5 ASR (<code>nvidia/nemotron-3.5-asr-streaming-0.6b</code>) complete-audio transcription; native realtime streaming is not yet supported (#59827); <code>Cloudflare/clef-omni</code> (#61064) and <code>LiquidAI/d1-3B</code> (#60676) on <code>/v1/systemone</code>; PLaMo 3 reasoning and tool parsers (#56575); and the zerank-2 reranker score template (#60415).",
+        "Added: **Transformers modeling backend**: video inputs (#57441), and Glm, Arcee, CWM, Mellum (#59679), GPT-NeoX, Phi, Seed-OSS and Jais2 (#59701) now served through it.",
+        "Added: **New model capabilities**: LoRA for BERT, RoBERTa and XLM-RoBERTa embedding models (#61033); Granite as an EAGLE3/DFlash target (#60855); Qwen3-ASR EAGLE3 (#52824); Sarvam MLA EAGLE3/DSpark with PP (#55902); GLM-5.3-Flash with the DFlash2 drafter (#56983); and MiniMax-M3 EAGLE3 at PP &gt; 1 on MRV2 (#57197) with MTP sharing target embeddings under PP (#58648)."
+      ]
+    },
+    {
+      "version": "0.31.0",
+      "date": "2026-10-05T06:44:55.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.31.0",
+      "bullets": [
+        "Added: This release features 717 commits from 307 contributors (96 new)!",
+        "Added: **DeepSeek-V4.1-Flash performance**: FlashMLA mega attention with the V4.1 NVFP4 compressed KV cache is now the SM100 default (#56935); DeepGEMM sparse MQA logits for the indexer (#56254) and Mega-Gate fusing the gate GEMM with expert selection (#56266); decoder boundaries fuse the TP all-reduce, mHC input preparation (#57643) and the MoE finalize (#58586); a fused small-batch WO-A with inverse RoPE and MXFP8 quant on SM100/SM103 (#58634); the MXFP8 <code>wo_b</code> GEMM fused with the sequence-parallel reduce-scatter (#57428); Engram <code>wkv</code> sharded across TP ranks (#58678) and Engram host tables shared across co-located DP replicas by default (#57651); encoder CUDA graphs for the vision tower (#56625); and SWA bounded replay that keeps the sliding-window KV out of prefix caching (#56227).",
+        "Added: **Fast restart**: the new <code>vllm preload</code> CLI launches the weight-cache daemon that keeps post-quantized weights resident in GPU memory across engine restarts (#56680), now with data parallelism (#57386), MTP draft models (#57312), a <code>/health</code> endpoint (#58552) and a readiness wait (#58370). Experimental initialized-engine snapshots (<code>vllm snapshot create/restore</code>) use CRIU to restore a fully initialized TP1 engine (#51360).",
+        "Added: **Model Runner V2 and speculative decoding**: draft-model speculative decoding (#43091) and custom logits processors (#56497) on Model Runner V2; the new LiLiCorr drafter (#57934); async scheduling for DFlash (#58065) with the context K/V precompute captured in the draft CUDA graph (#57632); DSpark adaptive verification for Gemma4 (#57263) and variable-length decode for Kimi-K3 (#52988); a DCP target with a non-DCP DSpark draft (#56723); and MoE memory now counted during MRV2 profiling, avoiding OOMs on WideEP deployments (#57270, #58411).",
+        "Added: **Large scale serving**: MoonEP balanced EP all2all backend via <code>--all2all-backend moonep</code> (#52101), prefill context parallelism with data parallelism (#57075), a low-SM multimem reduce-scatter for SM100/SM103 (#55072), DeepEPv2 with sequence parallelism (#57210) and EPLB with shared-expert overlap (#57236), a sharding-aware NCCL M2N weight-transfer backend for RL (#51520), and KV offloading back-pressure detection (#50045).",
+        "Added: **Scheduling controls**: <code>--max-num-active-seqs</code> caps RUNNING admission independently of <code>max_num_seqs</code> (#56758), <code>--long-prefill-token-threshold</code> now adapts to the number of waiting prefills instead of chunking a lone request (#57951, #58459), the waiting queue was reworked so requests already holding KV blocks are scheduled first (#58947), and the KV connector + MTP deadlock under KV pressure was fixed (#57104).",
+        "Added: **HiSparse hardening**: MTP verification rows resolved with a union residency kernel (#59235), MTP acceptance collapse under FULL graphs fixed (#59309), no GPU pages without host backing (#59036), a chunked-prefill preemption livelock fixed (#59494), KV cache sized from the groups HiSparse allocates (#59450), and host prefix publication and GPU prefix adoption fixes (#59007, #59282).",
+        "Added: **Security**: per-request <code>mm_processor_kwargs</code> and <code>media_io_kwargs</code> are rejected unless <code>--trust-request-mm-kwargs</code> is set (#58830); prefix-cache extra keys are tagged by source so a LoRA name and a <code>cache_salt</code> can no longer collide (#51899), and the LoRA path is part of the block hash (#59335); stale multimodal receiver-cache entries can no longer replace fresh payloads (#57833).",
+        "Added: **Breaking changes**: per-request multimodal kwargs gated (#58830); <code>tokenizer_mode=&quot;slow&quot;</code> removed (#58545); <code>--enable-mamba-fine-grained-prefix-cache</code> renamed to <code>--enable-mamba-shared-prefix-checkpoint</code> (#57382); online quantization through <code>quantization=&quot;fp8&quot;</code> replaced by the <code>fp8_per_tensor</code> shorthand (#53585) and Quark silent online quantization removed (#51800); the AllSpark INT8 W8A16 backend removed (#58001); <code>--enforce-eager</code> now also disables JIT kernel warmup (#58197); XPU graphs enabled by default with <code>VLLM_XPU_ENABLE_XPU_GRAPH</code> removed (#51600).",
+        "Source distribution tarball",
+        "CUDA 12.9 Python wheels for x86_64 and arm64",
+        "CUDA 13.0 Python wheels for x86_64 and arm64",
+        "CPU Python wheels for x86_64, arm64, and macOS",
+        "XPU Python wheel for x86_64",
+        "Added: **New model capabilities**: DiffusionGemma structured generation mode with bounded single-token choices (#57250), MiMo V2 MXFP4 MoE, BF16 MoE router and DFlash drafts (#57784), Cohere2MoE auxiliary hidden states for EAGLE3/DFlash drafters (#49819), GLM-5.2-MXFP4 on the ROCm DeepSeek-V3.2 path (#51915), AMD-Quark mixed-precision DeepSeek-V4.1-Flash-MXFP4 (#57071) and GLM-5.3-Flash Quark MXFP4 (#56176) checkpoints, and a built-in <code>granite_thinking_parser</code> for Granite 4.2 (#55957).",
+        "Added: **DeepSeek-V4.1-Flash**: FlashMLA mega attention with the NVFP4 compressed KV cache as the SM100 default (#56935), DeepGEMM sparse MQA logits in the indexer (#56254), Mega-Gate (#56266), fused TP all-reduce + mHC input preparation (#57643) with the MoE finalize folded in (#58586), fused small-batch WO-A (#58634), MXFP8 <code>wo_b</code> GEMM + reduce-scatter (#57428), overlapped mHC coefficients for small TP batches (#57603) limited to FULL CUDA graphs (#57874), Engram <code>wkv</code> sharded across TP (#58678), serialized Engram lookups with huge-page host tables (#56926), Engram tables shared across DP replicas by default (#57651, #57914, #59068), native shared-expert MegaMoE fusion without padding (#56568, #57204), faster MegaMoE staging and NVFP4 cache gathers (#57604), the fused query RMSNorm + MXFP8 path restored (#57679), KV-only DSpark context insertion (#56441), vision encoder CUDA graphs (#56625, #58499), SWA bounded replay (#56227), causal image SWA restored to match the reference (#57152), updated reasoning effort mappings (#58316), and startup fixes for NaN-scored candidate blocks (#57454), DeepSelect sentinels (#58215), DSpark non-causal attention on FlashInfer (#57432), runtime JIT of offset candidate buffers (#57667) and imports without Triton (#57654)."
+      ]
+    },
+    {
+      "version": "0.30.0",
+      "date": "2026-09-22T05:20:54.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0",
+      "bullets": [
+        "Added: This release features 762 commits from 315 contributors (104 new)!",
+        "Added: **New models**: DeepSeek-V4.1-Flash (#56214, #56228, #56208) with the whole KV stored in MXFP8 through the FlashMLA V4.1 record on SM100 (#56893), DeepGEMM Mega-mHC (#56962), and async Engram prefetch with Engram DP sharding (#56512); DeepSeek-V4-Flash-Vision-Exp (#54566), also on ROCm (#55107) and with LoRA (#55897); GLM-5.3-Flash (#53906) with EPLB (#55119); K2-Horizon (#55063); Cohere Compass (#54774); Bailing V3 VL (#55921); Nanbeige4.2 via the Transformers backend (#56071); and a DeepSeek-V4 CPU backend with AVX512/AMX sparse MLA, indexer, mHC and compressor kernels (#55355).",
+        "Added: **Fast Start**: a persistent per-GPU weight-cache daemon holds post-quantized, TP-sharded weights in GPU memory so restarting engines map them over CUDA IPC with <code>--load-format ipc_cache</code> instead of reloading from disk (#54921), now covering FP4 checkpoints (#55465) and multi-node TP (#55468).",
+        "Added: **Watermarking**: Gumbel-max watermarked generation and detection with a keyed PRF, per-request opt-out and an example detection endpoint (#54053); dual-key Gumbel-max makes it compatible with speculative decoding (#56122); the Rust frontend forwards the per-request controls (#56338).",
+        "Added: **HiSparse**: a host-resident tier for sparse-MLA decode that spills KV pages to pinned host memory under GPU pressure and serves top-k misses from a per-request GPU hot buffer, enabled through <code>HiSparseConnector</code> (#53781), with Prometheus counters (#56061), a host cache shared across TP ranks (#56629), and the attention config inferred from the connector (#57041).",
+        "Added: **Model Runner V2**: dual-batch overlap in eager mode (#50945) and with FULL CUDA graphs for microbatched steps (#51700); MTP (#46994) and EAGLE3/DFlash/DSpark (#50514) speculative decoding under pipeline parallelism; adaptive verification for every draft-model speculator through an online acceptance estimator (#52228); gc frozen during graph capture, cutting capture from 12s to 2s and engine init from 28.9s to 8.2s on H200 (#54646); <code>--return-sampling-mask</code> compacted on GPU, fixing an about 2x RL step-time regression (#54901).",
+        "Added: **Qwen3.8-Flash-Next performance**: separate prefill and decode QSA indexer kernels (#54513), fused PLE kernels (#54517), FP8 indexer cache (#54890), padded-index skipping in sparse GQA (#54873), fused PLE residual and QSA output gate (#55309), UVA PLE offload and Engram tensor parallelism via <code>--engram-config</code> (#54371), and torch.compile removed from the NVIDIA implementation so FP8 fits on a single GB300 (#55272).",
+        "Added: **Kimi K3 performance**: native CUDA AttnRes default on SM100 (#54261), KDA mixed-batch gather/scatter removed (5.2-7.7% E2E throughput, #56159), grouped FP8 MLA cache insertion (4-6x kernel speedup at small batch, #55356), DSV3 low-latency GEMM on strided tensors (12-81% kernel speedup, #54565), overlapped TP8 KDA projections (#54697), FlashInfer KDA kernels (#55364), internal prefix checkpoints with partial prefix caching and speculative decoding (#53614), and symmetric DCP disaggregation for hybrid Mamba models (#55531).",
+        "Added: **Large scale serving**: PCP+DCP on sparse-MLA models (#56157), PCP with single-module MTP and replicated DSpark (#56107) and decode-only FULL CUDA graphs (#53867), Elastic EP reusing CUDA graphs across reconfiguration (#54985), an opt-in FlashInfer PCIe IPC all-reduce for NVLink-less boxes (#53576), DeepEP v2 async finalize overlapping shared experts with combine (#52781), Mooncake Store heterogeneous TP sharing (#53129), a KVCR secondary-tier adapter (#53624), and encoder-cache sharing over NIXL (#47941) and Mooncake (#41567).",
+        "Added: **Quantization**: targeted online quantization through <code>quantization_config.targets</code> (#51285) and on partially pre-quantized checkpoints from any quant method (#51392), W4A16 DSA with the <code>nvfp4_fp8_ds_mla</code> KV cache (#51724), FlashInfer CuTeDSL NVFP4 W4A16 default over Marlin on SM100/103 (#53014), NVFP4 in the torch linear backend (#53319), per-quantization linear backend overrides (#51204), AutoRound 2/3/5/6/7-bit on CUDA (#52890), and DeepSelect top-k for the DSA sparse indexer (#56464).",
+        "Added: **Breaking changes**: scale-out endpoints are opt-in on plain <code>vllm serve</code> via <code>--enable-scale-out</code>, replacing <code>VLLM_ENABLE_SCALE_OUT_ENDPOINTS</code> (#54579, #55176); GPTQ activation ordering (<code>g_idx</code>) removed (#54809); items deprecated for 0.29 removed, including the <code>VLLM_PREFIX_CACHE_RETENTION_INTERVAL</code> and <code>VLLM_MM_HASHER_ALGORITHM</code> env vars (#55353); the <code>all</code> Mamba cache mode deprecated (#55041); <code>python -m vllm.entrypoints.grpc_server</code> deprecated in favor of <code>vllm serve --grpc</code> (#56746); YaRN aligned with Transformers so vendor YaRN aliases no longer re-scale <code>max_model_len</code> (#56446).",
+        "Source distribution tarball",
+        "CUDA 12.9 Python wheels for x86_64 and arm64",
+        "CUDA 13.0 Python wheels for x86_64 and arm64",
+        "CPU Python wheels for x86_64, arm64, and macOS",
+        "XPU Python wheel for x86_64"
+      ]
+    },
+    {
+      "version": "0.29.0",
+      "date": "2026-09-09T08:54:49.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.29.0",
+      "bullets": [
+        "Added: This release features 594 commits from 277 contributors (91 new)!",
+        "Added: **Model Runner V2 is now the default for all models** (#53183), completing the rollout that began with pooling models (#48290). MRV2 also gained CUDA graph memory profiling for KV cache auto-sizing (#53306), batch-sharded sampling that cuts per-step logits memory by 1/TP (#50465), prompt embeds (#42963), <code>extract_hidden_states</code> speculation (#49811), padded FULL cudagraph dispatch for uniform decode under spec decode (#53407), and DP-sync skipping before EAGLE/MTP draft prefill (#53694). MRV1 remains in use for a few ROCm models and features MRV2 does not yet support.",
+        "Added: **New models**: Hy4-preview, Tencent's 770B/49B-active MoE with Gated DeepSeek Sparse Attention and native MTP (#54160); Qwen3.8-Flash-Next with BF16/FP8/NVFP4 and MTP (#53896); GraniteSWA and GraniteMoeSWA (#52706); NemotronH_Omni_Reasoning_V3 with MTP (#52929, #53121); Kimi K3 NVFP4 checkpoints (#53132).",
+        "Added: **Kimi-K3 and DeepSeek V4 performance**: fused MXFP4 top-k finalization in the K3 latent tail (about 5% E2E latency, #53152), K3 Mamba metadata preparation in one Triton launch (6.6-7.6x kernel speedup, #52388), tuned Hopper low-latency GEMM (#54088) now also dispatched on SM100 (#53534) and used for <code>eh_proj</code> (12.9-25.2% kernel speedup, #53942), GEMM-RS extended to GEMM-AR (#53053), MLA gate merged into the QKV-A projection (#54015), K3 DCP with DSpark (#52188) and DCP partial prefix cache hits (#50493); DeepSeek V4 shared experts fused into MegaMoE (#53040), adaptive top-k width re-landed (#52823), a native SwiGLU clamp kernel for Humming MoE (#53685), and an opt-in FlashInfer <code>moe_ep</code> expert backend (#49636).",
+        "Added: **Speculative decoding**: per-request acceptance stats in OpenAI API responses via <code>--per-request-spec-decode-metrics</code> (#48915), adaptive verification extended to logprobs (#52242), SM100 sparse MLA for GLM-5.2 (#52783) and DeepSeek V4 on SM90 (#52795), Qwen3-Omni DSpark drafts (#52560), PLaMo3 EAGLE-3/DFlash (#54239), and DFlash2 loading from speculators format (#53797).",
+        "Added: **RL weight sync**: a new <code>sharded_rdt</code> P2P backend where each worker pulls only its TP/EP slice over NIXL or Ray Direct Transport (#43375), rank-local IPC weight updates (#52497), sparse checkpoint-coordinate updates through native weight loaders (#50723, #53751), and routed expert loading for gpt-oss (#52209).",
+        "Added: **Mamba prefix caching**: internal prefill checkpoints deliver a 9%-25% TTFT improvement (#52789); <code>prefix_cache_retention_interval</code> is now a CLI argument defaulting to 0 (#52216), with dense retention automatically restored for hybrid models using EAGLE/MTP (#55760, #55861).",
+        "Added: **New defaults**: FlashInfer all-reduce enabled by default for TP CUDA groups, opt out with <code>VLLM_ALLREDUCE_USE_FLASHINFER=0</code> (#52998); prefix-cache <code>NONE_HASH</code> is deterministic by default so distributed KV cache users no longer need to pin <code>PYTHONHASHSEED</code> (#51875); new <code>--max-num-queued-reqs</code> / <code>--max-num-queued-tokens</code> admission-control flags (#49445).",
+        "Added: **Breaking changes**: ten deprecated model architectures removed (#53608); FlexOlmo, Olmo3 and Hunyuan V1/VL migrated to the Transformers modeling backend (#53615); PyAV video decoder backend removed (#54231); <code>python -m vllm.entrypoints.openai.api_server</code> deprecated in favor of <code>vllm serve</code> (#52131); <code>VLLM_TEST_FORCE_FP8_MARLIN</code> (#52182) and <code>VLLM_ROCM_USE_AITER_FP4_ASM_GEMM</code> (#53141) removed.",
+        "Source distribution tarball",
+        "CUDA 12.9 Python wheels for x86_64 and arm64",
+        "CUDA 13.0 Python wheels for x86_64 and arm64",
+        "CPU Python wheels for x86_64, arm64, and macOS",
+        "XPU Python wheel for x86_64",
+        "Added: **New models**: Hy4-preview (#54160), Qwen3.8-Flash-Next (#53896), GraniteSWA and GraniteMoeSWA via the existing Granite implementation (#52706), NemotronH_Omni_Reasoning_V3 (#52929) with MTP for Nemotron VL models (#53121), bidirectional attention for DeepSeek-backbone embedding models (#52948), FP8 ModernBERT (#53101), and Kimi K3 NVFP4 checkpoints (#53132).",
+        "Added: **Transformers modeling backend**: FlexOlmo, Olmo3 and Hunyuan V1/VL migrated off native implementations (#53615), multimodal path hardened (#51827), and <code>RMSNormFuser.fuse</code> performance fixed (#52766)."
+      ]
+    },
+    {
+      "version": "0.28.0",
+      "date": "2026-08-26T09:46:30.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.28.0",
+      "bullets": [
+        "Added: This release features 584 commits from 270 contributors (76 new)!",
+        "Added: **Kimi-K3 performance push**: a major optimization effort for Kimi-K3 across the stack — Decode Context Parallel (DCP) support (#50484), fused FlashKDA decode and prefill kernels (#50654, #51311, #52458), SiTU activation support for MegaMoE (#50510), GEMM-RS for sequence parallelism (#52079), combined all-gathers with 1.5~3x kernel-level speedup (#51070), an adaptive speculative token budget delivering ~60% better DSpark TTFT (#51725), and optional shared-expert sharding saving ~17 GiB of memory per GPU (#50912). Kimi-K3 also now runs on ROCm with the V2 model runner (#51653).",
+        "Added: **DeepSeek V4**: sparse MLA now works end-to-end for plain decode, MTP, and DSpark speculative decoding (#51538), joined by AMD Quark NVFP4 support (#47972), reasoning-effort prompts and mappings (#50580), sparse top-k metadata kernel optimizations (#52084, #51967), narrowed eager CUDA graph regions (#51430, #52401), and ROCm enablement on gfx11 and gfx950 (#47017, #52212).",
+        "Added: **Speculative decoding advances**: DFlash2 with local convolution and a candidate selector (#52816), DSpark confidence-scheduled verification (#47808), and async scheduling auto-enabled for draft models (#48341).",
+        "Added: **Model Runner V2 maturation**: E/P/D disaggregation (#38390), weight offloading (#51413), multi-layer MTP KV cache support (#50062), encoder CUDA graphs (#49852), decoder token-wise pooling (#50931) plus Transformers pooling models (#52425), attention-free models (#52374), and <code>thinking_token_budget</code> support (#46727).",
+        "Added: **Tiered KV cache offloading**: disk offloading support (#49644), out-of-tree secondary tier managers via <code>module_path</code> (#51007), partial secondary-tier load results (#50321), tiering metrics (#48798), and a canonical CPU layout for parallelism-agnostic offload (#48414).",
+        "Added: **Rust frontend &amp; gRPC**: a standalone renderer (#50289), multimodal image inference over gRPC (#50368), explicit data-parallel rank routing (#51178), and RL lifecycle control (#51316), with protobuf schemas now published to Buf (#51276).",
+        "Added: **New defaults**: <code>max_num_batched_tokens</code> raised from 8192 to 16384 (#51726), prefix caching enabled by default for Mamba models (#50991), and the Blackwell CUDA graph capture default raised to 1024 (#49390).",
+        "Added: **Breaking changes**: bitsandbytes support migrated to an out-of-tree plugin (#43529); Transformers bumped to 5.15.0 (#51668); the deprecated <code>calculate_kv_scales</code> runtime KV scale calculation was removed (#49389); <code>override_attention_dtype</code> was removed (#48684).",
+        "Source distribution tarball",
+        "CUDA 12.9 Python wheels for x86_64 and arm64",
+        "CUDA 13.0 Python wheels for x86_64 and arm64",
+        "CPU Python wheels for x86_64, arm64, and macOS",
+        "Added: **New models**: Muse Glimmer (#51655), Ling 3.0 Flash with BF16, MTP, and parser support (#51045) plus an FP8 variant (#51265) and hybrid MXFP4 routed experts (#52114), Dots3 NOTE native multimodal support (#51255), and Interns2mobius (#51149).",
+        "Added: **Qwen**: Qwen3.8 enabled on AMD ROCm (#50068), fused CUDA post-conv MTP decode kernel for Qwen3.5 GDN (#51674), GDN gates aligned with speculative tokens (#51812), and Qwen3.5 fixes for text-only checkpoints (#50734, #50355).",
+        "Added: **Transformers modeling backend**: MLA support (#48250), hardware-agnostic model definition (#49458), fully generalized input embedding handling (#51247), logit softcapping (#52173), and a hardened multimodal path (#51408, #51657)."
+      ]
+    },
+    {
+      "version": "0.27.1",
+      "date": "2026-08-11T10:47:49.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.27.1",
+      "bullets": [
+        "This is a patch release on top of v0.27.0.",
+        "Support quantized DSpark Markov heads"
+      ]
+    },
+    {
+      "version": "0.27.0",
+      "date": "2026-08-10T21:18:11.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.27.0",
+      "bullets": [
+        "Added: This release features 561 commits from 242 contributors (64 new)!",
+        "Added: **Kimi K3 support** with a full stack landing in one release: core model files and kernels (#50089, #50000), Python (#50093) and Rust (#50104) frontends, AttnRes kernels (#50090), DeepGEMM support (#50458), compressed-tensors quantized checkpoints (#50500), DSpark AR fusion (#50242), and an option to shard the shared expert instead of replicating it (#50656).",
+        "Added: **More new models**: Qwen3.5 text-only dense and MoE models (#50210) with EVS video token pruning (#48912), K-EXAONE-2.0-750B-A37B (#50524), VaultGemma via the Transformers modeling backend (#49803), and jina-embeddings-v5-text-nano (#50688).",
+        "Added: **PyTorch 2.13.0 upgrade** along with torchvision 0.28.0 and Triton 3.7.1 (#48155) — this is a breaking environment change; XPU (#48677) and CPU (#50412) followed to torch 2.13 as well.",
+        "Added: **FlashAttention 4 integration deepens on SM100**: FP8 KV cache support (#42569) and headdim-256 support (#42669), backed by a new JIT warmup infrastructure (#47451) and runner-owned Triton kernel warmup (#49903) that remove first-request compilation stalls.",
+        "Added: **DeepSeek-V4 performance push**: sequence parallelism (#46789), ~2x kernel improvement by skipping empty c128 launches (#48957), 3.4% E2E TTFT from skipping unneeded topk/router (#49486), 3.9% E2E TTFT from workspace reuse (#49236), 1.88x kernel from removing a redundant full kernel (#50298), adaptive topk width (1.0% E2E, #50004), 448 MiB GPU memory saved in the PP buffer (#50312), a compact MXFP4 indexer KV cache (#48993), and removal of sparse-MLA q-head padding on FlashInfer &gt;= 0.6.14 (#48047).",
+        "Added: **Model Runner V2 expands to non-generative workloads**: encoder-only attention (#49331), sequence pooling for embedding/classification (#48791), encoder token classification (#50293) and token embedding (#50574), BGE-M3 pooling (#50661), multimodal on CPU (#50073), a multi-layer MTP speculator (#48892), and PCP now selects MRV2 (#50034).",
+        "Added: **Resilient large-scale serving**: a (simplified) fault tolerance framework for DP+EP external load-balancer deployments (#44428) and async preparation for elastic EP scaling (#47288).",
+        "Added: **Disaggregation for hybrid models**: NIXL P/D for hybrid MLA+SSM models (#49762), heterogeneous P/D block sizes for hybrid models (#49612), and MoRIIO heterogeneous TPDP prefill/decode read routing (#46116).",
+        "Added: **Rust frontend grows a gRPC control plane**: engine-aware health reporting (#48992), abort control (#49255), server and model discovery (#49491), KV event source discovery (#50033), plus <code>vllm-bench</code> integrated into the <code>vllm</code> CLI (#48930).",
+        "Added: **Early next-gen hardware enablement**: <code>sm_107</code> target for NVIDIA Rubin (#49387) with NVLink all-reduce paths on SM107 (#49647), and ROCm gfx1250 architecture enabled (#46516).",
+        "Added: Kimi K3: new model (#50000) with model files and kernels (#50089), Python frontend (#50093), Rust frontend (#50104), AttnRes kernels (#50090), DeepGEMM support (#50458), DSpark AR fusion (#50242), and optional shared-expert sharding (#50656).",
+        "New models: Qwen3.5 text-only dense and MoE (#50210), K-EXAONE-2.0-750B-A37B (#50524), VaultGemma via Transformers backend (#49803), jina-embeddings-v5-text-nano with EuroBERT encoder backbone (#50688).",
+        "Added: Inkling: llm-compressor NVFP4 weights (#49258) and compressed-tensors dynamic FP8 (#48876).",
+        "Added: Multimodal: VidCom2 video token pruning (#47750), EVS for Qwen3.5 (#48912), ViT CUDA graph for Gemma-4 (#46837), Cosmos3 FP8 ModelOpt/Diffusers remapping (#48952), MiniMax-M3 MSA speculative decode verification (#50032) and default video processor (#50305), DeepSeek-OCR-2 TTFT optimization (#49531), longer max audio duration for MOSS-TD (#49403).",
+        "Added: Diffusion models: top_k and top_p sampling for DiffusionGemma (#45429)."
+      ]
+    },
+    {
+      "version": "0.26.0",
+      "date": "2026-07-27T01:06:58.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.26.0",
+      "bullets": [
+        "Added: This release features 411 commits from 212 contributors (61 new)!",
+        "Added: **New Inkling model family** with a full support stack: base modeling (#48799), piecewise CUDA graph support (#48822), Hopper FA4 relative attention (#48858), MTP=1 speculative decoding (#48869), LoRA (#48884), and standard ModelOpt NVFP4 quantization (#48990).",
+        "Added: **DeepSeek-V4 performance push** across vendors: a specialized routing kernel (2.94% E2E TPOT, #48660), <code>fused_topk_bias</code> (1.5–2x kernel, #47463), and redundant repeat/copy removal (1.8% E2E TPOT, #48137), plus ROCm two-stage compressor for HCA prefill (#47718), sparse decode/prefill optimizations (#48519, #48788, #46275), and DSpark speculative decoding on AMD (#47419) and XPU (#47677).",
+        "Added: **fp32 <code>lm_head</code> for generation models via <code>head_dtype</code>** (#48390), extended to the LoRA path (#48525) and given a ROCm <code>torch.mm</code> fast path (#48688), improving accuracy for generation heads.",
+        "Added: **Flexible attention backends**: the attention backend can now be selected per KV-cache group (#48012), and sliding-window support is now an explicit backend capability (#48011) — improving support for hybrid models.",
+        "Added: **KV offloading &amp; tiered secondary storage** matured substantially: offloading metrics (#45958, #47666, #47679), tier-owned event handling (#46544, #47923), object-store secondary tier with workload identity (#47063, #47274, #48150), DP-replica-aware tiering (#47987), and encoder-cache (EC) connectors including CPU offloading (#42433, #47423).",
+        "Added: **Rust frontend** gained multimodal video (#47959) and audio (#48554), a Seed-OSS tool parser (#47741), and a native <code>vllm-bench</code> port (#48107).",
+        "Added: **Transformers 5.13.0** (#47867) with more models migrated to the Transformers modeling backend: Olmo/Olmo2 (#48100), MistralLarge3 (#48153), and HunyuanVL (#47872).",
+        "New models: Inkling family (#48799, #48822, #48858, #48869, #48884, #48990), BertForMaskedLM (#48463), RobertaForTokenClassification / XLMRobertaForTokenClassification (#47991), LongCat-Flash-Lite n-gram embedding (#47857), Cosmos3 Edge Reasoner (#48291) and Cosmos3-Super registration (#48211), TranslateGemma-12b-it (#41599).",
+        "Added: Transformers backend migrations: Olmo/Olmo2 (#48100), MistralLarge3 to AutoWeightsLoader (#48153), HunyuanVL native transformers processor for transformers 5.13 (#47872).",
+        "Added: GLM5.2: migrate MoE sequence-parallel support to the non-torch-compiled path (#47881).",
+        "Added: LoRA: FlashInfer MoE LoRA for BF16 models (#48632), LoRA for tower/connector in LlavaNextVideo (#48594), fp32 <code>lm_head</code> on the LoRA path (#48525), optimized <code>TrtLlmLoRAExperts</code> (#48759).",
+        "Added: Multimodal: automatic fallback to ViT data parallelism when TP is unavailable (#49046).",
+        "Added: Fixes: correct pooling scores for chunked prefill under <code>torch.compile</code> (#48901).",
+        "fp32 <code>lm_head</code> for generation models via <code>head_dtype</code> (#48390); lower memory for capturing large CUDA graph sizes (#48483); opt-in persistence and reuse of the memory-profiling result across boots (#47388); improved InstantTensor loading (#46868).",
+        "Attention: select a different attention backend per KV-cache group (#48012); sliding-window as an explicit backend capability (#48011); KV-cache layout refactor packing K/V into the content dim across backends (#44455); MRV2 virtual-batch PCP for MLA (#46570)."
+      ]
+    },
+    {
+      "version": "0.25.1",
+      "date": "2026-07-14T08:51:20.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.1",
+      "bullets": [
+        "Added: This release features 2 commits from 2 contributors (1 new)!",
+        "Added: v0.25.1 is a patch release containing two targeted bug fixes on top of v0.25.0.",
+        "Fixed: **Avoid blocking model launching when no system FFmpeg is available for TorchCodec** (#47888). Previously <code>import torchcodec</code> raised a <code>RuntimeError</code> at import time when system FFmpeg was missing, which blocked startup (e.g. <code>vllm serve Qwen/Qwen3-VL-2B-Instruct</code>) even when TorchCodec was not in use. The error is now deferred to runtime so it only surfaces if TorchCodec is actually needed.",
+        "Fixed: **Guard mixed-dtype allreduce RMSNorm quant fusions** (#48330). The fused FlashInfer allreduce + RMSNorm + static-quantization patterns could match graphs where the activation and RMSNorm weight dtypes differ (e.g. a BF16 residual stream with an FP32 Gemma/Qwen-style RMSNorm weight in NVFP4 models), corrupting the hidden state and producing garbage output such as repeated <code>!!!!!</code> tokens. A dtype-match guard now routes incompatible mixed-dtype graphs to the safe path, while same-dtype models retain the full allreduce + RMSNorm + quant fusion.",
+        "Added: @hugo-cen made their first contribution in https://github.com/vllm-project/vllm/pull/48330"
+      ]
+    }
+  ],
+  "mcp": [
+    {
+      "version": "2026-07-28",
+      "date": "2026-07-28T16:47:49.000Z",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28",
+      "bullets": [
+        "This release marks the **stable release** of the <code>2026-07-28</code> revision of the Model Context Protocol.",
+        "The specification is available on the official Model Context Protocol website.",
+        "For a detailed overview of changes, see 2026-07-28 changelog."
+      ]
+    },
+    {
+      "version": "2025-11-25",
+      "date": "2025-11-25T21:17:42.000Z",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2025-11-25",
+      "bullets": [
+        "This release marks the **stable release** of the <code>2025-11-25</code> revision of the Model Context Protocol.",
+        "The specification is available on the official Model Context Protocol website.",
+        "For a detailed overview of changes, see 2025-11-25 changelog."
+      ]
+    },
+    {
+      "version": "2025-06-18",
+      "date": "2025-06-18T20:09:59.000Z",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2025-06-18",
+      "bullets": [
+        "This release marks the initial 2025-06-18 revision of the Model Context Protocol.",
+        "For a detailed overview of changes, see 2025-06-18 changelog."
+      ]
+    },
+    {
+      "version": "2025-03-26",
+      "date": "2025-03-26T14:28:27.000Z",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2025-03-26",
+      "bullets": [
+        "This release marks the initial 2025-03-26 revision of the Model Context Protocol."
+      ]
+    },
+    {
+      "version": "2024-11-05-final",
+      "date": "2025-03-26T13:53:30.000Z",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2024-11-05-final",
+      "bullets": [
+        "2024-11-05-final"
+      ]
+    },
+    {
+      "version": "2024-11-05",
+      "date": "2025-01-17T20:37:02.000Z",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2024-11-05",
+      "bullets": [
+        "This release marks the initial 2024-11-05 revision of the Model Context Protocol."
+      ]
+    },
+    {
+      "version": "2024-10-07",
+      "date": "2024-11-06T10:59:21.000Z",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2024-10-07",
+      "bullets": [
+        "Final update to version 2024-10-07 of the spec."
       ]
     }
   ]
