@@ -2,6 +2,7 @@
 
 December 22, 2026. Approved by the owner the same day. Corrected while planning: the Hacker News
 rule, Anthropic's dates, the side-padding fix, the Resources page and code boxes on learn pages.
+The owner also approved offering Claude 20 posts a day instead of 12.
 
 ## Why
 
@@ -202,7 +203,7 @@ The README's "Where things live" section is updated to match.
 - **Headlines only, never sent to Claude:** The Verge shuts out every Claude agent, Ars Technica
   won't show its rules, and TechCrunch's feed text is about 130 characters per story.
 - Candidates are posts from the last 36 hours that weren't in the last three briefs: at most 4 per
-  source and 12 in all, each with at least 400 characters of text, cut at 12,000.
+  source and 20 in all, each with at least 400 characters of text, cut at 12,000.
 - **Quiet days, mostly weekends, will have no brief.** On 11 of the last 14 days there were 6 or
   more candidates. The other three, two Sundays and a Monday, had 4 off-topic posts, 3 and 2.
 
