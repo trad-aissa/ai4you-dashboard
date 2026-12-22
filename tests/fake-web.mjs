@@ -26,7 +26,7 @@ globalThis.fetch = async (address, { body } = {}) => {
       ? Response.json(answer.json, { status: answer.status })
       : new Response(stream(answer), { headers: { 'content-type': 'text/event-stream' } });
   }
-  const page = pages[url] ?? { status: 404 };
+  const page = (Array.isArray(pages[url]) ? pages[url].shift() : pages[url]) ?? { status: 404 };
   if (page === 'timeout') throw new DOMException('This operation was aborted', 'AbortError');
   return new Response(page.body, { status: page.status ?? 200 });
 };

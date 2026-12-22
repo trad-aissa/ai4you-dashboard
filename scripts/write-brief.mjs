@@ -19,13 +19,16 @@ const BRIEFS = new URL('briefs/', AUTO);
 const LOG = new URL('brief-log.json', AUTO);
 const save = (file, data) => writeFile(file, `${JSON.stringify(data, null, 2)}\n`);
 
+/** Asks once more after a failure: a post that is missed today is often too old for tomorrow's brief. */
+const load = (url) => fetchText(url).catch(() => fetchText(url));
+
 const feeds = {};
 /** These two have their text in the feed. MIT's rules don't let robots collect its pages. */
 const FROM_FEED = ['Simon Willison', 'MIT Technology Review'];
 
 async function textOf({ source, url }) {
-  if (!FROM_FEED.includes(source)) return pageText(await fetchText(url), source === 'Hugging Face' ? HF_COMMENTS : undefined);
-  feeds[source] ??= fetchText(FEEDS.find((feed) => feed.source === source).url).then(parseFeed);
+  if (!FROM_FEED.includes(source)) return pageText(await load(url), source === 'Hugging Face' ? HF_COMMENTS : undefined);
+  feeds[source] ??= load(FEEDS.find((feed) => feed.source === source).url).then(parseFeed);
   return (await feeds[source]).find((entry) => entry.url === url)?.text ?? '';
 }
 

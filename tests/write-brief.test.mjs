@@ -80,8 +80,21 @@ test('posts that can\'t be read are left out, and 2 are too few to ask Claude', 
     items: ['a', 'b', 'blocked', 'slow', 'odd'].map((name) => item('Google AI', name)),
     pages: { 'https://example.org/a': page('a'), 'https://example.org/b': page('b'), 'https://example.org/blocked': { status: 403 }, 'https://example.org/slow': 'timeout', 'https://example.org/odd': { body: `<p>${long('odd')}</p>` } },
   });
-  assert.deepEqual([code, toClaude, toWeb.length], [0, [], 5], output);
+  assert.deepEqual([code, toClaude, toWeb.length], [0, [], 7], output); // two failed twice
   assert.deepEqual(after, before);
+});
+
+test('a page or feed that fails once is asked again', async () => {
+  const { output, toClaude } = await runJob({
+    items: [item('OpenAI', 'a'), item('OpenAI', 'b'), item('Simon Willison', 'c')],
+    pages: {
+      'https://example.org/a': [{ status: 503 }, page('a')],
+      'https://example.org/b': ['timeout', page('b')],
+      [SIMON]: [{ status: 502 }, { body: `<feed><entry><title>About c</title><link href="https://example.org/c"/><summary>${long('c')}</summary></entry></feed>` }],
+    },
+    claude: [written, checked],
+  });
+  assert.equal(toClaude.length, 2, output);
 });
 
 test('a normal day', async () => {
