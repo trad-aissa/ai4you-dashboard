@@ -1,8 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
+import { execFile } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { cp, mkdir, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
+import { extname, join, normalize, resolve } from 'node:path';
+import { promisify } from 'node:util';
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
@@ -65,6 +67,38 @@ async function serveDist(root = 'dist') {
   };
 }
 
+/** Text that would run as code if a page printed it as HTML. */
+const MARKUP = '</script><img src=x onerror=alert(1)>';
+const words = (count) => Array(count).fill('market').join(' ');
+
+/** A copy of the site with made-up briefs of every kind, because the real site may have none yet. */
+async function buildWithBriefs() {
+  const root = '.cluster/with-briefs';
+  await rm(root, { recursive: true, force: true });
+  for (const name of ['src', 'public', 'package.json', 'tsconfig.json', 'astro.config.mjs']) await cp(name, join(root, name), { recursive: true });
+  await symlink(resolve('node_modules'), join(root, 'node_modules'));
+
+  const auto = join(root, 'src/data/auto');
+  const { updated, items } = JSON.parse(await readFile(join(auto, 'headlines.json'), 'utf8'));
+  const daysBefore = (count) => new Date(Date.parse(updated) - count * 86_400_000).toISOString();
+  // The longest texts the job accepts: 90 characters, 45 words and 30 words.
+  const story = { title: words(13), summary: words(45), why: words(30), source: 'OpenAI', url: 'https://example.org/post', date: '2026-12-21T10:00:00.000Z' };
+  const stories = [{ ...story, url: items.find((item) => item.source !== 'Hacker News').url }, story, { ...story, title: `Markup ${MARKUP}`, summary: `More ${MARKUP}` }, story, story];
+  await rm(join(auto, 'briefs'), { recursive: true, force: true });
+  await mkdir(join(auto, 'briefs'));
+  const days = await Promise.all(Array.from({ length: 9 }, async (_, i) => {
+    const written = daysBefore(i);
+    const day = written.slice(0, 10);
+    const brief = JSON.stringify({ day, written, stories, ...(i === 1 && { correction: 'The price was wrong.' }), ...(i === 2 && { hidden: true }) }, null, 2);
+    await writeFile(join(auto, 'briefs', `${day}.json`), i === 3 ? brief.replace(',', '') : brief);
+    return day;
+  }));
+  await promisify(execFile)('npx', ['astro', 'build'], { cwd: root });
+
+  const [newest, corrected, hidden, broken, ...older] = days;
+  return { ...await serveDist(join(root, 'dist')), stories, newest, corrected, hidden, broken, older };
+}
+
 function normalizeLink(raw, pageUrl) {
   if (!raw || raw.startsWith('#')) return null;
   try {
@@ -89,12 +123,13 @@ async function mapConcurrent(items, limit, worker) {
   return results;
 }
 
-/** Every public page, straight from the site's own sitemap, plus /admin, which the sitemap leaves out. */
+/** Every public page, straight from the site's own sitemap, plus /admin, which the sitemap leaves out. Of the daily briefs, only the newest. */
 async function listPages(base) {
   const response = await fetch(`${base}/sitemap-0.xml`);
   const pages = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
   if (!pages.length) throw new Error(`no pages in ${base}/sitemap-0.xml (HTTP ${response.status})`);
-  return [...pages, '/admin'];
+  const isBrief = (path) => path.startsWith('/brief/');
+  return [...pages.filter((path) => !isBrief(path)), ...pages.filter(isBrief).sort().slice(-1), '/admin'];
 }
 
 async function requestLink(url, method) {
@@ -149,6 +184,7 @@ async function withPage(options, run) {
 /** A search result as hn.algolia.com returns it. */
 const hnStory = (title, extra) => ({ title, url: `${BASE}/`, points: 120, num_comments: 45, created_at: new Date(Date.now() - 3 * 3_600_000).toISOString(), ...extra });
 
+const oneLine = (text) => text.replace(/\s+/g, ' ').trim();
 const UTC_STAMP = /^[A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/;
 /** How many of these fit the first screen whole. */
 const onScreen = (page, selector) => page.locator(selector)
@@ -161,23 +197,38 @@ async function checkLongWords(page, selector, expect) {
   expect(overflow <= 1, `phone: a very long word makes the page ${overflow}px too wide`);
 }
 
-/** What only the front page promises: news on the first screen, true times, working shortcuts. */
-async function checkFrontPage(expect) {
-  const home = `${BASE}/`;
+/** What only the front page promises: news on the first screen, true times, working shortcuts. On `site` the daily brief must lead. */
+async function checkFrontPage(expect, site) {
+  const home = `${site?.url ?? BASE}/`;
   const headlines = '.front-latest .today-item';
 
   // Without JavaScript every line is complete as printed.
-  const firstDate = await withPage({ javaScriptEnabled: false }, async (page) => {
+  const [firstDate, hasBrief] = await withPage({ javaScriptEnabled: false }, async (page) => {
     await page.goto(home);
-    const lines = (await page.locator('.lead-story .src-line, .side-story .src-line').allTextContents()).map((line) => line.replace(/\s+/g, ' ').trim());
-    expect(lines.length === 5, `${lines.length} lead stories instead of 5`);
-    for (const line of lines) {
-      expect(/^\S+\.\S+ · [\d,]+ points · [\d,]+ comments?$/.test(line) || /^.+ · [A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/.test(line), `odd line under a lead story: "${line}"`);
+    const fullBrief = page.getByRole('link', { name: 'Read the full brief' });
+    const hasBrief = await fullBrief.count() === 1;
+    const lines = (await page.locator('.lead-story .src-line, .side-story .src-line').allTextContents()).map(oneLine);
+    expect(lines.length === 5 || (hasBrief && lines.length >= 3), `${lines.length} lead stories`);
+    const known = hasBrief ? [/^Source: \S/] : [/^\S+\.\S+ · [\d,]+ points · [\d,]+ comments?$/, /^.+ · [A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/];
+    for (const line of lines) expect(known.some((pattern) => pattern.test(line)), `odd line under a lead story: "${line}"`);
+
+    if (site) {
+      const column = page.locator('section[aria-labelledby="today"]');
+      const text = oneLine(await column.innerText());
+      expect(/^Today in AI Written by AI \(Claude\) from the linked sources\. .+ Spotted a mistake\? Email hello \[at\] ai4you \[dot\] site\.$/i.test(text), `the brief does not say who wrote it: "${text.slice(0, 80)} … ${text.slice(-80)}"`);
+      const { title, summary, why, url } = site.stories[0];
+      const lead = oneLine(await page.locator('.lead-story').innerText());
+      expect(lead === `${title} ${summary} Why it matters: ${why} Source: OpenAI`, `the lead story reads "${lead}"`);
+      const third = oneLine(await page.locator('.side-story').nth(1).innerText());
+      expect(third === `3 ${site.stories[2].title} ${site.stories[2].summary} Source: OpenAI` && !await column.locator('img').count(), `the third story reads "${third}"`);
+      expect(hasBrief && await fullBrief.getAttribute('href') === `/brief/${site.newest}`, '"Read the full brief" does not lead to the newest brief');
+      expect(await page.locator(`${headlines}[href="${url}"]`).count() === 0, 'a story of the brief is repeated under Latest');
     }
+
     const time = page.locator(`${headlines} time`).first();
     const text = await time.textContent();
     expect(UTC_STAMP.test(text), `without JavaScript a headline's time reads "${text}"`);
-    return time.getAttribute('datetime');
+    return [await time.getAttribute('datetime'), hasBrief];
   });
 
   await Promise.all([
@@ -190,6 +241,8 @@ async function checkFrontPage(expect) {
       expect(await onScreen(page, '.lead-story') === 1, 'desktop: the lead story does not fit the first screen');
       const count = await onScreen(page, headlines);
       expect(count >= 5, `desktop: ${count} headlines on the first screen, fewer than 5`);
+      const rows = await page.locator('.side-story p:not(.src-line)').evaluateAll((els) => els.map((el) => Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight))));
+      expect(rows.every((count) => count <= 2) && (!site || rows.length === 4), `the other summaries have ${rows.join(', ')} lines, not 2`);
 
       await page.evaluate(() => {
         window.open = (url) => { window.openedByKey = url; return null; };
@@ -198,8 +251,9 @@ async function checkFrontPage(expect) {
       await page.keyboard.press('j');
       await page.keyboard.press('c');
       const [copied, story] = await page.evaluate(() => {
-        const [title, line] = ['h2 a', '.src-line'].map((selector) => document.querySelector(`.lead-story ${selector}`));
-        return [window.copiedByKey, `> **${title.textContent.trim()}**\n> Source: [${line.textContent.trim()}](${title.href}) — via ai4you.site`];
+        const [title, summary, line] = ['h2 a', 'p:not(.src-line)', '.src-line'].map((selector) => document.querySelector(`.lead-story ${selector}`));
+        return [window.copiedByKey, [`**${title.textContent.trim()}**`, summary?.textContent.trim(), `Source: [${line.textContent.trim().replace('Source: ', '')}](${title.href}) — via ai4you.site`]
+          .filter(Boolean).map((row) => `> ${row}`).join('\n')];
       });
       expect(copied === story, `c on the lead story copies ${JSON.stringify(copied)}`);
       for (let i = 0; i < 20 && !(await page.locator('.today-item.a4u-focused').count()); i++) await page.keyboard.press('j');
@@ -210,10 +264,12 @@ async function checkFrontPage(expect) {
     withPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async (page) => {
       await page.goto(home, { waitUntil: 'networkidle' });
       expect(await onScreen(page, '.lead-story') === 1, 'phone: the lead story does not fit the first screen');
-      // 200 characters is the longest title the news job saves.
-      await page.locator('.lead-story h2 a').evaluate((a) => { a.textContent = 'A very long headline that goes on '.repeat(6).slice(0, 200); });
-      expect(await onScreen(page, '.lead-story') === 1, 'phone: a 200-character title pushes the lead story off the first screen');
-      await checkLongWords(page, '.front :is(h2 a, h3, .src-line, .today-title, .today-src, .dive, .lu-card-note)', expect);
+      if (!hasBrief) {
+        // 200 characters is the longest title the news job saves. A brief's longest texts are on the copy.
+        await page.locator('.lead-story h2 a').evaluate((a) => { a.textContent = 'A very long headline that goes on '.repeat(6).slice(0, 200); });
+        expect(await onScreen(page, '.lead-story') === 1, 'phone: a 200-character title pushes the lead story off the first screen');
+      }
+      await checkLongWords(page, '.front :is(h2 a, h3, article p, .today-title, .today-src, .dive, .lu-card-note)', expect);
     }),
     withPage({}, async (page) => {
       await page.clock.setFixedTime(Date.parse(firstDate) + 12 * 60_000);
@@ -299,9 +355,67 @@ async function checkPreload(expect) {
   });
 }
 
+/** The daily briefs, on the copy: every kind of brief file shows, or stays out, where it should. */
+async function checkBriefs(expect) {
+  const { url, stories, newest, corrected, hidden, broken, older } = copy;
+  const shown = [newest, corrected, ...older];
+  const pageOf = (day) => `${url}/brief/${day}`;
+
+  for (const [kind, day] of Object.entries({ hidden, broken })) expect((await fetch(pageOf(day))).status === 404, `the ${kind} brief has a page`);
+  for (const path of ['/stories', '/rss.xml', '/sitemap-0.xml']) {
+    const text = await (await fetch(url + path)).text();
+    const listed = [...new Set([...text.matchAll(/\/brief\/(\d{4}-\d\d-\d\d)/g)].map((match) => match[1]))].sort().reverse();
+    expect(listed.join() === shown.join(), `${path} lists the briefs of ${listed.join(', ') || 'no day'} instead of ${shown.join(', ')}`);
+  }
+
+  await withPage({ viewport: { width: 1440, height: 900 } }, async (page) => {
+    await page.goto(pageOf(newest), { waitUntil: 'load' });
+    const main = page.locator('main');
+    const day = new Date(newest).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+    expect(await page.locator('h1').textContent() === `AI brief, ${day}`, `the brief's heading reads "${await page.locator('h1').textContent()}"`);
+    expect(oneLine(await main.innerText()).includes('Written by AI (Claude) from the linked sources. Spotted a mistake? Email hello [at] ai4you [dot] site.'), 'the brief does not say who wrote it');
+    const cards = await main.locator('.feed-card').evaluateAll((els) => els.map((el) => ({ text: el.innerText, link: el.querySelector('a')?.getAttribute('href') })));
+    expect(cards.length === stories.length, `${cards.length} stories instead of ${stories.length}`);
+    for (const [i, { text, link }] of cards.entries()) {
+      const { title, summary, why } = stories[i];
+      expect(link === stories[i].url, `story ${i + 1} links to ${link}`);
+      for (const part of [title, summary, `Why it matters: ${why}`, 'Source: OpenAI · Dec 21, 2026']) expect(oneLine(text).includes(part), `story ${i + 1} does not show "${part.slice(0, 60)}"`);
+    }
+    expect(await main.locator('img').count() === 0, 'markup in a story runs as HTML');
+    expect(await page.locator('nav[aria-label="Main"] a[aria-current]').textContent() === 'Deep dives', 'the menu does not show where a brief belongs');
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(new URL(image).pathname === '/og/brief.png' && (await fetch(url + new URL(image).pathname)).ok, `the brief's share card is ${image}`);
+
+    // Feed readers show a description as HTML.
+    const item = await page.evaluate(async (link) => {
+      const xml = new DOMParser().parseFromString(await (await fetch('/rss.xml')).text(), 'text/xml');
+      const found = [...xml.querySelectorAll('item')].find((el) => el.querySelector('link').textContent.includes(link));
+      const html = new DOMParser().parseFromString(found.querySelector('description').textContent, 'text/html');
+      return { text: html.body.textContent, images: html.images.length };
+    }, `/brief/${newest}`);
+    expect(item.text.startsWith('Written by AI (Claude) from the linked sources.') && stories.every(({ title }) => item.text.includes(title)) && !item.images, `in the RSS feed the brief reads "${item.text.slice(0, 200)}" with ${item.images} images`);
+
+    await page.getByRole('link', { name: /^Previous/ }).click();
+    await page.waitForURL(pageOf(corrected));
+    const correction = page.getByText('Corrected: The price was wrong.');
+    expect(await correction.count() === 1 && (await correction.boundingBox()).y < 500, 'the correction is not near the top');
+    // The next two are hidden and broken.
+    expect(await page.getByRole('link', { name: /^Previous/ }).getAttribute('href') === `/brief/${older[0]}`, 'the previous brief is not the one before the hidden and the broken one');
+    expect(await page.getByRole('link', { name: /^Next/ }).getAttribute('href') === `/brief/${newest}`, 'the next brief is not the newest one');
+
+    await page.goto(`${url}/stories`, { waitUntil: 'load' });
+    const listed = page.locator('main a[href^="/brief/"]');
+    expect(await listed.filter({ visible: true }).count() === 6, `/stories shows ${await listed.filter({ visible: true }).count()} briefs at first, not 6`);
+    await page.getByText('Older briefs').click();
+    expect(await listed.filter({ visible: true }).count() === shown.length, '"Older briefs" does not show the rest');
+    expect(await main.locator('img').count() === 0, 'markup in a story runs as HTML on /stories');
+  });
+}
+
 const local = process.env.BASE ? null : await serveDist();
 const BASE = (process.env.BASE ?? local.url).replace(/\/$/, '');
-const baseOrigin = new URL(BASE).origin;
+const copy = local && await buildWithBriefs();
+const origins = [BASE, copy?.url].filter(Boolean).map((url) => new URL(url).origin);
 let browser;
 const failures = [];
 const pageResults = [];
@@ -309,7 +423,8 @@ const discoveredLinks = new Set();
 let totalPageChecks = 0;
 
 try {
-  const pages = await listPages(BASE);
+  const pages = (await listPages(BASE)).map((path) => ({ base: BASE, path }));
+  if (copy) pages.push(...['/', '/stories', `/brief/${copy.newest}`].map((path) => ({ base: copy.url, path })));
   totalPageChecks = pages.length * VIEWPORTS.length;
   browser = await chromium.launch();
 
@@ -319,7 +434,7 @@ try {
     try {
       // A bad day at Hacker News must not fail these checks.
       await context.route('https://hn.algolia.com/**', (route) => route.fulfill({ json: { hits: [hnStory('OpenAI ships a new model')] } }));
-      await mapConcurrent(pages, 2, async (path) => {
+      await mapConcurrent(pages, 2, async ({ base, path }) => {
         const page = await context.newPage();
         const errors = [];
         try {
@@ -331,7 +446,7 @@ try {
             errors.push(`request failed: ${request.url().slice(0, 140)} (${request.failure()?.errorText ?? 'unknown'})`);
           });
 
-          const response = await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' }).catch(() => null);
+          const response = await page.goto(`${base}${path}`, { waitUntil: 'networkidle' }).catch(() => null);
           if (!response || response.status() >= 400) errors.push(`HTTP ${response?.status() ?? 'no response'}`);
 
           const layout = await page.evaluate(() => {
@@ -378,11 +493,11 @@ try {
           if (viewport.name === 'desktop') {
             for (const raw of layout.links) {
               const link = normalizeLink(raw, page.url());
-              if (link) discoveredLinks.add(link);
+              if (link && (base === BASE || link.startsWith(`${base}/`))) discoveredLinks.add(link); // the copy's stories link to made-up posts
             }
           }
 
-          const label = `${path} @ ${viewport.name}`;
+          const label = `${path} @ ${viewport.name}${base === BASE ? '' : ' (copy with briefs)'}`;
           pageResults.push({ label, path, viewport: viewport.name, errors, axeViolations: axe.violations.length });
           if (errors.length) {
             failures.push({ label, errors });
@@ -400,23 +515,27 @@ try {
     }
   }));
 
-  await Promise.all([['front page', checkFrontPage], ['headlines page', checkHeadlines], ['arrow keys', checkArrowKeys], ['preloading', checkPreload]].map(async ([label, check]) => {
+  const checks = [['front page', checkFrontPage], ['headlines page', checkHeadlines], ['arrow keys', checkArrowKeys], ['preloading', checkPreload]];
+  if (copy) checks.push(['daily briefs', checkBriefs], ['front page with a brief', (expect) => checkFrontPage(expect, copy)]);
+  await Promise.all(checks.map(async ([label, check]) => {
     const errors = [];
     await check((ok, message) => { if (!ok) errors.push(message); }).catch((error) => errors.push(error.message.split('\n')[0]));
     if (errors.length) failures.push({ label, errors });
     console.log([`${errors.length ? 'FAIL' : 'ok  '} ${label}`, ...errors].join('\n     '));
   }));
 
-  const internalLinks = [...discoveredLinks].filter((url) => new URL(url).origin === baseOrigin).sort();
-  const externalLinks = [...discoveredLinks].filter((url) => new URL(url).origin !== baseOrigin).sort();
+  const internalLinks = [...discoveredLinks].filter((url) => origins.includes(new URL(url).origin)).sort();
+  const externalLinks = [...discoveredLinks].filter((url) => !origins.includes(new URL(url).origin)).sort();
   console.log(`\nChecking ${internalLinks.length} internal and ${externalLinks.length} external links...`);
 
   const internalResults = await mapConcurrent(internalLinks, 8, (url) => checkLink(url, true));
   const externalResults = await mapConcurrent(externalLinks, 6, (url) => checkLink(url, false));
   const brokenLinks = [...internalResults, ...externalResults].filter((result) => !result.ok);
-  // Links the daily job pulls in (headlines, changelogs) point at news sites we
+  // Links the news job pulls in (headlines, changelogs, briefs) point at news sites we
   // don't control and that often block bots; a flaky one must not turn CI red.
-  const autoText = (await Promise.all(['headlines.json', 'changelogs.json'].map((f) => readFile(new URL(`../src/data/auto/${f}`, import.meta.url), 'utf8')))).join('\n');
+  const auto = new URL('../src/data/auto/', import.meta.url);
+  const autoFiles = (await readdir(auto, { recursive: true })).filter((name) => name.endsWith('.json'));
+  const autoText = (await Promise.all(autoFiles.map((name) => readFile(new URL(name, auto), 'utf8')))).join('\n');
   const autoLinks = new Set([...autoText.matchAll(/https?:\/\/[^\s"'<>)\\]+/g)].map((m) => { try { return new URL(m[0]).href; } catch { return m[0]; } }));
   for (const result of brokenLinks) {
     if (autoLinks.has(result.url)) {
@@ -442,6 +561,7 @@ try {
 } finally {
   if (browser) await browser.close();
   if (local) await local.close();
+  if (copy) await copy.close();
 }
 
 console.log(`\n${totalPageChecks - pageResults.filter((result) => result.errors.length).length}/${totalPageChecks} page/viewport checks passed`);

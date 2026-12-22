@@ -5,6 +5,9 @@ const format = (iso, options) => new Date(iso).toLocaleString('en-US', { timeZon
 /** "Tue, Dec 22" */
 export const utcDay = (iso) => format(iso, { weekday: 'short', month: 'short', day: 'numeric' });
 
+/** "Dec 22, 2026" */
+export const utcDate = (iso) => format(iso, { month: 'short', day: 'numeric', year: 'numeric' });
+
 /** "Dec 22, 01:04 UTC" */
 export const utcStamp = (iso) =>
   `${format(iso, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })} UTC`;

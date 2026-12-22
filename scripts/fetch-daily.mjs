@@ -1,7 +1,7 @@
 // ============================================================
 // ai4you.site — news + changelogs fetcher (no deps, Node 22+)
 // GitHub runs it every hour (see .github/workflows/daily-update.yml).
-// Which headlines are kept is decided in headlines.mjs and src/lib/hn.js.
+// Which headlines are kept is decided in headlines.mjs and src/lib/hn.js. Feeds are read in web.mjs.
 //
 //   node scripts/fetch-daily.mjs
 //
@@ -14,55 +14,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { cleanHits, hnUrl } from '../src/lib/hn.js';
 import { cutSnippet, HN_AGE, MAX_AGE, mixHeadlines, parseAnthropicNews, printsDay } from './headlines.mjs';
+import { decode, FEEDS, fetchText, parseFeed, stripTags, UA } from './web.mjs';
 
-const UA = { 'User-Agent': 'ai4you.site-daily-bot (+https://www.ai4you.site)' };
 const DATA_DIR = new URL('../src/data/auto/', import.meta.url);
-
-const FEEDS = [
-  { source: 'OpenAI', url: 'https://openai.com/news/rss.xml' },
-  { source: 'Google DeepMind', url: 'https://deepmind.google/blog/rss.xml' },
-  { source: 'Google AI', url: 'https://blog.google/technology/ai/rss/' },
-  { source: 'Hugging Face', url: 'https://huggingface.co/blog/feed.xml' },
-  { source: 'TechCrunch', url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
-  { source: 'Ars Technica', url: 'https://arstechnica.com/ai/feed/' },
-  { source: 'The Verge', url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
-  { source: 'MIT Technology Review', url: 'https://www.technologyreview.com/topic/artificial-intelligence/feed' },
-  { source: 'Simon Willison', url: 'https://simonwillison.net/atom/everything/', filter: /\b(AI|LLM|GPT|GPT-?5|Claude|Gemini|Codex|agent|model)\b/i },
-];
-
-async function fetchText(url, timeoutMs = 20_000) {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { headers: UA, signal: ctl.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.text();
-  } finally { clearTimeout(t); }
-}
-
-const decode = (s = '') => s
-  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-  .replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-const stripTags = (s = '') => decode(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-const tag = (block, name) => stripTags(block.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i'))?.[1] ?? '');
-const linkOf = (block) => {
-  const href = block.match(/<link[^>]*href="([^"]+)"/i)?.[1];
-  return href ? stripTags(href) : stripTags(block.match(/<link>([\s\S]*?)<\/link>/i)?.[1] ?? '');
-};
-
-/** Parse RSS 2.0 or Atom into common items. */
-function parseFeed(xml) {
-  const entries = [...xml.matchAll(/<(?:item|entry)[\s\S]*?<\/(?:item|entry)>/gi)].map((m) => m[0]);
-  return entries.map((e) => ({
-    title: tag(e, 'title'),
-    url: linkOf(e),
-    date: tag(e, 'pubDate') || tag(e, 'published') || tag(e, 'updated') || tag(e, 'date'),
-    snippet: cutSnippet(stripTags(tag(e, 'description') || tag(e, 'summary') || tag(e, 'content'))),
-  }));
-}
 
 const toIso = (d) => { const t = Date.parse(d); return Number.isNaN(t) ? null : new Date(t).toISOString(); };
 const idOf = (url) => createHash('sha1').update(url).digest('hex').slice(0, 12);
@@ -89,7 +43,7 @@ async function readFeed({ url, filter }) {
   const entries = parseFeed(await fetchText(url));
   if (!entries.length) throw new Error('no stories found');
   return entries
-    .map((entry) => ({ ...entry, date: toIso(entry.date) }))
+    .map(({ text, ...entry }) => ({ ...entry, date: toIso(entry.date) })) // the full text isn't ours to publish
     .filter((entry) => entry.title && entry.date && /^https?:/.test(entry.url) && (!filter || filter.test(entry.title)));
 }
 

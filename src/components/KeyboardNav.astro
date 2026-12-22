@@ -304,7 +304,7 @@
       const title = el.querySelector('h2, h3, h4, .today-title')?.textContent?.trim() || '';
       const link = linkOf(el)?.href || window.location.href;
       const summary = el.querySelector('p:not(.src-line)')?.textContent?.trim();
-      const source = el.querySelector('.src-line, .chip, .today-src')?.textContent?.replace(/source\s*·\s*/i, '').trim() || 'ai4you.site';
+      const source = el.querySelector('.src-line, .chip, .today-src')?.textContent?.replace(/source\s*[·:]\s*/i, '').trim() || 'ai4you.site';
 
       const markdown = [`**${title}**`, summary, `Source: [${source}](${link}) — via ai4you.site`]
         .filter(Boolean).map((line) => `> ${line}`).join('\n');

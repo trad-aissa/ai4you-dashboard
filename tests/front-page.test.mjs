@@ -25,6 +25,12 @@ test('newest headlines fill in when Hacker News is quiet', () => {
   assert.deepEqual(latest.map((i) => i.title), ['e', 'f']);
 });
 
+test('a brief leads, and its stories are not repeated under Latest', () => {
+  const [a, b, c, d] = ['a', 'b', 'c', 'd'].map((title) => s(title));
+  const { lead, latest } = frontPage([a, b, c, d, s('hn', { source: 'Hacker News', points: 900 })], { stories: [b, c, a] });
+  assert.deepEqual([lead, latest], [[b, c, a], [d]]);
+});
+
 test('no headlines at all is not a crash', () => assert.deepEqual(frontPage([]), { lead: [], latest: [] }));
 
 test('placeholder tools are skipped', () => {

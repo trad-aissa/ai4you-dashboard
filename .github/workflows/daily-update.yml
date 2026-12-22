@@ -1,4 +1,5 @@
 # AI headlines + tool changelogs every hour → test build → commit → Vercel redeploys.
+# Then, once a day, the brief: a second commit of its own, so that it can never hold up the news.
 name: daily-update
 
 on:
@@ -16,32 +17,50 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: master # the newest commit, also when this run waited for another one
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - name: Set up
+        run: |
+          npm ci
+          git config user.name "ai4you-daily-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Fetch headlines + changelogs
         run: node scripts/fetch-daily.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Look for changes
-        id: data
+      - name: Publish the news
         run: |
           git add src/data/auto
-          git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Test build
-        if: steps.data.outputs.changed == 'true'
-        run: |
-          npm ci
+          git diff --cached --quiet && exit 0
           npm run build
-      - name: Publish
-        if: steps.data.outputs.changed == 'true'
-        run: |
-          git config user.name "ai4you-daily-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(auto): headlines + changelogs"
           git pull --rebase
           git push
+      - name: Write the daily brief
+        id: brief
+        timeout-minutes: 10
+        run: node scripts/write-brief.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Publish the brief
+        if: ${{ always() && steps.brief.outcome != 'skipped' }} # after a failed or stopped try too, so that it counts
+        run: |
+          git add src/data/auto
+          git diff --cached --quiet && exit 0
+          built=yes
+          npm run build || built=no
+          if [ $built = no ]; then # leave the brief out, keep the try
+            git reset -q -- src/data/auto/briefs
+            git clean -fdq src/data/auto/briefs
+          fi
+          git commit -m "chore(auto): daily brief"
+          publish() { git pull --rebase && git push; }
+          publish || { sleep 10; publish; }
+          [ $built = yes ]

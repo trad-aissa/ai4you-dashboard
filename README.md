@@ -28,15 +28,37 @@ AI news website with a real link-management dashboard. Public site is static Ast
 
 - `src/config.js` — Supabase URL/key + admin email
 - `src/pages/index.astro` — front page; `src/lib/front-page.js` picks its stories
-- `.github/workflows/daily-update.yml` — hourly job: fetches headlines and changelogs, tests the build, publishes
-- `scripts/fetch-daily.mjs` — the job's sources; the headline rules are in `scripts/headlines.mjs` and `src/lib/hn.js`
-- `src/data/auto/` — what the job saves (not edited by hand)
+- `.github/workflows/daily-update.yml` — hourly job: fetches headlines and changelogs, tests the build, publishes; then the daily brief
+- `scripts/fetch-daily.mjs` — fetches the news; the feeds are in `scripts/web.mjs`, the headline rules in `scripts/headlines.mjs` and `src/lib/hn.js`
+- `scripts/write-brief.mjs` — writes the daily brief; its rules, prompts and checks are in `scripts/brief.mjs`
+- `src/data/auto/` — what the job saves (only briefs are ever edited by hand, see below)
 - `src/content/articles/` — deep dives, one Markdown file each
 - `src/data/news.js` — archive of the July and August 2026 briefs, shown on `/stories`
 - `src/lib/link-units.js` — placement renderer (inline/button/card/banner/box)
 - `src/lib/supabase.js` — client + queries; `src/lib/track.js` — click counts + newsletter signups
 - `src/pages/admin.astro` — the dashboard
 - `supabase/schema.sql` — tables + RLS policies + starter units
+
+## Daily brief
+
+Once a day, after 05:00 UTC, the hourly job has Claude write a brief from the labs' newest posts. It appears
+on the front page, on its own page (`/brief/2026-12-22`), on `/stories` and in the RSS feed. No person reads
+it first. Days with few posts have none. The job needs the GitHub secret `ANTHROPIC_API_KEY`
+(Settings → Secrets and variables → Actions).
+
+Each brief is one file, `src/data/auto/briefs/2026-12-22.json`, and GitHub's website can edit it:
+
+- **Hide it:** add the line `"hidden": true,` under the first `{`.
+- **Correct it:** change the text and add the line `"correction": "what changed",` under the first `{`. The brief's page shows it.
+- **Don't delete the file of the current day.** The job would write a new brief.
+
+If a file has a slip, such as a missing comma, that brief disappears until it is repaired. The rest of the site
+is not affected, and the build log says what is wrong.
+
+- **Stop all briefs:** delete the secret. The headlines keep coming.
+- **See the cost:** `src/data/auto/brief-log.json` lists every try with its result and price (`usd`).
+- **No briefs and `error: 400 invalid_request_error` in that log:** the Claude account is most likely out of credit, or
+  has reached the monthly limit you set.
 
 ## How placements work
 

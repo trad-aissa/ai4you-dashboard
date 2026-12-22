@@ -3,6 +3,7 @@
 
 ## Primary Sections
 - [Latest Briefings](https://www.ai4you.site/): AI news and our own deep dives.
+- [Daily AI Brief](https://www.ai4you.site/stories): On most days, 3 to 5 stories chosen and written by AI (Claude) from the linked sources.
 - [AI Headlines](https://www.ai4you.site/news): Headlines gathered automatically from Anthropic, Ars Technica, Google AI, Google DeepMind, Hacker News, Hugging Face, MIT Technology Review, OpenAI, Simon Willison, TechCrunch and The Verge, each linked to the original story.
 - [Tool Shelf](https://www.ai4you.site/tools): Curated AI software tools with transparent commission rates and verified terms.
 - [Model Scorecard & Deep Dives](https://www.ai4you.site/news/august-2026-model-scorecard): In-depth benchmark and architectural breakdowns across frontier models.

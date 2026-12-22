@@ -30,6 +30,7 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
     "@astrojs/check": "^0.9.10",
     "@axe-core/playwright": "^4.13.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
