@@ -4,7 +4,7 @@ import { HF_COMMENTS, pageText, parseFeed } from '../scripts/web.mjs';
 
 test('a page gives its main text, without menus, scripts and markup', () => {
   const html = `<nav>Menu</nav><main><!-- it's --><header>Share</header><h1>GPT&#8209;6.3</h1><script>var a = "<p>no</p>"</script>
-    <div class="[&>a]:hidden">Faster &amp; cheaper<span> (opens in a new window)</span>: 1,353&nbsp;tokens</div></main><footer>Legal</footer>`;
+    <div class="[&>a]:hidden">Fast&#8203;er &amp; cheaper<span> (opens in a new window)</span>: 1,353&nbsp;tokens</div></main><footer>Legal</footer>`;
   assert.equal(pageText(html), 'GPT‑6.3 Faster & cheaper : 1,353 tokens');
   assert.equal(pageText('<p>no main element</p>'), '');
 });

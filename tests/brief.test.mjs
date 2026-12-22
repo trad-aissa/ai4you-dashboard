@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { briefIsDue, pickCandidates, recentPosts, storyProblem } from '../scripts/brief.mjs';
+import { briefIsDue, pickCandidates, recentPosts, storyProblem, writeBrief } from '../scripts/brief.mjs';
 
 const at = (time) => Date.parse(`2026-12-22T${time}Z`);
 const NOW = at('05:17:00');
@@ -40,3 +40,102 @@ for (const [name, change, problem] of [
   ['a long reason', { why: 'word '.repeat(31) }, /30 words/],
   ['an empty field', { why: ' ' }, /empty/],
 ]) test(name, () => { const got = storyProblem({ ...good, ...change }, source); problem ? assert.match(got, problem) : assert.equal(got, null); });
+
+const reply = (answer, more = {}) => ({ model: 'claude-opus-5-6', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(answer) }],
+  usage: { input_tokens: 10_000, output_tokens: 1_000, iterations: null }, ...more }); // costs $0.06
+const claude = (...replies) => {
+  const requests = [];
+  const finalMessage = async () => { const next = replies.shift(); if (next instanceof Error) throw next; return next; };
+  return { requests, beta: { messages: { stream: (request, { signal }) => { requests.push({ ...request, signal }); return { finalMessage }; } } } };
+};
+const draft = (...numbers) => reply({ stories: numbers.map((post) => ({ post, title: `Title ${'abcdefgh'[post - 1]}`, summary: 'OpenAI says so.', why: 'It helps.' })) });
+const verdicts = (...list) => reply({ checks: list.map(([post, verdict]) => ({ post, verdict, reason: verdict === 'ok' ? '' : 'Not in the post.' })) });
+const posts = Array.from({ length: 8 }, () => post('OpenAI'));
+const { signal } = new AbortController();
+const run = async (...replies) => { const client = claude(...replies); return { ...await writeBrief({ posts, covered: ['Old news'], now: NOW, client, signal }), requests: client.requests }; };
+
+const ok = (...numbers) => numbers.map((number) => [number, 'ok']);
+const urls = ({ brief }) => brief.stories.map((story) => story.url);
+
+test('links, sources and dates are ours', async () => {
+  const { brief, attempt } = await run(draft(2, 1, 3), verdicts(...ok(1, 2, 3)));
+  const { url, source, date } = posts[1];
+  assert.deepEqual(brief.stories[0], { title: 'Title b', summary: 'OpenAI says so.', why: 'It helps.', source, url, date });
+  assert.deepEqual([brief.day, brief.written, brief.stories.length], ['2026-12-22', '2026-12-22T05:17:00.000Z', 3]);
+  assert.deepEqual(attempt, { day: '2026-12-22', at: '2026-12-22T05:17:00.000Z', result: 'written', stories: 3, dropped: [], model: 'claude-opus-5-6', read: 20_000, written: 2_000, usd: 0.12 });
+});
+
+test('what is sent', async () => {
+  const { requests } = await run(draft(2, 1, 3), verdicts(...ok(1, 2, 3)));
+  const isStrict = (part) => {
+    if (part.type === 'object') assert.deepEqual([part.additionalProperties, part.required], [false, Object.keys(part.properties)]);
+    for (const inner of Object.values(part)) if (inner && typeof inner === 'object') isStrict(inner);
+  };
+  assert.equal(requests.length, 2);
+  for (const { system, messages, output_config: { effort, format }, signal: limit, ...rest } of requests) {
+    // Nothing else is sent, so no tools and no thinking.
+    assert.deepEqual(rest, { model: 'claude-opus-5-6', max_tokens: 16_000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
+    assert.deepEqual([effort, format.type, limit], ['medium', 'json_schema', signal]);
+    isStrict(format.schema);
+  }
+  const [writer, checker] = requests.map((request) => JSON.parse(request.messages[0].content));
+  assert.deepEqual([writer.already_covered, writer.posts.map((p) => p.text)], [['Old news'], posts.map((p) => p.text)]);
+  assert.deepEqual(checker.map((item) => [item.post, item.source_title, item.source_text, item.title]),
+    [[2, posts[1].title, posts[1].text, 'Title b'], [1, posts[0].title, posts[0].text, 'Title a'], [3, posts[2].title, posts[2].text, 'Title c']]);
+});
+
+test('a story without an ok is dropped, and 2 stories are no brief', async () => {
+  const { brief, attempt } = await run(draft(1, 2, 3, 4), verdicts(...ok(1, 2), [3, 'unsupported']));
+  assert.deepEqual([brief, attempt.result, attempt.stories], [null, 'too few stories', 0]);
+  assert.deepEqual(attempt.dropped, [{ url: posts[2].url, reason: 'Not in the post.' }, { url: posts[3].url, reason: 'not checked' }]);
+});
+
+test('with fewer than 3 usable stories, no second call is paid for', async () => {
+  const { attempt, requests } = await run(draft(1, 2));
+  assert.deepEqual([attempt.result, attempt.usd, requests.length], ['too few stories', 0.06, 1]);
+});
+
+test('a story that our checks drop is not sent to the second call', async () => {
+  const four = draft(1, 2, 3, 4);
+  four.content[1].text = four.content[1].text.replace('Title d', 'Title 99');
+  const result = await run(four, verdicts(...ok(1, 2, 3)));
+  assert.deepEqual(urls(result), posts.slice(0, 3).map((p) => p.url));
+  assert.deepEqual(JSON.parse(result.requests[1].messages[0].content).map((item) => item.post), [1, 2, 3]);
+  assert.match(result.attempt.dropped[0].reason, /number.*99/);
+});
+
+test('the same post twice, a post that does not exist and too many stories', async () => {
+  const result = await run(draft(1, 1, 99, 2, 3, 4, 5, 6), verdicts(...ok(1, 2, 3, 4, 5, 6)));
+  assert.deepEqual(urls(result), posts.slice(0, 5).map((p) => p.url));
+});
+
+test('one bad verdict outweighs an ok for the same story', async () => {
+  const result = await run(draft(1, 2, 3, 4), verdicts(...ok(1, 2, 3, 4), [4, 'unsupported']));
+  assert.deepEqual(urls(result), posts.slice(0, 3).map((p) => p.url));
+});
+
+for (const stop_reason of ['refusal', 'max_tokens', 'schema_enforcement_failed']) test(`nothing is published after ${stop_reason}`, async () => {
+  const first = await run({ ...draft(1, 2, 3), stop_reason });
+  assert.deepEqual([first.brief, first.attempt.result, first.attempt.usd, first.requests.length], [null, stop_reason, 0.06, 1]);
+  const second = await run(draft(1, 2, 3), { ...verdicts(...ok(1, 2, 3)), stop_reason });
+  assert.deepEqual([second.brief, second.attempt.result, second.attempt.usd], [null, stop_reason, 0.12]);
+});
+
+test('an error costs the brief, and the public log never shows the API\'s own message', async () => {
+  for (const [more, result] of [
+    [{ status: 529, type: 'overloaded_error' }, 'error: 529 overloaded_error'],
+    [{ status: undefined, type: null, name: 'APIUserAbortError' }, 'error: APIUserAbortError'],
+    [{}, 'error: Failed for organization 1234'],
+  ]) {
+    const { brief, attempt } = await run(draft(1, 2, 3), Object.assign(new Error('Failed for organization 1234'), more));
+    assert.deepEqual([brief, attempt.result, attempt.usd], [null, result, 0.06]);
+  }
+});
+
+test('an answer from a fallback model costs both attempts', async () => {
+  const written = draft(1, 2, 3);
+  written.usage.iterations = [{ type: 'message', model: 'claude-opus-5-6', input_tokens: 10_000, output_tokens: 0 },
+    { type: 'fallback_message', model: 'claude-opus-4-8', input_tokens: 10_000, output_tokens: 1_000 }];
+  const { attempt } = await run(written, new Error('stop'));
+  assert.deepEqual([attempt.usd, attempt.read, attempt.written], [0.115, 20_000, 1_000]);
+});
