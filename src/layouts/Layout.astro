@@ -172,7 +172,7 @@ const section = here.startsWith('/learn/') ? '/learn' : here.startsWith('/news/'
       if (!reduced && 'IntersectionObserver' in window) {
         // What is already on screen stays put; only what is below fades in.
         const targets = [...document.querySelectorAll(
-          '.feed-card, .dir-card, .today-item, .side-story, .fi-item, .cl-release, .cs-card, .rs-card, .news-item, .tool-cards .lu, .prose > section, .lr-progress'
+          '.feed-card, .dir-card, .today-item, .side-story, .fi-item, .cl-release, .cs-card, .rs-card, .news-item, .prose > section, .lr-progress'
         )].filter((el) => el.getBoundingClientRect().top > innerHeight);
         targets.forEach((el) => el.classList.add('a4u-reveal'));
         const io = new IntersectionObserver((entries) => {

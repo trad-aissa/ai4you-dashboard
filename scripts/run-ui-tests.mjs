@@ -140,6 +140,88 @@ async function checkLink(url, internal) {
   };
 }
 
+async function withPage(options, run) {
+  const context = await browser.newContext(options);
+  context.setDefaultTimeout(5_000);
+  try { return await run(await context.newPage()); } finally { await context.close(); }
+}
+
+/** What only the front page promises: news on the first screen, true times, working shortcuts. */
+async function checkFrontPage(expect) {
+  const home = `${BASE}/`;
+  const headlines = '.front-latest .today-item';
+  const onScreen = (page, selector) => page.locator(selector)
+    .evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().bottom <= innerHeight).length);
+
+  // Without JavaScript every line is complete as printed.
+  const firstDate = await withPage({ javaScriptEnabled: false }, async (page) => {
+    await page.goto(home);
+    const lines = (await page.locator('.lead-story .src-line, .side-story .src-line').allTextContents()).map((line) => line.replace(/\s+/g, ' ').trim());
+    expect(lines.length === 5, `${lines.length} lead stories instead of 5`);
+    for (const line of lines) {
+      expect(/^\S+\.\S+ · [\d,]+ points · [\d,]+ comments?$/.test(line) || /^.+ · [A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/.test(line), `odd line under a lead story: "${line}"`);
+    }
+    const time = page.locator(`${headlines} time`).first();
+    const text = await time.textContent();
+    expect(/^[A-Z][a-z]{2} \d{1,2}, \d\d:\d\d UTC$/.test(text), `without JavaScript a headline's time reads "${text}"`);
+    return time.getAttribute('datetime');
+  });
+
+  await Promise.all([
+    withPage({ viewport: { width: 1440, height: 900 } }, async (page) => {
+      await page.goto(home, { waitUntil: 'load' });
+      for (const selector of ['.lead-story', headlines]) {
+        const opacity = await page.locator(selector).first().evaluate((el) => getComputedStyle(el).opacity);
+        expect(opacity === '1', `${selector} fades in (opacity ${opacity} on load)`);
+      }
+      expect(await onScreen(page, '.lead-story') === 1, 'desktop: the lead story does not fit the first screen');
+      const count = await onScreen(page, headlines);
+      expect(count >= 5, `desktop: ${count} headlines on the first screen, fewer than 5`);
+
+      await page.evaluate(() => {
+        window.open = (url) => { window.openedByKey = url; return null; };
+        navigator.clipboard.writeText = async (text) => { window.copiedByKey = text; };
+      });
+      await page.keyboard.press('j');
+      await page.keyboard.press('c');
+      const [copied, story] = await page.evaluate(() => {
+        const [title, line] = ['h2 a', '.src-line'].map((selector) => document.querySelector(`.lead-story ${selector}`));
+        return [window.copiedByKey, `> **${title.textContent.trim()}**\n> Source: [${line.textContent.trim()}](${title.href}) — via ai4you.site`];
+      });
+      expect(copied === story, `c on the lead story copies ${JSON.stringify(copied)}`);
+      for (let i = 0; i < 20 && !(await page.locator('.today-item.a4u-focused').count()); i++) await page.keyboard.press('j');
+      await page.keyboard.press('Enter');
+      const [opened, wanted] = await page.evaluate(() => [window.openedByKey, document.querySelector('.today-item.a4u-focused')?.href]);
+      expect(wanted && opened === wanted, `Enter on a headline opens ${opened} instead of ${wanted}`);
+    }),
+    withPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async (page) => {
+      await page.goto(home, { waitUntil: 'networkidle' });
+      expect(await onScreen(page, '.lead-story') === 1, 'phone: the lead story does not fit the first screen');
+      // 200 characters is the longest title the news job saves.
+      await page.locator('.lead-story h2 a').evaluate((a) => { a.textContent = 'A very long headline that goes on '.repeat(6).slice(0, 200); });
+      expect(await onScreen(page, '.lead-story') === 1, 'phone: a 200-character title pushes the lead story off the first screen');
+      await page.locator('.lead-story h2 a, .side-story h3 a, .today-title').evaluateAll((els) => { for (const el of els) el.textContent = 'W'.repeat(120); });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow <= 1, `phone: a very long word makes the page ${overflow}px too wide`);
+    }),
+    withPage({}, async (page) => {
+      await page.clock.setFixedTime(Date.parse(firstDate) + 12 * 60_000);
+      await page.goto(home, { waitUntil: 'networkidle' });
+      const text = await page.locator(`${headlines} time`).first().textContent();
+      expect(text === '12 min ago', `12 minutes after a story, its time reads "${text}"`);
+    }),
+  ]);
+}
+
+/** The story shortcuts use the arrow keys; a page without stories must still scroll with them. */
+async function checkArrowKeys(expect) {
+  await withPage({ reducedMotion: 'reduce' }, async (page) => {
+    await page.goto(`${BASE}/about`, { waitUntil: 'load' });
+    await page.keyboard.press('ArrowDown');
+    await page.waitForFunction(() => scrollY > 0, null, { timeout: 2_000 }).catch(() => expect(false, 'the Down arrow does not scroll /about'));
+  });
+}
+
 const local = process.env.BASE ? null : await serveDist();
 const BASE = (process.env.BASE ?? local.url).replace(/\/$/, '');
 const baseOrigin = new URL(BASE).origin;
@@ -235,6 +317,13 @@ try {
     } finally {
       await context.close();
     }
+  }));
+
+  await Promise.all([['front page', checkFrontPage], ['arrow keys', checkArrowKeys]].map(async ([label, check]) => {
+    const errors = [];
+    await check((ok, message) => { if (!ok) errors.push(message); }).catch((error) => errors.push(error.message.split('\n')[0]));
+    if (errors.length) failures.push({ label, errors });
+    console.log([`${errors.length ? 'FAIL' : 'ok  '} ${label}`, ...errors].join('\n     '));
   }));
 
   const internalLinks = [...discoveredLinks].filter((url) => new URL(url).origin === baseOrigin).sort();

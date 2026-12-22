@@ -25,7 +25,7 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
       <input id={`${id}-email`} name="email" type="email" placeholder="you@work.com" autocomplete="email" required />
       <button class="btn btn--primary" type="submit">Get the brief</button>
     </form>
-    {sources && <div style="margin-top:18px;display:flex;justify-content:center;"><PreferredSources /></div>}
+    {sources && <div class="newsletter-sources"><PreferredSources /></div>}
     <p class="form-msg" role="status" aria-live="polite"></p>
   </div>
 </section>

@@ -211,15 +211,6 @@ var A4U_NEWS = {
       source_name: "xAI",
       url: "https://x.ai/news/grok-4-5"
     }
-  ],
-  briefs: [
-    { text: "Google gives publishers a new way to fight AI-driven traffic losses", source: "TechCrunch", date: "2026-08-20", url: "https://techcrunch.com/2026/08/20/google-gives-publishers-a-new-way-to-fight-ai-driven-traffic-losses/" },
-    { text: "OpenAI CFO tells staff the company \u201cwill be a public company in 2027\u201d", source: "CNBC", date: "2026-08-19", url: "https://www.cnbc.com/2026/08/19/open-ai-ipo-timing-2027-friar.html" },
-    { text: "Grok 4.6 lands on Amazon Bedrock and GitHub Copilot", source: "xAI", date: "2026-08-19", url: "https://x.ai/news" },
-    { text: "Alibaba ships laptop-ready Qwen model plus open weights for its flagship", source: "CNBC", date: "2026-08-17", url: "https://www.cnbc.com/2026/08/17/alibaba-meta-qwen-open-weight-ai-laptop-models.html" },
-    { text: "Anthropic's page says Sonnet 5's $2/$10 intro pricing is now permanent", source: "Anthropic", date: "2026-08-01", url: "https://www.anthropic.com/news/claude-sonnet-5" },
-    { text: "52% of Americans say they are more concerned than excited about AI — up from 37%", source: "TechCrunch", date: "2026-08-19", url: "https://techcrunch.com/2026/08/19/ai-was-supposed-to-win-people-over-by-now-it-hasnt/" },
-    { text: "TechCrunch Disrupt 2026 goes all-in on AI, adds a Physical AI robotics stage", source: "TechCrunch", date: "2026-08-26", url: "https://techcrunch.com/2026/08/26/the-3-reasons-this-years-ai-centric-techcrunch-disrupt-is-a-must-for-founders/" }
   ]
 };
 
