@@ -1,10 +1,10 @@
 // Rules for the hourly job. No network and no files here, so tests can run them.
 const HOUR = 3_600_000;
 const MAX_HEADLINES = 80;
-const MAX_AGE = 14 * 24 * HOUR;
+export const MAX_AGE = 14 * 24 * HOUR;
 const MIN_PER_SOURCE = 5;
 const HN = 'Hacker News';
-const HN_AGE = 48 * HOUR;
+export const HN_AGE = 48 * HOUR;
 const HN_MAX = 10;
 
 /** Shorten to at most `max` characters, ending at a whole word. */
@@ -24,17 +24,13 @@ function storyKey(address) {
 export function mixHeadlines(fresh, saved, now) {
   const age = (story) => now - Date.parse(story.date);
 
-  const byKey = new Map();
-  for (const story of [...fresh, ...saved]) {
-    if (!URL.canParse(story.url) || !(age(story) >= 0 && age(story) <= MAX_AGE)) continue;
-    const key = storyKey(story.url);
-    const first = byKey.get(key);
-    if (!first) byKey.set(key, { ...story });
-    else if (first.points == null && story.points != null) Object.assign(first, { points: story.points, comments: story.comments });
-  }
-
-  const stories = [...byKey.values()].sort((a, b) => b.date.localeCompare(a.date));
-  for (const story of stories) if (age(story) > HN_AGE) { delete story.points; delete story.comments; }
+  const usable = [...fresh, ...saved].filter((s) => URL.canParse(s.url) && age(s) >= 0 && age(s) <= MAX_AGE);
+  const stories = [...Map.groupBy(usable, (s) => storyKey(s.url)).values()].map((same) => {
+    // The publisher's own entry wins over Hacker News, the newest points win over saved ones.
+    const { points, comments, ...story } = same.find((s) => s.source !== HN) ?? same[0];
+    const discussed = age(story) <= HN_AGE && same.find((s) => s.points != null);
+    return discussed ? { ...story, points: discussed.points, comments: discussed.comments } : story;
+  }).sort((a, b) => b.date.localeCompare(a.date));
 
   const discussed = stories.filter((s) => s.source === HN && age(s) <= HN_AGE)
     .sort((a, b) => (b.points ?? 0) - (a.points ?? 0)).slice(0, HN_MAX);

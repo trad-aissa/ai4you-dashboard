@@ -38,6 +38,12 @@ test('a story in a feed and on Hacker News shows once, with its points', () => {
   assert.deepEqual([mix[0].source, mix[0].points, mix[0].comments], ['OpenAI', 527, 390]);
 });
 
+test('a saved story keeps its publisher and gets fresh points', () => {
+  const url = 'https://www.anthropic.com/claude-opus-5-6';
+  const mix = mixHeadlines([item('Hacker News', 1, { url, points: 900, comments: 80 })], [item('Anthropic', 3, { url, points: 500, comments: 40 })], NOW);
+  assert.deepEqual(mix.map((i) => [i.source, i.points, i.comments]), [['Anthropic', 900, 80]]);
+});
+
 test('points expire after 48 hours', () => {
   assert.equal(mixHeadlines([], [item('OpenAI', 50, { points: 900 })], NOW)[0].points, undefined);
 });

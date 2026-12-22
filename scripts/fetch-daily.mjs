@@ -1,33 +1,34 @@
 // ============================================================
-// ai4you.site — daily news + changelogs fetcher (no deps, Node 22+)
-// Runs locally or in GitHub Actions (see .github/workflows/daily-update.yml).
+// ai4you.site — news + changelogs fetcher (no deps, Node 22+)
+// GitHub runs it every hour (see .github/workflows/daily-update.yml).
+// Which headlines are kept is decided in headlines.mjs and src/lib/hn.js.
 //
 //   node scripts/fetch-daily.mjs
 //
 // Writes:
-//   src/data/auto/headlines.json   — merged, deduped, newest-first (cap 80)
+//   src/data/auto/headlines.json   — merged, deduped, newest-first (80 at most)
 //   src/data/auto/changelogs.json  — Claude Code + Codex releases
 // Every feed failing is non-fatal: previous data is kept and merged.
 // ============================================================
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { cleanHits, hnUrl } from '../src/lib/hn.js';
+import { cutSnippet, HN_AGE, MAX_AGE, mixHeadlines, parseAnthropicNews } from './headlines.mjs';
 
 const UA = { 'User-Agent': 'ai4you.site-daily-bot (+https://www.ai4you.site)' };
 const DATA_DIR = new URL('../src/data/auto/', import.meta.url);
-const MAX_HEADLINES = 80;
-const MAX_AGE_DAYS = 14;
 
 const FEEDS = [
   { source: 'OpenAI', url: 'https://openai.com/news/rss.xml' },
   { source: 'Google DeepMind', url: 'https://deepmind.google/blog/rss.xml' },
+  { source: 'Google AI', url: 'https://blog.google/technology/ai/rss/' },
+  { source: 'Hugging Face', url: 'https://huggingface.co/blog/feed.xml' },
   { source: 'TechCrunch', url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
-  { source: 'VentureBeat', url: 'https://venturebeat.com/category/ai/feed/' },
   { source: 'Ars Technica', url: 'https://arstechnica.com/ai/feed/' },
   { source: 'The Verge', url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
+  { source: 'MIT Technology Review', url: 'https://www.technologyreview.com/topic/artificial-intelligence/feed' },
   { source: 'Simon Willison', url: 'https://simonwillison.net/atom/everything/', filter: /\b(AI|LLM|GPT|GPT-?5|Claude|Gemini|Codex|agent|model)\b/i },
 ];
-
-const HN_URL = 'https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=30&numericFilters=points%3E50';
 
 async function fetchText(url, timeoutMs = 20_000) {
   const ctl = new AbortController();
@@ -59,7 +60,7 @@ function parseFeed(xml) {
     title: tag(e, 'title'),
     url: linkOf(e),
     date: tag(e, 'pubDate') || tag(e, 'published') || tag(e, 'updated') || tag(e, 'date'),
-    snippet: stripTags(tag(e, 'description') || tag(e, 'summary') || tag(e, 'content')).slice(0, 220),
+    snippet: cutSnippet(stripTags(tag(e, 'description') || tag(e, 'summary') || tag(e, 'content'))),
   }));
 }
 
@@ -81,42 +82,62 @@ async function readJson(file, fallback) {
 }
 
 // ---------- headlines ----------
-async function fetchHeadlines() {
-  const since = Date.now() - MAX_AGE_DAYS * 24 * 3600 * 1000;
-  const out = [];
+const metaOf = (html, name) =>
+  stripTags(html.match(new RegExp(`<meta[^>]*\\b(?:property|name)="${name}"[^>]*>`, 'i'))?.[0].match(/\bcontent="([^"]*)"/i)?.[1] ?? '');
 
-  for (const feed of FEEDS) {
+async function readFeed({ url, filter }) {
+  const entries = parseFeed(await fetchText(url));
+  if (!entries.length) throw new Error('no stories found');
+  return entries
+    .map((entry) => ({ ...entry, date: toIso(entry.date) }))
+    .filter((entry) => entry.title && entry.date && /^https?:/.test(entry.url) && (!filter || filter.test(entry.title)));
+}
+
+/** Posts from Anthropic's news page that aren't saved yet. The page gives a day but no time. */
+async function readAnthropic(saved, now) {
+  const posts = parseAnthropicNews(await fetchText('https://www.anthropic.com/news'));
+  if (!posts.length) throw new Error('no posts found');
+  const known = new Set(saved.filter((story) => story.source === 'Anthropic').map((story) => story.url));
+  const fresh = [];
+  for (const { path, day } of posts) {
+    const url = `https://www.anthropic.com${path}`;
+    const endOfDay = Date.parse(`${day}T23:59:59Z`);
+    if (known.has(url) || now - endOfDay > MAX_AGE) continue;
     try {
-      for (const it of parseFeed(await fetchText(feed.url))) {
-        if (!it.title || !/^https?:/.test(it.url)) continue;
-        if (feed.filter && !feed.filter.test(it.title)) continue;
-        const date = toIso(it.date);
-        if (!date || Date.parse(date) < since) continue;
-        out.push({ id: idOf(it.url), title: it.title.slice(0, 200), url: it.url, source: feed.source, date, snippet: it.snippet });
+      const html = await fetchText(url);
+      const title = metaOf(html, 'og:title');
+      if (!title) throw new Error('no title');
+      fresh.push({ title, url, date: new Date(Math.min(endOfDay, now)).toISOString(), snippet: cutSnippet(metaOf(html, 'og:description')) });
+    } catch (e) { console.warn(`feed FAILED: Anthropic ${path} (${e.message})`); }
+  }
+  return fresh;
+}
+
+async function readHackerNews(now) {
+  return cleanHits(JSON.parse(await fetchText(hnUrl({ since: now - HN_AGE }))).hits);
+}
+
+async function fetchHeadlines() {
+  const now = Date.now();
+  const saved = (await readJson('headlines.json', {})).items ?? [];
+  const sources = [
+    ...FEEDS.map((feed) => [feed.source, () => readFeed(feed)]),
+    ['Anthropic', () => readAnthropic(saved, now)],
+    ['Hacker News', () => readHackerNews(now)],
+  ];
+
+  const fresh = [];
+  for (const [source, read] of sources) {
+    try {
+      for (const { title, url, date, snippet = '', ...points } of await read()) {
+        fresh.push({ id: idOf(url), title: title.slice(0, 200), url, source, date, snippet, ...points });
       }
-      console.log(`feed ok: ${feed.source}`);
-    } catch (e) { console.warn(`feed FAILED: ${feed.source} (${e.message})`); }
+      console.log(`feed ok: ${source}`);
+    } catch (e) { console.warn(`feed FAILED: ${source} (${e.message})`); }
   }
 
-  try {
-    const hits = JSON.parse(await fetchText(HN_URL)).hits ?? [];
-    for (const h of hits) {
-      const url = h.url || `https://news.ycombinator.com/item?id=${h.objectID}`;
-      const date = toIso(h.created_at);
-      if (!date || Date.parse(date) < since) continue;
-      out.push({ id: idOf(url), title: (h.title ?? '').slice(0, 200), url, source: 'Hacker News', date, snippet: `${h.points ?? 0} points · ${h.num_comments ?? 0} comments on HN` });
-    }
-    console.log('feed ok: Hacker News');
-  } catch (e) { console.warn(`feed FAILED: Hacker News (${e.message})`); }
-
-  const prev = await readJson('headlines.json', { items: [] });
-  const seen = new Set();
-  const merged = [...out, ...(prev.items ?? [])]
-    .filter((it) => (seen.has(it.url) ? false : (seen.add(it.url), true)))
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, MAX_HEADLINES);
-
-  return { updated: new Date().toISOString(), count: merged.length, items: merged };
+  const items = mixHeadlines(fresh, saved, now);
+  return { updated: new Date(now).toISOString(), count: items.length, items };
 }
 
 // ---------- changelogs ----------
