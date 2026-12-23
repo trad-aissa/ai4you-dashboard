@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-23T02:22:43.558Z",
+  "updated": "2026-12-23T10:02:13.851Z",
   "claude-code": [
+    {
+      "version": "2.1.357",
+      "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "bullets": [
+        "Bug fixes and reliability improvements"
+      ]
+    },
     {
       "version": "2.1.356",
       "date": null,
@@ -772,43 +780,6 @@
         "Fixed Stop not ending a request in Claude Desktop sessions on Bedrock while it waits on a hung AWS credential_process or sign-in call",
         "Fixed Claude sometimes failing to send you a file on its first try on Opus 4.8 and Opus 5"
       ]
-    },
-    {
-      "version": "2.1.328",
-      "date": null,
-      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
-      "bullets": [
-        "Added auto mode for Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude apps gateway; interactive sessions with no permission mode start in it",
-        "Added <code>&quot;onFailure&quot;: &quot;block&quot;</code> for <code>mcp_tool</code> hooks, as for command and HTTP hooks: a hook whose call fails blocks the action",
-        "Added a warning when a message from a session that skips permission prompts may be held and dropped by a cloud session",
-        "Added a notice in <code>/status</code> and <code>claude doctor</code> when an OpenTelemetry exporter has no endpoint and its data would likely be lost",
-        "Added <code>CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME</code>, which lets a host stop <code>claude -p --resume</code> and <code>--continue</code> from running a tool call that a hook deferred",
-        "Added support for apps that embed Claude Code to switch on the policy plugin's <code>allowManagedModsOnly</code> option; an admin's managed settings still win",
-        "Added a startup warning to the Claude apps gateway when a policy's <code>maxEffortLevel</code> is not a valid effort level",
-        "Self-hosted runner: Added <code>--repository-folder</code> to name the folder that sessions use for a repository at <code>--capacity 1</code>, in place of its path under the base folder, which can't be a symbolic link",
-        "Self-hosted runner: Added a start-up warning when the host's settings.json sets a default permission mode that sessions ignore",
-        "Self-hosted runner: Added <code>--hook-label</code> to <code>claude self-hosted-runner orchestrator</code>, to hand chosen session labels to the <code>spawn-runner</code> hook",
-        "Self-hosted runner: Added <code>--metadata key=value</code> to <code>claude --environment</code>, to label a session for the <code>spawn-runner</code> hook",
-        "Self-hosted runner: Added <code>claude_code_self_hosted_orchestrator_session_queue_wait_by_reason_seconds</code> to the orchestrator's <code>/metrics</code>, so a re-opened session's wait can be told from a new one's",
-        "Self-hosted runner: Added an orchestrator metric, <code>claude_code_self_hosted_orchestrator_sessions_given_up_total</code>, that counts by cause how often Anthropic gave up starting a runner for a session",
-        "Fixed Bash commands in zsh stopping with a &quot;not found&quot; error at a word that starts with <code>=</code>, such as <code>echo ====</code> or <code>[ a == b ]</code>; <code>=cmd</code> no longer expands to a command's path",
-        "Fixed automatic compaction reusing the session's earlier system prompt instead of rebuilding it the way <code>/compact</code> does",
-        "Fixed markdown rendering freezing on some very long or malformed input",
-        "Fixed rare screen freezes",
-        "Fixed Esc often being lost at a permission prompt or question when you typed straight after it; in terminals that send Alt as Esc and a key, an unused Alt or Option key now declines there",
-        "Fixed a paste or a terminal's reply being typed into the prompt when a slow connection cut it in two",
-        "Fixed saving a scheduled task erasing the project's other saved tasks when the scheduled tasks file can't be read, on third-party providers or with telemetry or feature flags turned off",
-        "Fixed a scheduled task with a typo in the project's scheduled tasks file being deleted the next time that file was saved",
-        "Fixed a case where a resumed cloud session could lose its compaction summary or recent messages when a message was saved late",
-        "Fixed the token counts on the spinner and for subagents counting a retried reply twice, missing replies that were not streamed, and standing still while Claude thinks",
-        "Fixed the error shown when usage credits run out mid-response, which named a rate limit",
-        "Fixed auto mode failing every turn outside Claude Desktop with <code>CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS</code> set behind a gateway rejecting betas, on Bedrock, Agent Platform, Foundry or Claude apps gateway",
-        "Fixed <code>CLAUDE_STREAM_IDLE_TIMEOUT_MS</code> not lengthening the 5-minute connection limit on gateways, custom base URLs and cloud providers",
-        "Fixed some Claude Desktop sessions on third-party providers, other than scheduled tasks, ending for good with &quot;Prompt is too long&quot; after large tool results; the largest are now left out",
-        "Fixed MCP tools whose input schema starts with <code>anyOf</code>, <code>oneOf</code> or <code>allOf</code> going missing on third-party providers or with telemetry or feature flags turned off",
-        "Fixed an MCP tool with an invalid input schema failing requests on third-party providers or with telemetry or feature flags turned off; the tool is now left out and Claude is told why",
-        "Fixed effort being turned off for a subagent's model for the session if Bedrock, Google Cloud's Agent Platform or Foundry refused its progress summary's effort setting (regression in 2.1.327)"
-      ]
     }
   ],
   "codex": [
@@ -834,6 +805,42 @@
         "Documented how app-server clients receive progress updates for long-running MCP tasks.",
         "Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. (#68969, #68970)",
         "Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. (#68619, #68620)"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.7",
+      "title": "0.181.0-alpha.7",
+      "date": "2026-12-23T09:14:45.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.7",
+      "bullets": [
+        "0.181.0-alpha.7"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.6",
+      "title": "0.181.0-alpha.6",
+      "date": "2026-12-23T06:26:44.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
+      "bullets": [
+        "0.181.0-alpha.6"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.5",
+      "title": "0.181.0-alpha.5",
+      "date": "2026-12-23T04:45:28.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.5",
+      "bullets": [
+        "0.181.0-alpha.5"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.4",
+      "title": "0.181.0-alpha.4",
+      "date": "2026-12-23T03:08:10.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.4",
+      "bullets": [
+        "0.181.0-alpha.4"
       ]
     },
     {
@@ -951,42 +958,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.21",
       "bullets": [
         "0.180.0-alpha.21"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.20",
-      "title": "0.180.0-alpha.20",
-      "date": "2026-12-22T01:27:43.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20",
-      "bullets": [
-        "0.180.0-alpha.20"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.19",
-      "title": "0.180.0-alpha.19",
-      "date": "2026-12-21T20:57:22.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.19",
-      "bullets": [
-        "0.180.0-alpha.19"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.18",
-      "title": "0.180.0-alpha.18",
-      "date": "2026-12-21T18:02:07.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
-      "bullets": [
-        "0.180.0-alpha.18"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.16",
-      "title": "0.180.0-alpha.16",
-      "date": "2026-12-21T10:23:41.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16",
-      "bullets": [
-        "0.180.0-alpha.16"
       ]
     }
   ],
@@ -1321,6 +1292,14 @@
   ],
   "openai-sdk": [
     {
+      "version": "7.82.1",
+      "date": "2026-12-23T02:50:24.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.82.1",
+      "bullets": [
+        "Fixed: **api:** remove source fields from project rate limits (#3354) (b62c41c)"
+      ]
+    },
+    {
       "version": "7.82.0",
       "date": "2026-12-23T00:36:56.000Z",
       "url": "https://github.com/openai/openai-node/releases/tag/v7.82.0",
@@ -1460,27 +1439,6 @@
         "Added: **api:** add three Healthcare models for Responses (cd99538)",
         "**api:** use native constants for more fixed schema values (#3262) (029eed5)",
         "**ci:** document the Windows Steady bootstrap fallback (#3264) (2f056f9)"
-      ]
-    },
-    {
-      "version": "7.72.0",
-      "date": "2026-12-09T22:20:14.000Z",
-      "url": "https://github.com/openai/openai-node/releases/tag/v7.72.0",
-      "bullets": [
-        "Added: **api:** add moderation options to image edits (#3249) (0834439)",
-        "Added: **api:** add subagent token usage (#3239) (e84f0bd)",
-        "Added: **api:** expose image model IDs in responses (#3260) (9f39ec3)",
-        "Added: **api:** support cyber access programs on agent sessions (#3248) (390bef2)",
-        "Fixed: **api:** include SDK metadata in WebSocket connections (#3255) (9477000)",
-        "Fixed: **deps-dev:** bump vitest from 5.1.1 to 5.1.2 (#3254) (750110e)",
-        "Fixed: **deps:** bump @aws-sdk/credential-provider-node from 3.972.97 to 3.972.99 (#3252) (a01873c)",
-        "Fixed: **deps:** bump undici from 8.12.2 to 8.14.0 (#3251) (91b6ac9)",
-        "Fixed: **deps:** bump ws from 8.23.0 to 8.23.1 (#3250) (348315b)",
-        "Fixed: **examples:** stop logging request bodies in streaming proxies (#3244) (83efc42)",
-        "**api:** clarify invite roles and image context compression (#3259) (92a854a)",
-        "**api:** fix the Ruby ChatKit thread deletion example (#3257) (7655362)",
-        "**api:** mask the signing secret in the external storage example (#3256) (d69cffc)",
-        "**api:** use native constants for fixed schema values (#3258) (3c39299)"
       ]
     }
   ],

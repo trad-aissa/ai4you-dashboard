@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T02:22:40.924Z",
+  "updated": "2026-12-23T10:02:09.211Z",
   "count": 80,
   "items": [
     {
@@ -35,6 +35,16 @@
       "snippet": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise."
     },
     {
+      "id": "5bc965fbf3e5",
+      "title": "Google got Gemini back to the frontier",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "source": "Hacker News",
+      "date": "2026-12-22T19:47:35.000Z",
+      "snippet": "",
+      "points": 419,
+      "comments": 203
+    },
+    {
       "id": "17308d4c212a",
       "title": "Mathematicians challenge OpenAI to show its receipts",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
@@ -49,8 +59,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T19:28:08.000Z",
       "snippet": "",
-      "points": 400,
-      "comments": 190
+      "points": 448,
+      "comments": 219
     },
     {
       "id": "aeb6ccc70b9b",
@@ -67,8 +77,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T17:21:32.000Z",
       "snippet": "",
-      "points": 626,
-      "comments": 267
+      "points": 651,
+      "comments": 273
     },
     {
       "id": "e910a601dff8",
@@ -93,8 +103,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T15:58:09.000Z",
       "snippet": "",
-      "points": 1311,
-      "comments": 263
+      "points": 1498,
+      "comments": 308
     },
     {
       "id": "d06ce4079344",
@@ -143,8 +153,8 @@
       "source": "OpenAI",
       "date": "2026-12-22T12:00:00.000Z",
       "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
-      "points": 52,
-      "comments": 11
+      "points": 72,
+      "comments": 24
     },
     {
       "id": "ea13722bb676",
@@ -169,8 +179,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T06:05:14.000Z",
       "snippet": "",
-      "points": 1684,
-      "comments": 512
+      "points": 1710,
+      "comments": 515
     },
     {
       "id": "c12ab7ef3fb3",
@@ -179,8 +189,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T03:33:41.000Z",
       "snippet": "",
-      "points": 275,
-      "comments": 79
+      "points": 276,
+      "comments": 78
     },
     {
       "id": "139e0500aea2",
@@ -189,8 +199,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T02:18:16.000Z",
       "snippet": "",
-      "points": 1185,
-      "comments": 628
+      "points": 1204,
+      "comments": 638
     },
     {
       "id": "28d968d7b7b0",
@@ -241,8 +251,8 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 702,
-      "comments": 111
+      "points": 706,
+      "comments": 112
     },
     {
       "id": "73718ec6f837",
@@ -259,8 +269,8 @@
       "source": "TechCrunch",
       "date": "2026-12-21T21:55:48.000Z",
       "snippet": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
-      "points": 20,
-      "comments": 10
+      "points": 23,
+      "comments": 11
     },
     {
       "id": "937f66906ced",
@@ -300,7 +310,9 @@
       "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
       "source": "TechCrunch",
       "date": "2026-12-21T20:14:47.000Z",
-      "snippet": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance."
+      "snippet": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
+      "points": 28,
+      "comments": 2
     },
     {
       "id": "27cc86e273ba",
@@ -309,7 +321,7 @@
       "source": "Hacker News",
       "date": "2026-12-21T19:52:37.000Z",
       "snippet": "",
-      "points": 930,
+      "points": 935,
       "comments": 267
     },
     {
@@ -433,8 +445,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T14:47:45.000Z",
       "snippet": "",
-      "points": 915,
-      "comments": 475
+      "points": 916,
+      "comments": 479
     },
     {
       "id": "e83611b2fea1",
@@ -451,8 +463,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T14:00:00.000Z",
       "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "points": 641,
-      "comments": 423
+      "points": 644,
+      "comments": 421
     },
     {
       "id": "130099018c78",
@@ -484,9 +496,7 @@
       "url": "https://openai.com/index/gpt-ada-physics",
       "source": "OpenAI",
       "date": "2026-12-21T06:00:00.000Z",
-      "snippet": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "points": 361,
-      "comments": 170
+      "snippet": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time."
     },
     {
       "id": "f63c4d8b71c5",
@@ -495,16 +505,6 @@
       "source": "OpenAI",
       "date": "2026-12-21T05:44:00.000Z",
       "snippet": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
-    },
-    {
-      "id": "56d175c4996f",
-      "title": "Anthropic designed Rattle to prevent ML research",
-      "url": "https://twitter.com/macintogdev/status/2134722652149358923",
-      "source": "Hacker News",
-      "date": "2026-12-21T03:09:08.000Z",
-      "snippet": "",
-      "points": 312,
-      "comments": 99
     },
     {
       "id": "305e0e084d57",
