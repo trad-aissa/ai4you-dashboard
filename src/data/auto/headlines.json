@@ -1,7 +1,23 @@
 {
-  "updated": "2026-12-22T21:58:48.048Z",
+  "updated": "2026-12-23T02:22:40.924Z",
   "count": 80,
   "items": [
+    {
+      "id": "113e52f7f09e",
+      "title": "llm-anthropic 0.32",
+      "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+      "source": "Simon Willison",
+      "date": "2026-12-22T23:53:09.000Z",
+      "snippet": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude"
+    },
+    {
+      "id": "21babb00ff7f",
+      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "source": "The Verge",
+      "date": "2026-12-22T22:54:35.000Z",
+      "snippet": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission…"
+    },
     {
       "id": "560831b9404a",
       "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
@@ -16,7 +32,7 @@
       "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
       "source": "TechCrunch",
       "date": "2026-12-22T20:43:51.000Z",
-      "snippet": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise."
+      "snippet": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise."
     },
     {
       "id": "17308d4c212a",
@@ -25,6 +41,16 @@
       "source": "The Verge",
       "date": "2026-12-22T19:43:10.000Z",
       "snippet": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner…"
+    },
+    {
+      "id": "9013f2b20586",
+      "title": "I do not consent to be governed by AI corporations",
+      "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+      "source": "Hacker News",
+      "date": "2026-12-22T19:28:08.000Z",
+      "snippet": "",
+      "points": 400,
+      "comments": 190
     },
     {
       "id": "aeb6ccc70b9b",
@@ -41,8 +67,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T17:21:32.000Z",
       "snippet": "",
-      "points": 567,
-      "comments": 252
+      "points": 626,
+      "comments": 267
     },
     {
       "id": "e910a601dff8",
@@ -67,8 +93,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T15:58:09.000Z",
       "snippet": "",
-      "points": 1086,
-      "comments": 221
+      "points": 1311,
+      "comments": 263
     },
     {
       "id": "d06ce4079344",
@@ -116,7 +142,9 @@
       "url": "https://openai.com/index/openai-safety-cases-update",
       "source": "OpenAI",
       "date": "2026-12-22T12:00:00.000Z",
-      "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
+      "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "points": 52,
+      "comments": 11
     },
     {
       "id": "ea13722bb676",
@@ -141,8 +169,18 @@
       "source": "Hacker News",
       "date": "2026-12-22T06:05:14.000Z",
       "snippet": "",
-      "points": 1658,
-      "comments": 503
+      "points": 1684,
+      "comments": 512
+    },
+    {
+      "id": "c12ab7ef3fb3",
+      "title": "Sitting Congress members have ties to Anthropic",
+      "url": "https://kevinnbass.github.io/anthropic-network-money-congress/",
+      "source": "Hacker News",
+      "date": "2026-12-22T03:33:41.000Z",
+      "snippet": "",
+      "points": 275,
+      "comments": 79
     },
     {
       "id": "139e0500aea2",
@@ -151,8 +189,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T02:18:16.000Z",
       "snippet": "",
-      "points": 1172,
-      "comments": 619
+      "points": 1185,
+      "comments": 628
     },
     {
       "id": "28d968d7b7b0",
@@ -203,7 +241,7 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 697,
+      "points": 702,
       "comments": 111
     },
     {
@@ -220,7 +258,9 @@
       "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
       "source": "TechCrunch",
       "date": "2026-12-21T21:55:48.000Z",
-      "snippet": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making."
+      "snippet": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+      "points": 20,
+      "comments": 10
     },
     {
       "id": "937f66906ced",
@@ -269,8 +309,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T19:52:37.000Z",
       "snippet": "",
-      "points": 926,
-      "comments": 266
+      "points": 930,
+      "comments": 267
     },
     {
       "id": "03f0f5320e88",
@@ -295,6 +335,16 @@
       "source": "The Verge",
       "date": "2026-12-21T19:00:00.000Z",
       "snippet": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was…"
+    },
+    {
+      "id": "7a9108268539",
+      "title": "Claude sabotaged latest Strata release?",
+      "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
+      "source": "Hacker News",
+      "date": "2026-12-21T18:40:23.000Z",
+      "snippet": "",
+      "points": 409,
+      "comments": 92
     },
     {
       "id": "26f65af84593",
@@ -383,8 +433,8 @@
       "source": "Hacker News",
       "date": "2026-12-21T14:47:45.000Z",
       "snippet": "",
-      "points": 913,
-      "comments": 473
+      "points": 915,
+      "comments": 475
     },
     {
       "id": "e83611b2fea1",
@@ -401,8 +451,8 @@
       "source": "OpenAI",
       "date": "2026-12-21T14:00:00.000Z",
       "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "points": 637,
-      "comments": 422
+      "points": 641,
+      "comments": 423
     },
     {
       "id": "130099018c78",
@@ -435,7 +485,7 @@
       "source": "OpenAI",
       "date": "2026-12-21T06:00:00.000Z",
       "snippet": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "points": 360,
+      "points": 361,
       "comments": 170
     },
     {
@@ -447,22 +497,22 @@
       "snippet": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
     },
     {
+      "id": "56d175c4996f",
+      "title": "Anthropic designed Rattle to prevent ML research",
+      "url": "https://twitter.com/macintogdev/status/2134722652149358923",
+      "source": "Hacker News",
+      "date": "2026-12-21T03:09:08.000Z",
+      "snippet": "",
+      "points": 312,
+      "comments": 99
+    },
+    {
       "id": "305e0e084d57",
       "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
       "source": "The Verge",
       "date": "2026-12-21T02:03:04.000Z",
       "snippet": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was…"
-    },
-    {
-      "id": "eeec5d9c8556",
-      "title": "Anthropic to block Claude from being used to pretrain new AI models",
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "source": "Hacker News",
-      "date": "2026-12-21T01:30:52.000Z",
-      "snippet": "",
-      "points": 568,
-      "comments": 134
     },
     {
       "id": "53b50c02e22b",
@@ -473,52 +523,12 @@
       "snippet": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%."
     },
     {
-      "id": "708d1046f034",
-      "title": "Anthropic's developer backlash has officially broken a GitHub record",
-      "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
-      "source": "Hacker News",
-      "date": "2026-12-21T00:50:08.000Z",
-      "snippet": "",
-      "points": 585,
-      "comments": 283
-    },
-    {
-      "id": "eac6358bcb59",
-      "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
-      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-      "source": "Hacker News",
-      "date": "2026-12-21T00:41:17.000Z",
-      "snippet": "",
-      "points": 605,
-      "comments": 221
-    },
-    {
       "id": "1c9692f31592",
       "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
       "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "source": "OpenAI",
       "date": "2026-12-21T00:00:00.000Z",
       "snippet": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean."
-    },
-    {
-      "id": "996a2b0ffaad",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "source": "OpenAI",
-      "date": "2026-12-21T00:00:00.000Z",
-      "snippet": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "points": 27,
-      "comments": 0
-    },
-    {
-      "id": "a93e991505fd",
-      "title": "Goodbye, Anthropic",
-      "url": "https://verne.sh/goodbye-anthropic/",
-      "source": "Hacker News",
-      "date": "2026-12-20T23:50:36.000Z",
-      "snippet": "",
-      "points": 1780,
-      "comments": 914
     },
     {
       "id": "1e81f7a864f1",
@@ -647,14 +657,6 @@
       "source": "Simon Willison",
       "date": "2026-12-15T22:58:14.000Z",
       "snippet": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags…"
-    },
-    {
-      "id": "9c20c375d21d",
-      "title": "datasette-agent-sandbox 0.1a0",
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
-      "source": "Simon Willison",
-      "date": "2026-12-15T22:50:58.000Z",
-      "snippet": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxing , datasette"
     },
     {
       "id": "c89a305ded37",
