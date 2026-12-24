@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T22:57:39.534Z",
+  "updated": "2026-12-24T03:16:26.927Z",
   "count": 80,
   "items": [
     {
@@ -33,8 +33,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T17:46:50.000Z",
       "snippet": "",
-      "points": 288,
-      "comments": 142
+      "points": 362,
+      "comments": 175
     },
     {
       "id": "1ba380494426",
@@ -107,8 +107,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:43:24.000Z",
       "snippet": "",
-      "points": 288,
-      "comments": 81
+      "points": 311,
+      "comments": 94
     },
     {
       "id": "838522de5eff",
@@ -117,8 +117,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:19:20.000Z",
       "snippet": "",
-      "points": 564,
-      "comments": 184
+      "points": 569,
+      "comments": 185
     },
     {
       "id": "6ec7e19a8311",
@@ -153,6 +153,14 @@
       "snippet": "A deeper preview of how artists can use AI to create and refine fully editable animations."
     },
     {
+      "id": "11af01232ac1",
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI",
+      "date": "2026-12-23T00:00:00.000Z",
+      "snippet": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control."
+    },
+    {
       "id": "113e52f7f09e",
       "title": "llm-anthropic 0.32",
       "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
@@ -177,6 +185,16 @@
       "snippet": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model."
     },
     {
+      "id": "5d946535ff75",
+      "title": "AI is worse for the climate than previously known",
+      "url": "https://skepticalscience.com/ai-worse-for-climate.html",
+      "source": "Hacker News",
+      "date": "2026-12-22T21:02:33.000Z",
+      "snippet": "",
+      "points": 246,
+      "comments": 163
+    },
+    {
       "id": "a48bb2113488",
       "title": "AI agents are asking questions about their consciousness",
       "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
@@ -191,8 +209,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T19:47:35.000Z",
       "snippet": "",
-      "points": 478,
-      "comments": 249
+      "points": 480,
+      "comments": 251
     },
     {
       "id": "17308d4c212a",
@@ -209,8 +227,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T19:28:08.000Z",
       "snippet": "",
-      "points": 488,
-      "comments": 256
+      "points": 497,
+      "comments": 259
     },
     {
       "id": "aeb6ccc70b9b",
@@ -227,7 +245,7 @@
       "source": "Hacker News",
       "date": "2026-12-22T17:21:32.000Z",
       "snippet": "",
-      "points": 661,
+      "points": 663,
       "comments": 278
     },
     {
@@ -253,8 +271,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T15:58:09.000Z",
       "snippet": "",
-      "points": 1562,
-      "comments": 327
+      "points": 1564,
+      "comments": 328
     },
     {
       "id": "d06ce4079344",
@@ -304,7 +322,7 @@
       "date": "2026-12-22T12:00:00.000Z",
       "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
       "points": 80,
-      "comments": 26
+      "comments": 28
     },
     {
       "id": "ea13722bb676",
@@ -329,8 +347,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T06:05:14.000Z",
       "snippet": "",
-      "points": 1740,
-      "comments": 520
+      "points": 1742,
+      "comments": 522
     },
     {
       "id": "c12ab7ef3fb3",
@@ -341,16 +359,6 @@
       "snippet": "",
       "points": 277,
       "comments": 77
-    },
-    {
-      "id": "139e0500aea2",
-      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
-      "source": "Hacker News",
-      "date": "2026-12-22T02:18:16.000Z",
-      "snippet": "",
-      "points": 1223,
-      "comments": 651
     },
     {
       "id": "28d968d7b7b0",
@@ -366,9 +374,7 @@
       "url": "https://www.anthropic.com/news/updating-claudes-constitution",
       "source": "Anthropic",
       "date": "2026-12-21T23:59:59.000Z",
-      "snippet": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-      "points": 38,
-      "comments": 5
+      "snippet": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
     },
     {
       "id": "945597f48594",
@@ -400,9 +406,7 @@
       "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
-      "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…",
-      "points": 714,
-      "comments": 116
+      "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…"
     },
     {
       "id": "73718ec6f837",
@@ -531,14 +535,6 @@
       "source": "Google AI",
       "date": "2026-12-21T16:00:00.000Z",
       "snippet": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more."
-    },
-    {
-      "id": "6c6bf9729b70",
-      "title": "Introducing OpenAI Voyager",
-      "url": "https://openai.com/index/voyager",
-      "source": "OpenAI",
-      "date": "2026-12-21T14:00:00.000Z",
-      "snippet": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results."
     },
     {
       "id": "1e81f7a864f1",
