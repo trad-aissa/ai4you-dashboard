@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-24T17:45:58.225Z",
+  "updated": "2026-12-24T22:56:45.366Z",
   "count": 80,
   "items": [
+    {
+      "id": "c556a47a1de8",
+      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "source": "TechCrunch",
+      "date": "2026-12-24T22:32:42.000Z",
+      "snippet": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital."
+    },
+    {
+      "id": "b37816112f40",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "source": "Hacker News",
+      "date": "2026-12-24T20:02:13.000Z",
+      "snippet": "",
+      "points": 393,
+      "comments": 156
+    },
+    {
+      "id": "dd87d41dc2fa",
+      "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source": "The Verge",
+      "date": "2026-12-24T18:00:00.000Z",
+      "snippet": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic operating system\"…"
+    },
     {
       "id": "221d5fba85d4",
       "title": "Why tech made us feel insane this year",
@@ -33,8 +59,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T12:47:51.000Z",
       "snippet": "",
-      "points": 306,
-      "comments": 169
+      "points": 337,
+      "comments": 210
     },
     {
       "id": "ec3aab4dd015",
@@ -51,8 +77,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T11:33:09.000Z",
       "snippet": "",
-      "points": 779,
-      "comments": 472
+      "points": 1025,
+      "comments": 629
     },
     {
       "id": "59aa7564c363",
@@ -77,6 +103,26 @@
       "source": "TechCrunch",
       "date": "2026-12-23T22:19:38.000Z",
       "snippet": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X."
+    },
+    {
+      "id": "3ac06279d1ef",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "source": "Hacker News",
+      "date": "2026-12-23T19:56:25.000Z",
+      "snippet": "",
+      "points": 208,
+      "comments": 98
+    },
+    {
+      "id": "026de195031c",
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "source": "Hacker News",
+      "date": "2026-12-23T19:17:45.000Z",
+      "snippet": "",
+      "points": 741,
+      "comments": 279
     },
     {
       "id": "cd2da7871ea3",
@@ -109,8 +155,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T17:46:50.000Z",
       "snippet": "",
-      "points": 478,
-      "comments": 226
+      "points": 486,
+      "comments": 238
     },
     {
       "id": "1ba380494426",
@@ -183,8 +229,18 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:43:24.000Z",
       "snippet": "",
-      "points": 328,
-      "comments": 98
+      "points": 330,
+      "comments": 107
+    },
+    {
+      "id": "f56d2de5913d",
+      "title": "The great AI freakout is coming",
+      "url": "https://www.fortressofdoors.com/the-great-ai-freakout-is-coming/",
+      "source": "Hacker News",
+      "date": "2026-12-23T13:24:42.000Z",
+      "snippet": "",
+      "points": 209,
+      "comments": 341
     },
     {
       "id": "838522de5eff",
@@ -193,8 +249,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:19:20.000Z",
       "snippet": "",
-      "points": 591,
-      "comments": 186
+      "points": 593,
+      "comments": 187
     },
     {
       "id": "6ec7e19a8311",
@@ -227,8 +283,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T06:40:37.000Z",
       "snippet": "",
-      "points": 227,
-      "comments": 200
+      "points": 228,
+      "comments": 201
     },
     {
       "id": "47c8b3394061",
@@ -271,32 +327,12 @@
       "snippet": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model."
     },
     {
-      "id": "5d946535ff75",
-      "title": "AI is worse for the climate than previously known",
-      "url": "https://skepticalscience.com/ai-worse-for-climate.html",
-      "source": "Hacker News",
-      "date": "2026-12-22T21:02:33.000Z",
-      "snippet": "",
-      "points": 247,
-      "comments": 165
-    },
-    {
       "id": "a48bb2113488",
       "title": "AI agents are asking questions about their consciousness",
       "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
       "source": "TechCrunch",
       "date": "2026-12-22T20:43:51.000Z",
       "snippet": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise."
-    },
-    {
-      "id": "5bc965fbf3e5",
-      "title": "Google got Gemini back to the frontier",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-      "source": "Hacker News",
-      "date": "2026-12-22T19:47:35.000Z",
-      "snippet": "",
-      "points": 487,
-      "comments": 255
     },
     {
       "id": "17308d4c212a",
@@ -307,32 +343,12 @@
       "snippet": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner…"
     },
     {
-      "id": "9013f2b20586",
-      "title": "I do not consent to be governed by AI corporations",
-      "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
-      "source": "Hacker News",
-      "date": "2026-12-22T19:28:08.000Z",
-      "snippet": "",
-      "points": 504,
-      "comments": 261
-    },
-    {
       "id": "aeb6ccc70b9b",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "source": "OpenAI",
       "date": "2026-12-22T19:00:00.000Z",
       "snippet": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
-    },
-    {
-      "id": "3497d17adf44",
-      "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
-      "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
-      "source": "Hacker News",
-      "date": "2026-12-22T17:56:45.000Z",
-      "snippet": "",
-      "points": 238,
-      "comments": 102
     },
     {
       "id": "e910a601dff8",
@@ -493,22 +509,6 @@
       "source": "TechCrunch",
       "date": "2026-12-21T21:35:40.000Z",
       "snippet": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly."
-    },
-    {
-      "id": "9dc6c01753d5",
-      "title": "When AI can outthink us, what still makes humans special?",
-      "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
-      "source": "Ars Technica",
-      "date": "2026-12-21T21:08:03.000Z",
-      "snippet": "A Catholic philosopher offers an alternative to Silicon Valley's moral vision."
-    },
-    {
-      "id": "e2064b9c76cf",
-      "title": "Robots build solar farms as US solar power growth faces labor shortage",
-      "url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
-      "source": "Ars Technica",
-      "date": "2026-12-21T20:29:59.000Z",
-      "snippet": "One robot can install 600 solar panels per day in tandem with a human coworker."
     },
     {
       "id": "5d589a2e6ed1",
