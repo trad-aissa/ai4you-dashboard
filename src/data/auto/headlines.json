@@ -1,7 +1,67 @@
 {
-  "updated": "2026-12-24T10:39:30.547Z",
+  "updated": "2026-12-24T17:45:58.225Z",
   "count": 80,
   "items": [
+    {
+      "id": "221d5fba85d4",
+      "title": "Why tech made us feel insane this year",
+      "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+      "source": "TechCrunch",
+      "date": "2026-12-24T16:01:28.000Z",
+      "snippet": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline."
+    },
+    {
+      "id": "ff1d0d2ea57e",
+      "title": "Popular to-do app Things now works with ChatGPT and Claude",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "source": "TechCrunch",
+      "date": "2026-12-24T15:00:00.000Z",
+      "snippet": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things."
+    },
+    {
+      "id": "ef080b5efb91",
+      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "source": "The Verge",
+      "date": "2026-12-24T13:08:03.000Z",
+      "snippet": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that…"
+    },
+    {
+      "id": "136f15c289a8",
+      "title": "OpenAI has banned composing music in Codex",
+      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "source": "Hacker News",
+      "date": "2026-12-24T12:47:51.000Z",
+      "snippet": "",
+      "points": 306,
+      "comments": 169
+    },
+    {
+      "id": "ec3aab4dd015",
+      "title": "The night sky is not your server farm",
+      "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+      "source": "The Verge",
+      "date": "2026-12-24T12:00:00.000Z",
+      "snippet": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution? Why not just blast the data centers where no one is…"
+    },
+    {
+      "id": "d259095bd86a",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "source": "Hacker News",
+      "date": "2026-12-24T11:33:09.000Z",
+      "snippet": "",
+      "points": 779,
+      "comments": 472
+    },
+    {
+      "id": "59aa7564c363",
+      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "source": "The Verge",
+      "date": "2026-12-24T10:50:37.000Z",
+      "snippet": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and…"
+    },
     {
       "id": "28332c26199e",
       "title": "AI is giving people an extreme case of future shock",
@@ -49,8 +109,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T17:46:50.000Z",
       "snippet": "",
-      "points": 445,
-      "comments": 200
+      "points": 478,
+      "comments": 226
     },
     {
       "id": "1ba380494426",
@@ -123,8 +183,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:43:24.000Z",
       "snippet": "",
-      "points": 321,
-      "comments": 97
+      "points": 328,
+      "comments": 98
     },
     {
       "id": "838522de5eff",
@@ -133,7 +193,7 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:19:20.000Z",
       "snippet": "",
-      "points": 585,
+      "points": 591,
       "comments": 186
     },
     {
@@ -159,6 +219,16 @@
       "source": "The Verge",
       "date": "2026-12-23T10:39:56.000Z",
       "snippet": "Using AI to code your own custom apps is slowly taking off, and now there's a phone that lets you vibe-code almost all of its software. The $99 Violet Phone from Immortal Protocols is designed to offer an alternative to…"
+    },
+    {
+      "id": "921f33a44e66",
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "source": "Hacker News",
+      "date": "2026-12-23T06:40:37.000Z",
+      "snippet": "",
+      "points": 227,
+      "comments": 200
     },
     {
       "id": "47c8b3394061",
@@ -208,7 +278,7 @@
       "date": "2026-12-22T21:02:33.000Z",
       "snippet": "",
       "points": 247,
-      "comments": 163
+      "comments": 165
     },
     {
       "id": "a48bb2113488",
@@ -219,23 +289,13 @@
       "snippet": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise."
     },
     {
-      "id": "cb810989b9de",
-      "title": "Anthropic's Crypto-Notes",
-      "url": "https://github.com/anthropics/crypto-notes",
-      "source": "Hacker News",
-      "date": "2026-12-22T19:56:29.000Z",
-      "snippet": "",
-      "points": 225,
-      "comments": 87
-    },
-    {
       "id": "5bc965fbf3e5",
       "title": "Google got Gemini back to the frontier",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
       "source": "Hacker News",
       "date": "2026-12-22T19:47:35.000Z",
       "snippet": "",
-      "points": 486,
+      "points": 487,
       "comments": 255
     },
     {
@@ -253,8 +313,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T19:28:08.000Z",
       "snippet": "",
-      "points": 502,
-      "comments": 260
+      "points": 504,
+      "comments": 261
     },
     {
       "id": "aeb6ccc70b9b",
@@ -271,18 +331,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T17:56:45.000Z",
       "snippet": "",
-      "points": 237,
+      "points": 238,
       "comments": 102
-    },
-    {
-      "id": "817f3317d116",
-      "title": "Claude Opus 5.6 requires data retention by default",
-      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-      "source": "Hacker News",
-      "date": "2026-12-22T17:21:32.000Z",
-      "snippet": "",
-      "points": 667,
-      "comments": 281
     },
     {
       "id": "e910a601dff8",
@@ -299,16 +349,6 @@
       "source": "TechCrunch",
       "date": "2026-12-22T16:41:50.000Z",
       "snippet": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers."
-    },
-    {
-      "id": "5ac4b853eee3",
-      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "url": "https://mistral.ai/news/mistral-discovery/",
-      "source": "Hacker News",
-      "date": "2026-12-22T15:58:09.000Z",
-      "snippet": "",
-      "points": 1576,
-      "comments": 330
     },
     {
       "id": "d06ce4079344",
@@ -356,9 +396,7 @@
       "url": "https://openai.com/index/openai-safety-cases-update",
       "source": "OpenAI",
       "date": "2026-12-22T12:00:00.000Z",
-      "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
-      "points": 80,
-      "comments": 29
+      "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
     },
     {
       "id": "ea13722bb676",
@@ -473,22 +511,6 @@
       "snippet": "One robot can install 600 solar panels per day in tandem with a human coworker."
     },
     {
-      "id": "b0e7b232a28f",
-      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
-      "source": "TechCrunch",
-      "date": "2026-12-21T20:14:47.000Z",
-      "snippet": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance."
-    },
-    {
-      "id": "03f0f5320e88",
-      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-      "source": "TechCrunch",
-      "date": "2026-12-21T19:30:00.000Z",
-      "snippet": "Pricing will remain the same for both models."
-    },
-    {
       "id": "5d589a2e6ed1",
       "title": "Why biologists sense an AI reckoning ahead",
       "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
@@ -497,36 +519,12 @@
       "snippet": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven…"
     },
     {
-      "id": "60c0e7ed2f24",
-      "title": "Anthropic debuts new models with controversial restrictions on AI research",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-      "source": "The Verge",
-      "date": "2026-12-21T19:00:00.000Z",
-      "snippet": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was…"
-    },
-    {
-      "id": "26f65af84593",
-      "title": "Another AI employee leaves Google over frontier pacing concerns",
-      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-      "source": "TechCrunch",
-      "date": "2026-12-21T18:13:37.000Z",
-      "snippet": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming…"
-    },
-    {
       "id": "a1a890e0b687",
       "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
       "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "source": "Hugging Face",
       "date": "2026-12-21T18:12:39.000Z",
       "snippet": ""
-    },
-    {
-      "id": "0709c648c56e",
-      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-      "source": "TechCrunch",
-      "date": "2026-12-21T18:05:35.000Z",
-      "snippet": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test."
     },
     {
       "id": "d7185ea5b9e1",
