@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-24T03:16:26.927Z",
+  "updated": "2026-12-24T10:39:30.547Z",
   "count": 80,
   "items": [
+    {
+      "id": "28332c26199e",
+      "title": "AI is giving people an extreme case of future shock",
+      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "source": "MIT Technology Review",
+      "date": "2026-12-24T10:00:00.000Z",
+      "snippet": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software…"
+    },
     {
       "id": "afb5de3acfc7",
       "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
@@ -27,14 +35,22 @@
       "snippet": "Without good prompts, AI writes too many words too quickly."
     },
     {
+      "id": "f5c85fb931b0",
+      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+      "source": "TechCrunch",
+      "date": "2026-12-23T18:12:10.000Z",
+      "snippet": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them."
+    },
+    {
       "id": "2dddb68f8580",
       "title": "Show HN: Tracking HN sentiment on AI labs and their models",
       "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
       "source": "Hacker News",
       "date": "2026-12-23T17:46:50.000Z",
       "snippet": "",
-      "points": 362,
-      "comments": 175
+      "points": 445,
+      "comments": 200
     },
     {
       "id": "1ba380494426",
@@ -107,8 +123,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:43:24.000Z",
       "snippet": "",
-      "points": 311,
-      "comments": 94
+      "points": 321,
+      "comments": 97
     },
     {
       "id": "838522de5eff",
@@ -117,8 +133,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:19:20.000Z",
       "snippet": "",
-      "points": 569,
-      "comments": 185
+      "points": 585,
+      "comments": 186
     },
     {
       "id": "6ec7e19a8311",
@@ -191,7 +207,7 @@
       "source": "Hacker News",
       "date": "2026-12-22T21:02:33.000Z",
       "snippet": "",
-      "points": 246,
+      "points": 247,
       "comments": 163
     },
     {
@@ -203,14 +219,24 @@
       "snippet": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise."
     },
     {
+      "id": "cb810989b9de",
+      "title": "Anthropic's Crypto-Notes",
+      "url": "https://github.com/anthropics/crypto-notes",
+      "source": "Hacker News",
+      "date": "2026-12-22T19:56:29.000Z",
+      "snippet": "",
+      "points": 225,
+      "comments": 87
+    },
+    {
       "id": "5bc965fbf3e5",
       "title": "Google got Gemini back to the frontier",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
       "source": "Hacker News",
       "date": "2026-12-22T19:47:35.000Z",
       "snippet": "",
-      "points": 480,
-      "comments": 251
+      "points": 486,
+      "comments": 255
     },
     {
       "id": "17308d4c212a",
@@ -227,8 +253,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T19:28:08.000Z",
       "snippet": "",
-      "points": 497,
-      "comments": 259
+      "points": 502,
+      "comments": 260
     },
     {
       "id": "aeb6ccc70b9b",
@@ -239,14 +265,24 @@
       "snippet": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
     },
     {
+      "id": "3497d17adf44",
+      "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
+      "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
+      "source": "Hacker News",
+      "date": "2026-12-22T17:56:45.000Z",
+      "snippet": "",
+      "points": 237,
+      "comments": 102
+    },
+    {
       "id": "817f3317d116",
       "title": "Claude Opus 5.6 requires data retention by default",
       "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
       "source": "Hacker News",
       "date": "2026-12-22T17:21:32.000Z",
       "snippet": "",
-      "points": 663,
-      "comments": 278
+      "points": 667,
+      "comments": 281
     },
     {
       "id": "e910a601dff8",
@@ -271,8 +307,8 @@
       "source": "Hacker News",
       "date": "2026-12-22T15:58:09.000Z",
       "snippet": "",
-      "points": 1564,
-      "comments": 328
+      "points": 1576,
+      "comments": 330
     },
     {
       "id": "d06ce4079344",
@@ -322,7 +358,7 @@
       "date": "2026-12-22T12:00:00.000Z",
       "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
       "points": 80,
-      "comments": 28
+      "comments": 29
     },
     {
       "id": "ea13722bb676",
@@ -339,26 +375,6 @@
       "source": "MIT Technology Review",
       "date": "2026-12-22T10:00:00.000Z",
       "snippet": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts…"
-    },
-    {
-      "id": "c20d3e997716",
-      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-      "source": "Hacker News",
-      "date": "2026-12-22T06:05:14.000Z",
-      "snippet": "",
-      "points": 1742,
-      "comments": 522
-    },
-    {
-      "id": "c12ab7ef3fb3",
-      "title": "Sitting Congress members have ties to Anthropic",
-      "url": "https://kevinnbass.github.io/anthropic-network-money-congress/",
-      "source": "Hacker News",
-      "date": "2026-12-22T03:33:41.000Z",
-      "snippet": "",
-      "points": 277,
-      "comments": 77
     },
     {
       "id": "28d968d7b7b0",
@@ -513,14 +529,6 @@
       "snippet": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test."
     },
     {
-      "id": "8f47520dc9a1",
-      "title": "Proton takes on Google Translate with a privacy-focused translation service",
-      "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
-      "source": "TechCrunch",
-      "date": "2026-12-21T17:42:29.000Z",
-      "snippet": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models."
-    },
-    {
       "id": "d7185ea5b9e1",
       "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
       "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
@@ -607,14 +615,6 @@
       "source": "Google AI",
       "date": "2026-12-17T14:00:00.000Z",
       "snippet": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026."
-    },
-    {
-      "id": "ae85e8ca46ca",
-      "title": "These 10 charts show what changed in AI in 2026",
-      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
-      "source": "MIT Technology Review",
-      "date": "2026-12-17T09:40:09.000Z",
-      "snippet": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same time, the AI boom…"
     },
     {
       "id": "1b0d3f6ab7d7",

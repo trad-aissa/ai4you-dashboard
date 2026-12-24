@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-24T03:16:30.042Z",
+  "updated": "2026-12-24T10:39:32.974Z",
   "claude-code": [
+    {
+      "version": "2.1.358",
+      "date": null,
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "bullets": [
+        "Windows: Improved auto mode to check an <code>rm</code> in Git Bash whose target isn't written out, such as <code>cd out &amp;&amp; rm -rf *</code>, instead of asking or refusing"
+      ]
+    },
     {
       "version": "2.1.357",
       "date": null,
@@ -743,46 +751,18 @@
         "Fixed incomplete backups of <code>~/.claude.json</code> being kept, and displacing good ones, when the disk was full",
         "Fixed a long pause in Code Mode after code that read hundreds of files in projects with path-scoped rules or Read deny rules"
       ]
-    },
-    {
-      "version": "2.1.329",
-      "date": null,
-      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
-      "bullets": [
-        "Added a trust dialog warning that says where a folder's hooks are declared",
-        "Added a warning in the conversation, in Claude Desktop and other non-interactive hosts, when hooks in managed settings fail to load",
-        "Added this session's scheduled tasks, <code>/loop</code> wakeups, the goal and this conversation's forks to <code>/tasks</code>; x stops one after asking",
-        "Added a &quot;Server message&quot; row to a server's page in <code>/mcp</code> that shows the JSON-RPC error message of a remote HTTP MCP server that refuses the connection",
-        "Added a &quot;Marketplace auto-update&quot; row to <code>/status</code> that names managed marketplaces that get no automatic updates, and why",
-        "Added support for turning on Code Mode while OpenTelemetry events and metrics are enabled; each tool call the code makes sends its events; tracing still keeps it off",
-        "Fixed <code>~/.claude.json</code> sometimes being reset to defaults when a network stall or file lock made it unreadable and cleared during a save",
-        "Fixed repeated sign-outs on macOS when Claude Code could read the Keychain but not save to it. That session now stops at expiry and says why, and other sessions stay signed in",
-        "Fixed <code>/terminal-setup</code> corrupting VS Code settings or keybindings files around block comments, and reporting success while losing the Shift+Enter binding where keybindings.json has an unclosed string",
-        "Fixed files accepted through the IDE diff being saved without their last newline, and losing their byte order mark (BOM) when an edit was accepted by saving the diff in VS Code",
-        "Fixed picking a cloud session in <code>/teleport</code> replacing your open conversation: the pick now starts a new session, as <code>/clear</code> does, and <code>/resume</code> brings the old one back",
-        "Fixed <code>/usage-credits</code> asking Pro and Max users to log in again after opening the browser, and the link disappearing after 8 seconds if the browser doesn't open and a task stops for usage credits",
-        "Fixed <code>/usage</code> saying usage credits are off when they had run out or reached the monthly limit, and <code>/model</code> not telling Pro and Max users when that limit blocks a model that runs on usage credits",
-        "Fixed the spend limit menu showing your spend as your monthly limit and wrapping its rows under the pointer in narrow windows",
-        "Fixed a status line script that prints without end freezing the prompt and using gigabytes of memory",
-        "Fixed an empty, frozen screen after approving managed settings while the --resume picker, the trust dialog or another set-up screen was waiting",
-        "Fixed choosing Default in <code>/model</code> replacing your saved model with your organization's default when the Default row already showed your saved model",
-        "Fixed an MCP server being signed in again after you cleared its authentication while a token refresh was running",
-        "Fixed background MCP tasks that stalled after a slow reconnect: Claude Code now reconnects most HTTP MCP servers by itself when one is left on an older protocol version",
-        "Fixed PDFs, images and <code>.docx</code>, <code>.xlsx</code> or <code>.pptx</code> files that MCP servers or websites send as <code>application/octet-stream</code> being saved as .bin, which kept Claude from reading the PDFs and images",
-        "Fixed <code>/code-review </code> sometimes reviewing the checked-out branch instead of the pull request without saying so: it now reads the pull request with <code>gh pr diff</code>, or says when it can't",
-        "Fixed <code>/code-review</code> stopping at a permission prompt, on most models, to look for a <code>~/.claude/CLAUDE.md</code> that doesn't exist",
-        "Self-hosted runner: Fixed <code>--push-outcome-on-release</code> sometimes deleting a session's branch on the git host",
-        "Fixed Code Mode hiding a script's finished edits and the stopped command after Esc, and losing them on exit",
-        "Fixed a runaway loop in Code Mode filling the machine's memory; it is now stopped at a limit",
-        "Fixed a background agent running on when it was stopped while it was being resumed",
-        "Fixed background shell commands using memory for the earlier conversation until they exit",
-        "Fixed Remote Control using memory for the earlier conversation after a compaction or <code>/clear</code> in sessions run by Claude Desktop, IDEs or the SDK",
-        "Fixed Stop not ending a request in Claude Desktop sessions on Bedrock while it waits on a hung AWS credential_process or sign-in call",
-        "Fixed Claude sometimes failing to send you a file on its first try on Opus 4.8 and Opus 5"
-      ]
     }
   ],
   "codex": [
+    {
+      "version": "0.181.0-alpha.15",
+      "title": "0.181.0-alpha.15",
+      "date": "2026-12-24T03:31:42.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
+      "bullets": [
+        "0.181.0-alpha.15"
+      ]
+    },
     {
       "version": "0.181.0-alpha.14",
       "title": "0.181.0-alpha.14",
@@ -949,15 +929,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.29",
       "bullets": [
         "0.180.0-alpha.29"
-      ]
-    },
-    {
-      "version": "0.180.0-alpha.28",
-      "title": "0.180.0-alpha.28",
-      "date": "2026-12-22T17:36:20.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.28",
-      "bullets": [
-        "0.180.0-alpha.28"
       ]
     }
   ],
