@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T22:56:48.141Z",
+  "updated": "2026-12-25T03:08:33.992Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -755,6 +755,24 @@
   ],
   "codex": [
     {
+      "version": "0.181.0-alpha.21",
+      "title": "0.181.0-alpha.21",
+      "date": "2026-12-25T01:41:49.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.21",
+      "bullets": [
+        "0.181.0-alpha.21"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.20",
+      "title": "0.181.0-alpha.20",
+      "date": "2026-12-24T23:52:51.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20",
+      "bullets": [
+        "0.181.0-alpha.20"
+      ]
+    },
+    {
       "version": "0.181.0-alpha.19",
       "title": "0.181.0-alpha.19",
       "date": "2026-12-24T22:18:05.000Z",
@@ -911,24 +929,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.11",
       "bullets": [
         "0.181.0-alpha.11"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.10",
-      "title": "0.181.0-alpha.10",
-      "date": "2026-12-23T16:11:26.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.10",
-      "bullets": [
-        "0.181.0-alpha.10"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.3",
-      "title": "0.181.0-alpha.3",
-      "date": "2026-12-23T00:04:02.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
-      "bullets": [
-        "0.181.0-alpha.3"
       ]
     }
   ],
@@ -1543,6 +1543,20 @@
   ],
   "ollama": [
     {
+      "version": "0.40.26",
+      "date": "2026-12-24T04:43:37.000Z",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "bullets": [
+        "Changed: More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855)",
+        "Changed: Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back",
+        "Changed: Faster streaming of long responses through the OpenAI-compatible Responses API",
+        "Changed: <code>/v1/chat/completions</code> no longer returns an error when an earlier tool call has empty arguments",
+        "Fixed the macOS install script failing to launch Ollama on some systems",
+        "Changed: Clearer docs on cloud model authentication",
+        "Added: @BeauDevCode made their first contribution in https://github.com/ollama/ollama/pull/16640"
+      ]
+    },
+    {
       "version": "0.40.25",
       "date": "2026-12-19T09:09:59.000Z",
       "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
@@ -1717,20 +1731,6 @@
         "Changed: Recurrent and vision GGUF models can now serve more than one request at a time",
         "Changed: Qwen3 and Qwen3.5 models using long-context (YaRN) scaling",
         "Changed: Running ollama with no arguments opens the welcome launcher"
-      ]
-    },
-    {
-      "version": "0.40.14",
-      "date": "2026-11-03T01:40:40.000Z",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.14",
-      "bullets": [
-        "Changed: <code>ollama launch claude</code> now applies the model's output token limit for Claude Code, so cloud models no longer run into the 128k default cap",
-        "Changed: Cloud web search responses on <code>/api/chat</code> are now decoded correctly, including compressed responses",
-        "Changed: OpenAI-compatible endpoints no longer override a model's packaged sampler defaults — clients that send no <code>temperature</code>/<code>top_p</code> get the model's own values instead of 1.0, matching <code>/api/chat</code>",
-        "Changed: <code>/v1/responses</code> now preserves readable input content, including prior assistant refusals, instead of flattening it",
-        "Changed: Ollama's app can now retry ChatGPT disconnect failures instead of leaving the connection in a broken state",
-        "Changed: <code>ollama launch codex</code> verifies ChatGPT routing before configuring, and reports a clear error when routing is unavailable",
-        "Changed: Faster top-k sampling on MLX for large vocabularies"
       ]
     }
   ],
