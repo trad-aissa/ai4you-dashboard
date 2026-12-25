@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T03:08:33.992Z",
+  "updated": "2026-12-25T10:35:29.861Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -755,6 +755,15 @@
   ],
   "codex": [
     {
+      "version": "0.181.0-alpha.22",
+      "title": "0.181.0-alpha.22",
+      "date": "2026-12-25T04:29:15.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
+      "bullets": [
+        "0.181.0-alpha.22"
+      ]
+    },
+    {
       "version": "0.181.0-alpha.21",
       "title": "0.181.0-alpha.21",
       "date": "2026-12-25T01:41:49.000Z",
@@ -920,15 +929,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.12",
       "bullets": [
         "0.181.0-alpha.12"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.11",
-      "title": "0.181.0-alpha.11",
-      "date": "2026-12-23T19:26:12.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.11",
-      "bullets": [
-        "0.181.0-alpha.11"
       ]
     }
   ],
@@ -1958,6 +1958,29 @@
   ],
   "vllm": [
     {
+      "version": "0.36.0",
+      "date": "2026-12-25T10:21:27.000Z",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "bullets": [
+        "Added: This release features 1,055 commits from 427 contributors (107 new)!",
+        "Added: **New models &amp; multimodal support**: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming MXFP4xBlockFP8, fused QK-norm/RoPE/KV-insert, and specialized decode (#71117, #71232, #72370, #72928, #72980, #73069); Molmo3 multimodal (#73788); Cohere Transcribe 2.0 and Sirocco-ASR-v1 (#73094, #71707); SigLIP2 NaFlex embeddings (#72034, #74548); Alpamayo 2 Edge (#67585); OmniEVIE-4B (#71616); Kanana-2-v-decide (#68878) and NemotronForDecision (#69723); Inkling 2 Small on ROCm (#67685); and Nemotron 3 Nano Omni on CPU (#74172).",
+        "Added: **Attention, KV cache &amp; speculative decoding**: Native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139); NVFP4 KV cache for full attention paired with FP8 for sliding-window layers (#69031); <code>--attention-backend CAKE</code> (FlashInfer Cake FMHA) (#71023); Intel XPU <code>XPU_ATTN</code> backend and Extensible KV Cache (#69588, #65280); ZAYA1.5-8B-Diffusion self-speculative decoding (#73426), standalone Cohere DSpark drafts (#73757), hierarchical LM heads (#67300), and Nemotron-3.5-Transcribe ReplaySSM (#65520); plus KV cache sizing warmup writing to the null block (#72725, #75342) and bounded-chunk eager vision tower forward for MiniMax-M3 (#77106).",
+        "Added: **Major NVIDIA performance wins**: GLM-5.3-Flash full specialized decode on Hopper (+11.8–12.0% E2E throughput, #70003) and grouped CuTeDSL MoE (+4.2% E2E throughput, #73101); Humming WNA16 linear replacing per-forward dequantization (1.1–3.4x E2E throughput, #69020) and replacing legacy <code>gptq_gemm</code>/<code>ExllamaLinearKernel</code> (#73517); ~3x faster exact Triton top-k/top-p sampler (#66792); Qwen4Exp skinny GEMM and hyperconnection kernels across SM80–SM121 (#71869, #71876, #72187, #73057); Nemotron Shortcut NVFP4 speedups and nonlocal expert skipping (#72056, #73933); Kimi K3 low-latency TP8×DCP8/DCP16 decode (#69998); and Qwen3 DFlash/DSpark fused QK-norm/RoPE/KV writes (#72349).",
+        "Added: **AMD ROCm**: ROCm 10.1 image upgraded to PyTorch 2.14 (#62530), AITER v0.1.31.post1 (#72322), <code>amd-kernels v20261201.00</code> (#70981), and DeepEP intranode combine deadlock fix (#76844); HiSparse enabled on ROCm (#60358); faster DeepSeek-V4.1-Flash mono decode with FP8 KV cache, merged K2+K1, and DSpark draft fusions (#67560, #71677, #72023); Qwen4-35B-A3B persistent FlyDSL <code>--monokernel</code> decode/MTP and fused GDN prefill (#71973, #71992, #72099); MiniMax-M3.1-Flash native <code>nvfp4_per_token</code> and NVFP4 KV/index mono decode on MI350/MI355 (#70882, #69734); and RDNA3 W4A16 WMMA prefill + RDNA INT8 <code>lm_head</code> quantization (#72089, #63402).",
+        "Added: **Rust frontend &amp; API**: Anthropic <code>/v1/messages</code> and <code>/v1/messages/render</code> with disaggregated P/D forwarding and <code>tool_addition</code> (#64998, #71279, #71286, #73833); <code>/v1/responses/render</code> and client-executed tool search (#72236, #73782); native gpt-oss Harmony renderer &amp; unified parser dropping <code>oss-harmony</code> (#71094, #71095); beam search (#64862), compressed request decoding (#73009), <code>vllm-rs frontend --dry-run</code> (#72400), and gRPC KV cache event streaming &amp; <code>extra_args</code> forwarding (#69539, #74864, #71961).",
+        "Added: **Packaging &amp; build**: <code>cp311-abi3</code> wheel tagging (#61283), locked CUDA release runtime dependencies in sync with CI (#74256), CUDA 13 <code>nvidia-cublas</code> 13.8.2.12 override (#73986), NCCL 2.32.3 multi-segment VMM IPC fix (#73672), unified XPU wheel index without <code>--find-links</code> (#71211, #71720), and Rubin SM107-only build support (#71444).",
+        "Source distribution tarball",
+        "CUDA 13.2 Python wheels (<code>cp311-abi3</code>) for x86_64 and arm64",
+        "Added: **New text &amp; MoE models**: Qwen4 MoE across CUDA, XPU, and ROCm with NVFP4, SlimQuant W8A8, and DGX Spark presets (#71659, #71866, #60650, #74366, #73519); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X (#71117, #71232); Alpamayo 2 Edge reasoning model (#67585); Inkling 2 Small on ROCm (#67685); Kanana-2-v-decide (#68878) and NemotronForDecision bidirectional decision reads (#69723); and ZAYA1.5-8B-Diffusion with single- and double-forward self-speculative decoding (#73426).",
+        "Added: **New multimodal, audio &amp; embedding models**: Molmo3 multimodal (#73788); Cohere Transcribe 2.0 (#73094); Sirocco-ASR-v1 in Cohere ASR (#71707); SigLIP2 NaFlex embedding models (#72034, #74548); OmniEVIE-4B (#71616); and Nemotron 3 Nano Omni on CPU (#74172).",
+        "Added: **Multimodal &amp; model enhancements**: <code>PyNvVideoCodec</code> 3.0.0 with in-memory video decoding (#74096); packed varlen audio encoders for Qwen2-Audio and GLM-ASR (#66820, #71298); batched Gemma 4 vision pooler with fused vision/audio RMSNorm and 2D RoPE (#60478); fused Triton kernels and zero-sync multi-request batching in DiffusionGemma (#60663); encoder CUDA graphs for Llama-3.1-Nemotron-Nano-VL (#72039); <code>mm_device_do_normalize</code> for CLIP, SigLIP, LLaVA-NeXT, and Cosmos3-Edge (#70974, #70985, #70615, #73561); MiniMax-M3 bounded-chunk eager vision tower forward (#77106); and direct weight reload for Inkling 2 (#73186).",
+        "Added: **LoRA**: MoE LoRA with data parallelism (#73030); faster MoE LoRA alignment skipping non-local experts under EP (#73712) and per-bucket kernel sizing (#73980); absorbed MLA <code>kv_b_proj</code> routed through Punica (#69435); LoRA support for Kimi K2.5/K2.6 (#73274), Reflection Beam (#65764), and PaddleOCR-VL tower/connector (#70955); auto-enabling LoRA with <code>--enable-tower-connector-lora</code> (#73075); and fast-failing when EPLB and LoRA are combined (#72374).",
+        "**Attention &amp; KV cache**: Native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139); <code>--attention-backend CAKE</code> (FlashInfer Cake FMHA) (#71023); NVFP4 KV cache for full attention + FP8 for sliding-window layers (#69031) and Qwen4Exp NVFP4 KV cache across SM80–SM12x and XPU (#72087, #73459, #71939); KV cache sizing warmup writing to the null block (#72725, #75342); and <code>--release-weight-page-cache</code> to drop OS page cache after weight load (#58625).",
+        "**Speculative decoding**: ZAYA1.5-8B-Diffusion self-speculative decoding (#73426); standalone Cohere DSpark drafts (#73757); hierarchical LM head for drafters (#67300); draft temperature scaling (#72219); Nemotron-3.5-Transcribe ReplaySSM (#65520) and fp32-state GDN ReplaySSM (#71166); adaptive verification for HY4 Flash DFly (#71287); Nemotron Shortcut SDSA index reuse across MTP drafts (#72213); and Qwen3 DFlash/DSpark fused QK-norm/RoPE/KV writes (#72349).",
+        "**Scheduling, memory &amp; startup**: <code>--enable-return-routed-experts</code> <code>compact_layers</code> returning MoE layers only (#74255); Mamba decode-state retention at common cache-block boundaries (#70838) and ReplaySSM ring trackers stored in Mamba pages (#65510); UVA grammar bitmask reads in MRV2 (#71717); Fast Start direct engine-to-engine model sharing (#73272); streaming <code>runai_streamer</code> weights directly to GPU (#71321); direct weight reload enabled by default in <code>VLLM_RELOAD_MODE=auto</code> (#71565); and Sleep Mode isolating post-load runtime state from the weights pool (#73765)."
+      ]
+    },
+    {
       "version": "0.35.0",
       "date": "2026-12-08T11:07:57.000Z",
       "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
@@ -2195,18 +2218,6 @@
         "Added: Fixes: correct pooling scores for chunked prefill under <code>torch.compile</code> (#48901).",
         "fp32 <code>lm_head</code> for generation models via <code>head_dtype</code> (#48390); lower memory for capturing large CUDA graph sizes (#48483); opt-in persistence and reuse of the memory-profiling result across boots (#47388); improved InstantTensor loading (#46868).",
         "Attention: select a different attention backend per KV-cache group (#48012); sliding-window as an explicit backend capability (#48011); KV-cache layout refactor packing K/V into the content dim across backends (#44455); MRV2 virtual-batch PCP for MLA (#46570)."
-      ]
-    },
-    {
-      "version": "0.25.1",
-      "date": "2026-07-14T08:51:20.000Z",
-      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.1",
-      "bullets": [
-        "Added: This release features 2 commits from 2 contributors (1 new)!",
-        "Added: v0.25.1 is a patch release containing two targeted bug fixes on top of v0.25.0.",
-        "Fixed: **Avoid blocking model launching when no system FFmpeg is available for TorchCodec** (#47888). Previously <code>import torchcodec</code> raised a <code>RuntimeError</code> at import time when system FFmpeg was missing, which blocked startup (e.g. <code>vllm serve Qwen/Qwen3-VL-2B-Instruct</code>) even when TorchCodec was not in use. The error is now deferred to runtime so it only surfaces if TorchCodec is actually needed.",
-        "Fixed: **Guard mixed-dtype allreduce RMSNorm quant fusions** (#48330). The fused FlashInfer allreduce + RMSNorm + static-quantization patterns could match graphs where the activation and RMSNorm weight dtypes differ (e.g. a BF16 residual stream with an FP32 Gemma/Qwen-style RMSNorm weight in NVFP4 models), corrupting the hidden state and producing garbage output such as repeated <code>!!!!!</code> tokens. A dtype-match guard now routes incompatible mixed-dtype graphs to the safe path, while same-dtype models retain the full allreduce + RMSNorm + quant fusion.",
-        "Added: @hugo-cen made their first contribution in https://github.com/vllm-project/vllm/pull/48330"
       ]
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T03:08:31.585Z",
+  "updated": "2026-12-25T10:35:26.844Z",
   "count": 80,
   "items": [
     {
@@ -17,8 +17,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T20:02:13.000Z",
       "snippet": "",
-      "points": 461,
-      "comments": 196
+      "points": 487,
+      "comments": 216
     },
     {
       "id": "dd87d41dc2fa",
@@ -59,8 +59,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T12:47:51.000Z",
       "snippet": "",
-      "points": 345,
-      "comments": 212
+      "points": 347,
+      "comments": 216
     },
     {
       "id": "ec3aab4dd015",
@@ -77,8 +77,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T11:33:09.000Z",
       "snippet": "",
-      "points": 1107,
-      "comments": 679
+      "points": 1216,
+      "comments": 725
     },
     {
       "id": "59aa7564c363",
@@ -97,6 +97,16 @@
       "snippet": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software…"
     },
     {
+      "id": "ac82966bed0d",
+      "title": "Did OpenAI just ban Codex from composing music through code?",
+      "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
+      "source": "Hacker News",
+      "date": "2026-12-24T05:23:39.000Z",
+      "snippet": "",
+      "points": 199,
+      "comments": 74
+    },
+    {
       "id": "afb5de3acfc7",
       "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
       "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
@@ -111,8 +121,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T19:56:25.000Z",
       "snippet": "",
-      "points": 212,
-      "comments": 104
+      "points": 214,
+      "comments": 107
     },
     {
       "id": "026de195031c",
@@ -121,8 +131,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T19:17:45.000Z",
       "snippet": "",
-      "points": 1124,
-      "comments": 393
+      "points": 1591,
+      "comments": 552
     },
     {
       "id": "cd2da7871ea3",
@@ -229,7 +239,7 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:43:24.000Z",
       "snippet": "",
-      "points": 334,
+      "points": 336,
       "comments": 108
     },
     {
@@ -239,8 +249,8 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:24:42.000Z",
       "snippet": "",
-      "points": 209,
-      "comments": 341
+      "points": 210,
+      "comments": 342
     },
     {
       "id": "838522de5eff",
@@ -249,7 +259,7 @@
       "source": "Hacker News",
       "date": "2026-12-23T13:19:20.000Z",
       "snippet": "",
-      "points": 595,
+      "points": 596,
       "comments": 188
     },
     {
@@ -275,16 +285,6 @@
       "source": "The Verge",
       "date": "2026-12-23T10:39:56.000Z",
       "snippet": "Using AI to code your own custom apps is slowly taking off, and now there's a phone that lets you vibe-code almost all of its software. The $99 Violet Phone from Immortal Protocols is designed to offer an alternative to…"
-    },
-    {
-      "id": "921f33a44e66",
-      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
-      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-      "source": "Hacker News",
-      "date": "2026-12-23T06:40:37.000Z",
-      "snippet": "",
-      "points": 228,
-      "comments": 201
     },
     {
       "id": "47c8b3394061",
