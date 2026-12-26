@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-26T10:00:53.677Z",
+  "updated": "2026-12-26T16:26:50.461Z",
   "count": 80,
   "items": [
+    {
+      "id": "b22f0f4dfc6c",
+      "title": "Turns Out OpenAI's Agents Going Rogue and Creating a Daughter Was Bologna",
+      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+      "source": "Hacker News",
+      "date": "2026-12-26T15:20:23.000Z",
+      "snippet": "",
+      "points": 116,
+      "comments": 50
+    },
+    {
+      "id": "4c240012d94f",
+      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "source": "Hacker News",
+      "date": "2026-12-26T06:21:09.000Z",
+      "snippet": "",
+      "points": 129,
+      "comments": 152
+    },
     {
       "id": "fd1532bd72be",
       "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
@@ -9,8 +29,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T01:55:21.000Z",
       "snippet": "",
-      "points": 86,
-      "comments": 99
+      "points": 91,
+      "comments": 104
     },
     {
       "id": "a8120882957d",
@@ -27,8 +47,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T23:17:07.000Z",
       "snippet": "",
-      "points": 194,
-      "comments": 123
+      "points": 234,
+      "comments": 163
     },
     {
       "id": "ed76c0b96ecd",
@@ -37,8 +57,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T19:58:31.000Z",
       "snippet": "",
-      "points": 376,
-      "comments": 240
+      "points": 437,
+      "comments": 276
     },
     {
       "id": "52fa28a560e8",
@@ -47,8 +67,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T17:35:19.000Z",
       "snippet": "",
-      "points": 70,
-      "comments": 6
+      "points": 78,
+      "comments": 8
     },
     {
       "id": "2f7888b38015",
@@ -93,7 +113,7 @@
       "source": "Hacker News",
       "date": "2026-12-24T20:02:13.000Z",
       "snippet": "",
-      "points": 521,
+      "points": 526,
       "comments": 231
     },
     {
@@ -139,32 +159,12 @@
       "snippet": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that…"
     },
     {
-      "id": "136f15c289a8",
-      "title": "OpenAI has banned composing music in Codex",
-      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
-      "source": "Hacker News",
-      "date": "2026-12-24T12:47:51.000Z",
-      "snippet": "",
-      "points": 358,
-      "comments": 224
-    },
-    {
       "id": "ec3aab4dd015",
       "title": "The night sky is not your server farm",
       "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
       "source": "The Verge",
       "date": "2026-12-24T12:00:00.000Z",
       "snippet": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution? Why not just blast the data centers where no one is…"
-    },
-    {
-      "id": "d259095bd86a",
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-      "source": "Hacker News",
-      "date": "2026-12-24T11:33:09.000Z",
-      "snippet": "",
-      "points": 1274,
-      "comments": 749
     },
     {
       "id": "59aa7564c363",
