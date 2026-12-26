@@ -1,7 +1,17 @@
 {
-  "updated": "2026-12-26T03:01:59.933Z",
+  "updated": "2026-12-26T10:00:53.677Z",
   "count": 80,
   "items": [
+    {
+      "id": "fd1532bd72be",
+      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Hacker News",
+      "date": "2026-12-26T01:55:21.000Z",
+      "snippet": "",
+      "points": 86,
+      "comments": 99
+    },
     {
       "id": "a8120882957d",
       "title": "2026 was the year AI pace-quitting became a thing",
@@ -17,8 +27,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T23:17:07.000Z",
       "snippet": "",
-      "points": 94,
-      "comments": 49
+      "points": 194,
+      "comments": 123
     },
     {
       "id": "ed76c0b96ecd",
@@ -27,18 +37,18 @@
       "source": "Hacker News",
       "date": "2026-12-25T19:58:31.000Z",
       "snippet": "",
-      "points": 240,
-      "comments": 137
+      "points": 376,
+      "comments": 240
     },
     {
-      "id": "04e6a0a12f20",
-      "title": "AI Is an Anti-Tool",
-      "url": "https://jairajdevadiga.com/ai-is-an-anti-tool/",
+      "id": "52fa28a560e8",
+      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
       "source": "Hacker News",
-      "date": "2026-12-25T16:21:01.000Z",
+      "date": "2026-12-25T17:35:19.000Z",
       "snippet": "",
-      "points": 57,
-      "comments": 41
+      "points": 70,
+      "comments": 6
     },
     {
       "id": "2f7888b38015",
@@ -47,8 +57,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T14:59:14.000Z",
       "snippet": "",
-      "points": 69,
-      "comments": 13
+      "points": 74,
+      "comments": 14
     },
     {
       "id": "c1091c55604d",
@@ -83,7 +93,7 @@
       "source": "Hacker News",
       "date": "2026-12-24T20:02:13.000Z",
       "snippet": "",
-      "points": 518,
+      "points": 521,
       "comments": 231
     },
     {
@@ -101,7 +111,7 @@
       "source": "Hacker News",
       "date": "2026-12-24T17:17:48.000Z",
       "snippet": "",
-      "points": 77,
+      "points": 78,
       "comments": 22
     },
     {
@@ -135,8 +145,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T12:47:51.000Z",
       "snippet": "",
-      "points": 354,
-      "comments": 222
+      "points": 358,
+      "comments": 224
     },
     {
       "id": "ec3aab4dd015",
@@ -153,8 +163,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T11:33:09.000Z",
       "snippet": "",
-      "points": 1270,
-      "comments": 748
+      "points": 1274,
+      "comments": 749
     },
     {
       "id": "59aa7564c363",
@@ -171,16 +181,6 @@
       "source": "MIT Technology Review",
       "date": "2026-12-24T10:00:00.000Z",
       "snippet": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software…"
-    },
-    {
-      "id": "ac82966bed0d",
-      "title": "Did OpenAI just ban Codex from composing music through code?",
-      "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
-      "source": "Hacker News",
-      "date": "2026-12-24T05:23:39.000Z",
-      "snippet": "",
-      "points": 200,
-      "comments": 76
     },
     {
       "id": "afb5de3acfc7",
