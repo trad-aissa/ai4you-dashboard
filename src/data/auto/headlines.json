@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-25T22:56:59.913Z",
+  "updated": "2026-12-26T03:01:59.933Z",
   "count": 80,
   "items": [
+    {
+      "id": "a8120882957d",
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "source": "TechCrunch",
+      "date": "2026-12-25T23:25:29.000Z",
+      "snippet": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond."
+    },
+    {
+      "id": "43bbe3d2f124",
+      "title": "Evil Attractor States in LLMs",
+      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "source": "Hacker News",
+      "date": "2026-12-25T23:17:07.000Z",
+      "snippet": "",
+      "points": 94,
+      "comments": 49
+    },
     {
       "id": "ed76c0b96ecd",
       "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
@@ -9,8 +27,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T19:58:31.000Z",
       "snippet": "",
-      "points": 99,
-      "comments": 74
+      "points": 240,
+      "comments": 137
     },
     {
       "id": "04e6a0a12f20",
@@ -19,8 +37,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T16:21:01.000Z",
       "snippet": "",
-      "points": 51,
-      "comments": 36
+      "points": 57,
+      "comments": 41
     },
     {
       "id": "2f7888b38015",
@@ -29,7 +47,7 @@
       "source": "Hacker News",
       "date": "2026-12-25T14:59:14.000Z",
       "snippet": "",
-      "points": 68,
+      "points": 69,
       "comments": 13
     },
     {
@@ -65,18 +83,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T20:02:13.000Z",
       "snippet": "",
-      "points": 515,
+      "points": 518,
       "comments": 231
-    },
-    {
-      "id": "228bca706af4",
-      "title": "Silicon Valley Is Debating Whether AI Should Rule Us",
-      "url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
-      "source": "Hacker News",
-      "date": "2026-12-24T18:55:36.000Z",
-      "snippet": "",
-      "points": 55,
-      "comments": 30
     },
     {
       "id": "dd87d41dc2fa",
@@ -127,8 +135,8 @@
       "source": "Hacker News",
       "date": "2026-12-24T12:47:51.000Z",
       "snippet": "",
-      "points": 351,
-      "comments": 221
+      "points": 354,
+      "comments": 222
     },
     {
       "id": "ec3aab4dd015",
@@ -145,7 +153,7 @@
       "source": "Hacker News",
       "date": "2026-12-24T11:33:09.000Z",
       "snippet": "",
-      "points": 1267,
+      "points": 1270,
       "comments": 748
     },
     {
@@ -493,14 +501,6 @@
       "source": "The Verge",
       "date": "2026-12-21T23:05:26.000Z",
       "snippet": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday…"
-    },
-    {
-      "id": "70e02b673f88",
-      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
-      "source": "TechCrunch",
-      "date": "2026-12-21T21:55:48.000Z",
-      "snippet": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making."
     },
     {
       "id": "937f66906ced",
