@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-27T00:50:51.907Z",
+  "updated": "2026-12-27T07:17:04.996Z",
   "count": 80,
   "items": [
+    {
+      "id": "319ab42324ca",
+      "title": "OSAI Defense: AI You Control, Not AI That Controls You",
+      "url": "https://osaidefense.org/",
+      "source": "Hacker News",
+      "date": "2026-12-27T04:16:32.000Z",
+      "snippet": "",
+      "points": 74,
+      "comments": 12
+    },
+    {
+      "id": "ca76c4c363a9",
+      "title": "US bill would require identity checks to download certain AI models",
+      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "source": "Hacker News",
+      "date": "2026-12-26T23:38:35.000Z",
+      "snippet": "",
+      "points": 119,
+      "comments": 61
+    },
     {
       "id": "1088c21ad796",
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
@@ -25,8 +45,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T16:19:19.000Z",
       "snippet": "",
-      "points": 747,
-      "comments": 318
+      "points": 957,
+      "comments": 384
     },
     {
       "id": "b22f0f4dfc6c",
@@ -35,8 +55,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T15:20:23.000Z",
       "snippet": "",
-      "points": 247,
-      "comments": 140
+      "points": 254,
+      "comments": 143
     },
     {
       "id": "4c240012d94f",
@@ -45,8 +65,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T06:21:09.000Z",
       "snippet": "",
-      "points": 179,
-      "comments": 191
+      "points": 206,
+      "comments": 211
     },
     {
       "id": "fd1532bd72be",
@@ -56,7 +76,7 @@
       "date": "2026-12-26T01:55:21.000Z",
       "snippet": "",
       "points": 91,
-      "comments": 105
+      "comments": 106
     },
     {
       "id": "a8120882957d",
@@ -74,7 +94,7 @@
       "date": "2026-12-25T23:17:07.000Z",
       "snippet": "",
       "points": 246,
-      "comments": 170
+      "comments": 171
     },
     {
       "id": "ed76c0b96ecd",
@@ -83,18 +103,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T19:58:31.000Z",
       "snippet": "",
-      "points": 463,
-      "comments": 289
-    },
-    {
-      "id": "1358ab1601ad",
-      "title": "Building a Private AI Homelab",
-      "url": "https://www.warman.life/blog/2026-12-25-private-ai-homelab/",
-      "source": "Hacker News",
-      "date": "2026-12-25T19:46:29.000Z",
-      "snippet": "",
-      "points": 62,
-      "comments": 21
+      "points": 466,
+      "comments": 293
     },
     {
       "id": "52fa28a560e8",
@@ -103,18 +113,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T17:35:19.000Z",
       "snippet": "",
-      "points": 80,
+      "points": 81,
       "comments": 9
-    },
-    {
-      "id": "04e6a0a12f20",
-      "title": "AI Is an Anti-Tool",
-      "url": "https://jairajdevadiga.com/ai-is-an-anti-tool/",
-      "source": "Hacker News",
-      "date": "2026-12-25T16:21:01.000Z",
-      "snippet": "",
-      "points": 60,
-      "comments": 44
     },
     {
       "id": "2f7888b38015",

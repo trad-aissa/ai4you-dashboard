@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T16:26:53.588Z",
+  "updated": "2026-12-27T07:17:12.509Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -755,6 +755,42 @@
   ],
   "codex": [
     {
+      "version": "0.181.0-alpha.27",
+      "title": "0.181.0-alpha.27",
+      "date": "2026-12-27T06:27:52.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27",
+      "bullets": [
+        "0.181.0-alpha.27"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.26",
+      "title": "0.181.0-alpha.26",
+      "date": "2026-12-27T04:49:32.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26",
+      "bullets": [
+        "0.181.0-alpha.26"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.25",
+      "title": "0.181.0-alpha.25",
+      "date": "2026-12-27T02:52:49.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25",
+      "bullets": [
+        "0.181.0-alpha.25"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.24",
+      "title": "0.181.0-alpha.24",
+      "date": "2026-12-27T01:07:08.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.24",
+      "bullets": [
+        "0.181.0-alpha.24"
+      ]
+    },
+    {
       "version": "0.181.0-alpha.23",
       "title": "0.181.0-alpha.23",
       "date": "2026-12-26T11:25:31.000Z",
@@ -893,42 +929,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.7",
       "bullets": [
         "0.181.0-alpha.7"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.6",
-      "title": "0.181.0-alpha.6",
-      "date": "2026-12-23T06:26:44.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
-      "bullets": [
-        "0.181.0-alpha.6"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.5",
-      "title": "0.181.0-alpha.5",
-      "date": "2026-12-23T04:45:28.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.5",
-      "bullets": [
-        "0.181.0-alpha.5"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.4",
-      "title": "0.181.0-alpha.4",
-      "date": "2026-12-23T03:08:10.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.4",
-      "bullets": [
-        "0.181.0-alpha.4"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.13",
-      "title": "0.181.0-alpha.13",
-      "date": "2026-12-23T23:41:55.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.13",
-      "bullets": [
-        "0.181.0-alpha.13"
       ]
     }
   ],
