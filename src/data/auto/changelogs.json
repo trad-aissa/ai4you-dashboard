@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:17:12.509Z",
+  "updated": "2026-12-27T14:41:22.760Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -755,6 +755,33 @@
   ],
   "codex": [
     {
+      "version": "0.181.0-alpha.30",
+      "title": "0.181.0-alpha.30",
+      "date": "2026-12-27T14:15:45.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+      "bullets": [
+        "0.181.0-alpha.30"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.29",
+      "title": "0.181.0-alpha.29",
+      "date": "2026-12-27T09:53:10.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29",
+      "bullets": [
+        "0.181.0-alpha.29"
+      ]
+    },
+    {
+      "version": "0.181.0-alpha.28",
+      "title": "0.181.0-alpha.28",
+      "date": "2026-12-27T08:18:49.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+      "bullets": [
+        "0.181.0-alpha.28"
+      ]
+    },
+    {
       "version": "0.181.0-alpha.27",
       "title": "0.181.0-alpha.27",
       "date": "2026-12-27T06:27:52.000Z",
@@ -902,33 +929,6 @@
         "Documented how app-server clients receive progress updates for long-running MCP tasks.",
         "Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. (#68969, #68970)",
         "Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. (#68619, #68620)"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.9",
-      "title": "0.181.0-alpha.9",
-      "date": "2026-12-23T13:02:14.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.9",
-      "bullets": [
-        "0.181.0-alpha.9"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.8",
-      "title": "0.181.0-alpha.8",
-      "date": "2026-12-23T11:08:25.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.8",
-      "bullets": [
-        "0.181.0-alpha.8"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.7",
-      "title": "0.181.0-alpha.7",
-      "date": "2026-12-23T09:14:45.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.7",
-      "bullets": [
-        "0.181.0-alpha.7"
       ]
     }
   ],
