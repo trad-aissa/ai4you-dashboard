@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-26T20:55:07.190Z",
+  "updated": "2026-12-27T00:50:51.907Z",
   "count": 80,
   "items": [
+    {
+      "id": "1088c21ad796",
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "source": "TechCrunch",
+      "date": "2026-12-26T21:30:32.000Z",
+      "snippet": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange."
+    },
     {
       "id": "a2c63a5590a1",
       "title": "Study finds AI chatbots abandon safe medical advice when users push back",
@@ -17,8 +25,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T16:19:19.000Z",
       "snippet": "",
-      "points": 519,
-      "comments": 207
+      "points": 747,
+      "comments": 318
     },
     {
       "id": "b22f0f4dfc6c",
@@ -27,8 +35,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T15:20:23.000Z",
       "snippet": "",
-      "points": 234,
-      "comments": 131
+      "points": 247,
+      "comments": 140
     },
     {
       "id": "4c240012d94f",
@@ -37,8 +45,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T06:21:09.000Z",
       "snippet": "",
-      "points": 146,
-      "comments": 169
+      "points": 179,
+      "comments": 191
     },
     {
       "id": "fd1532bd72be",
@@ -48,7 +56,7 @@
       "date": "2026-12-26T01:55:21.000Z",
       "snippet": "",
       "points": 91,
-      "comments": 104
+      "comments": 105
     },
     {
       "id": "a8120882957d",
@@ -65,8 +73,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T23:17:07.000Z",
       "snippet": "",
-      "points": 241,
-      "comments": 167
+      "points": 246,
+      "comments": 170
     },
     {
       "id": "ed76c0b96ecd",
@@ -75,8 +83,18 @@
       "source": "Hacker News",
       "date": "2026-12-25T19:58:31.000Z",
       "snippet": "",
-      "points": 451,
-      "comments": 286
+      "points": 463,
+      "comments": 289
+    },
+    {
+      "id": "1358ab1601ad",
+      "title": "Building a Private AI Homelab",
+      "url": "https://www.warman.life/blog/2026-12-25-private-ai-homelab/",
+      "source": "Hacker News",
+      "date": "2026-12-25T19:46:29.000Z",
+      "snippet": "",
+      "points": 62,
+      "comments": 21
     },
     {
       "id": "52fa28a560e8",
@@ -86,7 +104,7 @@
       "date": "2026-12-25T17:35:19.000Z",
       "snippet": "",
       "points": 80,
-      "comments": 8
+      "comments": 9
     },
     {
       "id": "04e6a0a12f20",
@@ -95,7 +113,7 @@
       "source": "Hacker News",
       "date": "2026-12-25T16:21:01.000Z",
       "snippet": "",
-      "points": 59,
+      "points": 60,
       "comments": 44
     },
     {
@@ -105,7 +123,7 @@
       "source": "Hacker News",
       "date": "2026-12-25T14:59:14.000Z",
       "snippet": "",
-      "points": 74,
+      "points": 76,
       "comments": 14
     },
     {
@@ -123,16 +141,6 @@
       "source": "TechCrunch",
       "date": "2026-12-24T22:32:42.000Z",
       "snippet": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital."
-    },
-    {
-      "id": "4f51a83d38ad",
-      "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
-      "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf",
-      "source": "Hacker News",
-      "date": "2026-12-24T22:16:21.000Z",
-      "snippet": "",
-      "points": 114,
-      "comments": 36
     },
     {
       "id": "dd87d41dc2fa",
@@ -437,14 +445,6 @@
       "source": "OpenAI",
       "date": "2026-12-22T12:00:00.000Z",
       "snippet": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
-    },
-    {
-      "id": "ea13722bb676",
-      "title": "Meta Muses can now talk to each other",
-      "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
-      "source": "The Verge",
-      "date": "2026-12-22T10:41:22.000Z",
-      "snippet": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and…"
     },
     {
       "id": "454545459dca",
