@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T19:48:53.531Z",
+  "updated": "2026-12-27T23:56:04.493Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -755,6 +755,15 @@
   ],
   "codex": [
     {
+      "version": "0.181.0-alpha.32",
+      "title": "0.181.0-alpha.32",
+      "date": "2026-12-27T20:21:22.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+      "bullets": [
+        "0.181.0-alpha.32"
+      ]
+    },
+    {
       "version": "0.181.0-alpha.31",
       "title": "0.181.0-alpha.31",
       "date": "2026-12-27T18:40:53.000Z",
@@ -905,15 +914,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
       "bullets": [
         "0.181.0-alpha.15"
-      ]
-    },
-    {
-      "version": "0.181.0-alpha.14",
-      "title": "0.181.0-alpha.14",
-      "date": "2026-12-24T01:39:17.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.14",
-      "bullets": [
-        "0.181.0-alpha.14"
       ]
     }
   ],

@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-27T19:48:51.397Z",
+  "updated": "2026-12-27T23:56:02.341Z",
   "count": 80,
   "items": [
+    {
+      "id": "9c96e181c491",
+      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "source": "TechCrunch",
+      "date": "2026-12-27T22:15:00.000Z",
+      "snippet": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\""
+    },
     {
       "id": "8e170930ce66",
       "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
@@ -9,6 +17,26 @@
       "source": "TechCrunch",
       "date": "2026-12-27T19:32:22.000Z",
       "snippet": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety."
+    },
+    {
+      "id": "1aaf3cbed4e5",
+      "title": "AI debt insurance cost surges to record level",
+      "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+      "source": "Hacker News",
+      "date": "2026-12-27T19:28:49.000Z",
+      "snippet": "",
+      "points": 147,
+      "comments": 80
+    },
+    {
+      "id": "e2a0e8235432",
+      "title": "Things AI won't do in 2027",
+      "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
+      "source": "Hacker News",
+      "date": "2026-12-27T19:18:59.000Z",
+      "snippet": "",
+      "points": 96,
+      "comments": 91
     },
     {
       "id": "27efa4f483e1",
@@ -25,8 +53,8 @@
       "source": "Google DeepMind",
       "date": "2026-12-27T14:50:31.000Z",
       "snippet": "",
-      "points": 136,
-      "comments": 157
+      "points": 166,
+      "comments": 187
     },
     {
       "id": "2439b5d51133",
@@ -35,8 +63,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T13:29:24.000Z",
       "snippet": "",
-      "points": 251,
-      "comments": 173
+      "points": 334,
+      "comments": 265
     },
     {
       "id": "d796101a6526",
@@ -45,8 +73,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T09:16:39.000Z",
       "snippet": "",
-      "points": 425,
-      "comments": 226
+      "points": 492,
+      "comments": 246
     },
     {
       "id": "acd902f271f8",
@@ -55,8 +83,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T04:46:00.000Z",
       "snippet": "",
-      "points": 126,
-      "comments": 64
+      "points": 139,
+      "comments": 68
     },
     {
       "id": "ca76c4c363a9",
@@ -65,7 +93,7 @@
       "source": "Hacker News",
       "date": "2026-12-26T23:38:35.000Z",
       "snippet": "",
-      "points": 134,
+      "points": 136,
       "comments": 73
     },
     {
@@ -91,8 +119,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T16:19:19.000Z",
       "snippet": "",
-      "points": 1151,
-      "comments": 450
+      "points": 1167,
+      "comments": 463
     },
     {
       "id": "b22f0f4dfc6c",
@@ -101,7 +129,7 @@
       "source": "Hacker News",
       "date": "2026-12-26T15:20:23.000Z",
       "snippet": "",
-      "points": 270,
+      "points": 272,
       "comments": 147
     },
     {
@@ -112,7 +140,7 @@
       "date": "2026-12-26T06:21:09.000Z",
       "snippet": "",
       "points": 215,
-      "comments": 224
+      "comments": 228
     },
     {
       "id": "fd1532bd72be",
@@ -131,26 +159,6 @@
       "source": "TechCrunch",
       "date": "2026-12-25T23:25:29.000Z",
       "snippet": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond."
-    },
-    {
-      "id": "43bbe3d2f124",
-      "title": "Evil Attractor States in LLMs",
-      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
-      "source": "Hacker News",
-      "date": "2026-12-25T23:17:07.000Z",
-      "snippet": "",
-      "points": 252,
-      "comments": 172
-    },
-    {
-      "id": "ed76c0b96ecd",
-      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-      "source": "Hacker News",
-      "date": "2026-12-25T19:58:31.000Z",
-      "snippet": "",
-      "points": 473,
-      "comments": 300
     },
     {
       "id": "c1091c55604d",
@@ -431,14 +439,6 @@
       "source": "TechCrunch",
       "date": "2026-12-22T15:45:15.000Z",
       "snippet": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family."
-    },
-    {
-      "id": "bb5b5535dff8",
-      "title": "Are we in the middle of the next crypto war?",
-      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
-      "source": "TechCrunch",
-      "date": "2026-12-22T15:00:00.000Z",
-      "snippet": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption."
     },
     {
       "id": "f3e7113f70ed",
