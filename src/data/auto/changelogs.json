@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T14:41:22.760Z",
+  "updated": "2026-12-27T19:48:53.531Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -755,6 +755,15 @@
   ],
   "codex": [
     {
+      "version": "0.181.0-alpha.31",
+      "title": "0.181.0-alpha.31",
+      "date": "2026-12-27T18:40:53.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31",
+      "bullets": [
+        "0.181.0-alpha.31"
+      ]
+    },
+    {
       "version": "0.181.0-alpha.30",
       "title": "0.181.0-alpha.30",
       "date": "2026-12-27T14:15:45.000Z",
@@ -905,30 +914,6 @@
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.14",
       "bullets": [
         "0.181.0-alpha.14"
-      ]
-    },
-    {
-      "version": "0.180.0",
-      "title": "0.180.0",
-      "date": "2026-12-23T01:47:07.000Z",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-      "bullets": [
-        "Added: Set reasoning effort with <code>--effort</code> in <code>codex exec</code> and <code>codex review</code>. Local runs also support <code>--verbosity</code> and <code>--reasoning-summary</code>. (#68370, #68374, #68378)",
-        "Added: Control service tier, approval reviewer, web search, and memory reads directly from local <code>codex exec</code> commands. (#68914, #68935, #68944, #68947)",
-        "Added: Eligible <code>workspace-write</code> sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies.",
-        "Added: Codex can follow long-running MCP tasks to completion and display live progress in the TUI and <code>codex exec</code>. (#68372, #68972)",
-        "Added: Start a new session, resume a thread by name or ID, or open settings while a turn is running.",
-        "Added: Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. (#68566, #68986, #68987)",
-        "Fixed <code>/export</code> silently omitting messages when conversation history was only partially loaded.",
-        "Fixed: Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review.",
-        "Fixed: Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows.",
-        "Fixed Enter and Backspace not working correctly in external editors on Windows.",
-        "Fixed: Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. (#68760, #68908)",
-        "Fixed Linux sandbox permission enforcement across symlinks and bind mounts, and prevented concurrent sandbox runs from removing mount points still in use. (#68890, #68907)",
-        "Added configuration examples for applying shared OpenTelemetry resource attributes to logs, traces, and metrics.",
-        "Documented how app-server clients receive progress updates for long-running MCP tasks.",
-        "Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. (#68969, #68970)",
-        "Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. (#68619, #68620)"
       ]
     }
   ],

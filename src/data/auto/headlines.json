@@ -1,7 +1,43 @@
 {
-  "updated": "2026-12-27T14:41:20.037Z",
+  "updated": "2026-12-27T19:48:51.397Z",
   "count": 80,
   "items": [
+    {
+      "id": "8e170930ce66",
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "source": "TechCrunch",
+      "date": "2026-12-27T19:32:22.000Z",
+      "snippet": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety."
+    },
+    {
+      "id": "27efa4f483e1",
+      "title": "Asia-Pacific ends 2026 on high cyber alert",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "source": "TechCrunch",
+      "date": "2026-12-27T17:00:00.000Z",
+      "snippet": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a string of data breaches puts millions of people’s personal information at risk across the region."
+    },
+    {
+      "id": "7ae5d5093d75",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source": "Google DeepMind",
+      "date": "2026-12-27T14:50:31.000Z",
+      "snippet": "",
+      "points": 136,
+      "comments": 157
+    },
+    {
+      "id": "2439b5d51133",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "source": "Hacker News",
+      "date": "2026-12-27T13:29:24.000Z",
+      "snippet": "",
+      "points": 251,
+      "comments": 173
+    },
     {
       "id": "d796101a6526",
       "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
@@ -9,8 +45,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T09:16:39.000Z",
       "snippet": "",
-      "points": 255,
-      "comments": 165
+      "points": 425,
+      "comments": 226
     },
     {
       "id": "acd902f271f8",
@@ -19,8 +55,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T04:46:00.000Z",
       "snippet": "",
-      "points": 85,
-      "comments": 47
+      "points": 126,
+      "comments": 64
     },
     {
       "id": "ca76c4c363a9",
@@ -29,8 +65,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T23:38:35.000Z",
       "snippet": "",
-      "points": 130,
-      "comments": 68
+      "points": 134,
+      "comments": 73
     },
     {
       "id": "1088c21ad796",
@@ -55,8 +91,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T16:19:19.000Z",
       "snippet": "",
-      "points": 1101,
-      "comments": 437
+      "points": 1151,
+      "comments": 450
     },
     {
       "id": "b22f0f4dfc6c",
@@ -65,8 +101,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T15:20:23.000Z",
       "snippet": "",
-      "points": 262,
-      "comments": 146
+      "points": 270,
+      "comments": 147
     },
     {
       "id": "4c240012d94f",
@@ -75,8 +111,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T06:21:09.000Z",
       "snippet": "",
-      "points": 213,
-      "comments": 217
+      "points": 215,
+      "comments": 224
     },
     {
       "id": "fd1532bd72be",
@@ -103,8 +139,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T23:17:07.000Z",
       "snippet": "",
-      "points": 250,
-      "comments": 171
+      "points": 252,
+      "comments": 172
     },
     {
       "id": "ed76c0b96ecd",
@@ -113,18 +149,8 @@
       "source": "Hacker News",
       "date": "2026-12-25T19:58:31.000Z",
       "snippet": "",
-      "points": 470,
-      "comments": 298
-    },
-    {
-      "id": "52fa28a560e8",
-      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-      "source": "Hacker News",
-      "date": "2026-12-25T17:35:19.000Z",
-      "snippet": "",
-      "points": 81,
-      "comments": 9
+      "points": 473,
+      "comments": 300
     },
     {
       "id": "c1091c55604d",
@@ -423,22 +449,6 @@
       "snippet": "An early assessment of Google DeepMind’s built-in security oversight agent."
     },
     {
-      "id": "5ea2b5edf09c",
-      "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
-      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
-      "source": "TechCrunch",
-      "date": "2026-12-22T13:33:18.000Z",
-      "snippet": "Meta’s Muse faces an antitrust challenge in India just days after its debut."
-    },
-    {
-      "id": "4f1781f0ccba",
-      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
-      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
-      "source": "The Verge",
-      "date": "2026-12-22T13:27:18.000Z",
-      "snippet": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and…"
-    },
-    {
       "id": "c0efd3bb69fc",
       "title": "An update on OpenAI’s approach to safety cases",
       "url": "https://openai.com/index/openai-safety-cases-update",
@@ -652,14 +662,6 @@
       "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
       "source": "Google DeepMind",
       "date": "2026-12-15T18:01:30.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "c082269cff0e",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-      "source": "Google DeepMind",
-      "date": "2026-12-15T17:53:30.000Z",
       "snippet": ""
     }
   ]
