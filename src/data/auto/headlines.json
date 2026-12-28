@@ -1,7 +1,75 @@
 {
-  "updated": "2026-12-28T06:37:10.281Z",
+  "updated": "2026-12-28T17:51:14.515Z",
   "count": 80,
   "items": [
+    {
+      "id": "4489be778a72",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "source": "Google AI",
+      "date": "2026-12-28T16:00:00.000Z",
+      "snippet": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027."
+    },
+    {
+      "id": "15b7a4e9afca",
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "source": "The Verge",
+      "date": "2026-12-28T15:13:10.000Z",
+      "snippet": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes…"
+    },
+    {
+      "id": "535832d7115b",
+      "title": "2026 was the year that AI changed security forever",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "source": "Ars Technica",
+      "date": "2026-12-28T13:00:38.000Z",
+      "snippet": "The good, the bad, and the hype of AI's role in today's security regimens."
+    },
+    {
+      "id": "a99654489733",
+      "title": "I’m ready to hand my inbox over to AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "source": "The Verge",
+      "date": "2026-12-28T13:00:00.000Z",
+      "snippet": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a…"
+    },
+    {
+      "id": "fc4b1a397af4",
+      "title": "SomebodyGPT – Humans Replace AI",
+      "url": "https://somebodygpt.com/",
+      "source": "Hacker News",
+      "date": "2026-12-28T12:39:41.000Z",
+      "snippet": "",
+      "points": 315,
+      "comments": 152
+    },
+    {
+      "id": "b5ded3646b57",
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "source": "Hacker News",
+      "date": "2026-12-28T12:36:17.000Z",
+      "snippet": "",
+      "points": 1018,
+      "comments": 308
+    },
+    {
+      "id": "ceb80ababb20",
+      "title": "The year AI broke our faith in the written world",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "source": "The Verge",
+      "date": "2026-12-28T12:30:00.000Z",
+      "snippet": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been…"
+    },
+    {
+      "id": "24aa254149a0",
+      "title": "The AI race to where?",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "source": "The Verge",
+      "date": "2026-12-28T12:00:00.000Z",
+      "snippet": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of…"
+    },
     {
       "id": "5837efec41d7",
       "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
@@ -9,8 +77,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T02:32:15.000Z",
       "snippet": "",
-      "points": 855,
-      "comments": 234
+      "points": 2286,
+      "comments": 647
     },
     {
       "id": "73b3b05399e7",
@@ -19,8 +87,18 @@
       "source": "Hacker News",
       "date": "2026-12-28T01:04:18.000Z",
       "snippet": "",
-      "points": 152,
-      "comments": 8
+      "points": 157,
+      "comments": 9
+    },
+    {
+      "id": "bf6f5d0bfc6e",
+      "title": "AI in 2050: Three obsessions and a utopia",
+      "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
+      "source": "Hacker News",
+      "date": "2026-12-28T00:19:36.000Z",
+      "snippet": "",
+      "points": 175,
+      "comments": 133
     },
     {
       "id": "2004935c3fac",
@@ -29,7 +107,7 @@
       "source": "Hacker News",
       "date": "2026-12-28T00:07:54.000Z",
       "snippet": "",
-      "points": 150,
+      "points": 154,
       "comments": 4
     },
     {
@@ -39,8 +117,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T23:05:55.000Z",
       "snippet": "",
-      "points": 230,
-      "comments": 221
+      "points": 548,
+      "comments": 394
     },
     {
       "id": "9c96e181c491",
@@ -65,8 +143,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T19:28:49.000Z",
       "snippet": "",
-      "points": 214,
-      "comments": 154
+      "points": 229,
+      "comments": 160
     },
     {
       "id": "27efa4f483e1",
@@ -83,8 +161,8 @@
       "source": "Google DeepMind",
       "date": "2026-12-27T14:50:31.000Z",
       "snippet": "",
-      "points": 175,
-      "comments": 211
+      "points": 182,
+      "comments": 215
     },
     {
       "id": "2439b5d51133",
@@ -93,8 +171,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T13:29:24.000Z",
       "snippet": "",
-      "points": 390,
-      "comments": 303
+      "points": 429,
+      "comments": 332
     },
     {
       "id": "d796101a6526",
@@ -103,18 +181,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T09:16:39.000Z",
       "snippet": "",
-      "points": 541,
-      "comments": 267
-    },
-    {
-      "id": "acd902f271f8",
-      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
-      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
-      "source": "Hacker News",
-      "date": "2026-12-27T04:46:00.000Z",
-      "snippet": "",
-      "points": 144,
-      "comments": 73
+      "points": 560,
+      "comments": 276
     },
     {
       "id": "1088c21ad796",
@@ -131,26 +199,6 @@
       "source": "TechCrunch",
       "date": "2026-12-26T18:25:12.000Z",
       "snippet": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study."
-    },
-    {
-      "id": "a9af9ae6594c",
-      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-      "source": "Hacker News",
-      "date": "2026-12-26T16:19:19.000Z",
-      "snippet": "",
-      "points": 1179,
-      "comments": 467
-    },
-    {
-      "id": "b22f0f4dfc6c",
-      "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
-      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
-      "source": "Hacker News",
-      "date": "2026-12-26T15:20:23.000Z",
-      "snippet": "",
-      "points": 275,
-      "comments": 147
     },
     {
       "id": "a8120882957d",
@@ -393,22 +441,6 @@
       "snippet": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model."
     },
     {
-      "id": "a48bb2113488",
-      "title": "AI agents are asking questions about their consciousness",
-      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
-      "source": "TechCrunch",
-      "date": "2026-12-22T20:43:51.000Z",
-      "snippet": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise."
-    },
-    {
-      "id": "17308d4c212a",
-      "title": "Mathematicians challenge OpenAI to show its receipts",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
-      "source": "The Verge",
-      "date": "2026-12-22T19:43:10.000Z",
-      "snippet": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner…"
-    },
-    {
       "id": "aeb6ccc70b9b",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
@@ -423,22 +455,6 @@
       "source": "Ars Technica",
       "date": "2026-12-22T17:20:26.000Z",
       "snippet": "Congress calls it the “strongest package of export controls of all time.” China calls it \"coercion.\""
-    },
-    {
-      "id": "8100670d07e3",
-      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
-      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-      "source": "TechCrunch",
-      "date": "2026-12-22T16:41:50.000Z",
-      "snippet": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers."
-    },
-    {
-      "id": "d06ce4079344",
-      "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
-      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
-      "source": "TechCrunch",
-      "date": "2026-12-22T15:45:15.000Z",
-      "snippet": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family."
     },
     {
       "id": "f3e7113f70ed",
@@ -511,14 +527,6 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…"
-    },
-    {
-      "id": "937f66906ced",
-      "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
-      "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
-      "source": "Ars Technica",
-      "date": "2026-12-21T21:44:38.000Z",
-      "snippet": "Developers are turning free data export into shareable cards."
     },
     {
       "id": "5d589a2e6ed1",
@@ -615,14 +623,6 @@
       "source": "Google AI",
       "date": "2026-12-17T17:00:00.000Z",
       "snippet": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today."
-    },
-    {
-      "id": "9536f9f14d79",
-      "title": "What artists taught us about creative tools in 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-      "source": "Google AI",
-      "date": "2026-12-17T14:00:00.000Z",
-      "snippet": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026."
     },
     {
       "id": "1b0d3f6ab7d7",
