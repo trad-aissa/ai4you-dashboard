@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-27T23:56:02.341Z",
+  "updated": "2026-12-28T06:37:10.281Z",
   "count": 80,
   "items": [
+    {
+      "id": "5837efec41d7",
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "source": "Hacker News",
+      "date": "2026-12-28T02:32:15.000Z",
+      "snippet": "",
+      "points": 855,
+      "comments": 234
+    },
+    {
+      "id": "73b3b05399e7",
+      "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
+      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+      "source": "Hacker News",
+      "date": "2026-12-28T01:04:18.000Z",
+      "snippet": "",
+      "points": 152,
+      "comments": 8
+    },
+    {
+      "id": "2004935c3fac",
+      "title": "Anthropic engineer argues Claude should have conditional lethal authority",
+      "url": "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
+      "source": "Hacker News",
+      "date": "2026-12-28T00:07:54.000Z",
+      "snippet": "",
+      "points": 150,
+      "comments": 4
+    },
+    {
+      "id": "594b78570a58",
+      "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+      "source": "Hacker News",
+      "date": "2026-12-27T23:05:55.000Z",
+      "snippet": "",
+      "points": 230,
+      "comments": 221
+    },
     {
       "id": "9c96e181c491",
       "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -25,18 +65,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T19:28:49.000Z",
       "snippet": "",
-      "points": 147,
-      "comments": 80
-    },
-    {
-      "id": "e2a0e8235432",
-      "title": "Things AI won't do in 2027",
-      "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
-      "source": "Hacker News",
-      "date": "2026-12-27T19:18:59.000Z",
-      "snippet": "",
-      "points": 96,
-      "comments": 91
+      "points": 214,
+      "comments": 154
     },
     {
       "id": "27efa4f483e1",
@@ -53,8 +83,8 @@
       "source": "Google DeepMind",
       "date": "2026-12-27T14:50:31.000Z",
       "snippet": "",
-      "points": 166,
-      "comments": 187
+      "points": 175,
+      "comments": 211
     },
     {
       "id": "2439b5d51133",
@@ -63,8 +93,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T13:29:24.000Z",
       "snippet": "",
-      "points": 334,
-      "comments": 265
+      "points": 390,
+      "comments": 303
     },
     {
       "id": "d796101a6526",
@@ -73,8 +103,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T09:16:39.000Z",
       "snippet": "",
-      "points": 492,
-      "comments": 246
+      "points": 541,
+      "comments": 267
     },
     {
       "id": "acd902f271f8",
@@ -83,17 +113,7 @@
       "source": "Hacker News",
       "date": "2026-12-27T04:46:00.000Z",
       "snippet": "",
-      "points": 139,
-      "comments": 68
-    },
-    {
-      "id": "ca76c4c363a9",
-      "title": "US bill would require identity checks to download certain AI models",
-      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
-      "source": "Hacker News",
-      "date": "2026-12-26T23:38:35.000Z",
-      "snippet": "",
-      "points": 136,
+      "points": 144,
       "comments": 73
     },
     {
@@ -119,8 +139,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T16:19:19.000Z",
       "snippet": "",
-      "points": 1167,
-      "comments": 463
+      "points": 1179,
+      "comments": 467
     },
     {
       "id": "b22f0f4dfc6c",
@@ -129,28 +149,8 @@
       "source": "Hacker News",
       "date": "2026-12-26T15:20:23.000Z",
       "snippet": "",
-      "points": 272,
+      "points": 275,
       "comments": 147
-    },
-    {
-      "id": "4c240012d94f",
-      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
-      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
-      "source": "Hacker News",
-      "date": "2026-12-26T06:21:09.000Z",
-      "snippet": "",
-      "points": 215,
-      "comments": 228
-    },
-    {
-      "id": "fd1532bd72be",
-      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-      "source": "Hacker News",
-      "date": "2026-12-26T01:55:21.000Z",
-      "snippet": "",
-      "points": 91,
-      "comments": 106
     },
     {
       "id": "a8120882957d",
