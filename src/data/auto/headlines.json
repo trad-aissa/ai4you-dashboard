@@ -1,7 +1,51 @@
 {
-  "updated": "2026-12-28T17:51:14.515Z",
+  "updated": "2026-12-29T01:55:22.787Z",
   "count": 80,
   "items": [
+    {
+      "id": "a5afb46d3620",
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "source": "TechCrunch",
+      "date": "2026-12-28T22:30:28.000Z",
+      "snippet": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats."
+    },
+    {
+      "id": "89a3a6fec923",
+      "title": "Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "source": "TechCrunch",
+      "date": "2026-12-28T21:27:00.000Z",
+      "snippet": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds."
+    },
+    {
+      "id": "92c771ae9b48",
+      "title": "Fraude – Anthropic Wall of Shame",
+      "url": "https://edison-land.github.io/fraude/?lang=en",
+      "source": "Hacker News",
+      "date": "2026-12-28T20:39:57.000Z",
+      "snippet": "",
+      "points": 405,
+      "comments": 84
+    },
+    {
+      "id": "6d30b833ec75",
+      "title": "Check if Claude's trojan ran on your device",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "source": "Hacker News",
+      "date": "2026-12-28T20:36:56.000Z",
+      "snippet": "",
+      "points": 682,
+      "comments": 230
+    },
+    {
+      "id": "c7432ebaf234",
+      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "source": "TechCrunch",
+      "date": "2026-12-28T20:33:01.000Z",
+      "snippet": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027."
+    },
     {
       "id": "4489be778a72",
       "title": "6 ways to stick to your 2027 resolutions with Search",
@@ -41,8 +85,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T12:39:41.000Z",
       "snippet": "",
-      "points": 315,
-      "comments": 152
+      "points": 378,
+      "comments": 177
     },
     {
       "id": "b5ded3646b57",
@@ -51,8 +95,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T12:36:17.000Z",
       "snippet": "",
-      "points": 1018,
-      "comments": 308
+      "points": 1825,
+      "comments": 533
     },
     {
       "id": "ceb80ababb20",
@@ -77,18 +121,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T02:32:15.000Z",
       "snippet": "",
-      "points": 2286,
-      "comments": 647
-    },
-    {
-      "id": "73b3b05399e7",
-      "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
-      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
-      "source": "Hacker News",
-      "date": "2026-12-28T01:04:18.000Z",
-      "snippet": "",
-      "points": 157,
-      "comments": 9
+      "points": 2922,
+      "comments": 764
     },
     {
       "id": "bf6f5d0bfc6e",
@@ -97,18 +131,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T00:19:36.000Z",
       "snippet": "",
-      "points": 175,
-      "comments": 133
-    },
-    {
-      "id": "2004935c3fac",
-      "title": "Anthropic engineer argues Claude should have conditional lethal authority",
-      "url": "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
-      "source": "Hacker News",
-      "date": "2026-12-28T00:07:54.000Z",
-      "snippet": "",
-      "points": 154,
-      "comments": 4
+      "points": 181,
+      "comments": 151
     },
     {
       "id": "594b78570a58",
@@ -117,8 +141,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T23:05:55.000Z",
       "snippet": "",
-      "points": 548,
-      "comments": 394
+      "points": 592,
+      "comments": 424
     },
     {
       "id": "9c96e181c491",
@@ -143,8 +167,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T19:28:49.000Z",
       "snippet": "",
-      "points": 229,
-      "comments": 160
+      "points": 236,
+      "comments": 164
     },
     {
       "id": "27efa4f483e1",
@@ -161,8 +185,8 @@
       "source": "Google DeepMind",
       "date": "2026-12-27T14:50:31.000Z",
       "snippet": "",
-      "points": 182,
-      "comments": 215
+      "points": 183,
+      "comments": 219
     },
     {
       "id": "2439b5d51133",
@@ -171,8 +195,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T13:29:24.000Z",
       "snippet": "",
-      "points": 429,
-      "comments": 332
+      "points": 433,
+      "comments": 341
     },
     {
       "id": "d796101a6526",
@@ -181,7 +205,7 @@
       "source": "Hacker News",
       "date": "2026-12-27T09:16:39.000Z",
       "snippet": "",
-      "points": 560,
+      "points": 568,
       "comments": 276
     },
     {
@@ -190,7 +214,7 @@
       "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
       "source": "TechCrunch",
       "date": "2026-12-26T21:30:32.000Z",
-      "snippet": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange."
+      "snippet": "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange."
     },
     {
       "id": "a2c63a5590a1",
@@ -393,14 +417,6 @@
       "snippet": "Timeback is \"the single best product I've ever built, in four decades, by far.\" - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student at Alpha School, a school so…"
     },
     {
-      "id": "6c0ddd2485f4",
-      "title": "This $99 phone has a vibe-codable OS",
-      "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
-      "source": "The Verge",
-      "date": "2026-12-23T10:39:56.000Z",
-      "snippet": "Using AI to code your own custom apps is slowly taking off, and now there's a phone that lets you vibe-code almost all of its software. The $99 Violet Phone from Immortal Protocols is designed to offer an alternative to…"
-    },
-    {
       "id": "47c8b3394061",
       "title": "Animating worlds",
       "url": "https://openai.com/index/animating-worlds",
@@ -423,22 +439,6 @@
       "source": "Simon Willison",
       "date": "2026-12-22T23:53:09.000Z",
       "snippet": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude"
-    },
-    {
-      "id": "21babb00ff7f",
-      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-      "source": "The Verge",
-      "date": "2026-12-22T22:54:35.000Z",
-      "snippet": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission…"
-    },
-    {
-      "id": "560831b9404a",
-      "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
-      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
-      "source": "TechCrunch",
-      "date": "2026-12-22T21:13:30.000Z",
-      "snippet": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model."
     },
     {
       "id": "aeb6ccc70b9b",
