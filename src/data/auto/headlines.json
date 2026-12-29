@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-29T01:55:22.787Z",
+  "updated": "2026-12-29T09:38:16.485Z",
   "count": 80,
   "items": [
+    {
+      "id": "bad9927a124a",
+      "title": "Every \"rogue AI\" incident was prompted to go rogue",
+      "url": "https://emeraldbook.org/news/dec-2526-2/",
+      "source": "Hacker News",
+      "date": "2026-12-29T04:13:21.000Z",
+      "snippet": "",
+      "points": 340,
+      "comments": 166
+    },
+    {
+      "id": "02098b1a61cb",
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source": "Hacker News",
+      "date": "2026-12-29T01:18:53.000Z",
+      "snippet": "",
+      "points": 591,
+      "comments": 403
+    },
     {
       "id": "a5afb46d3620",
       "title": "AI’s gift to workers in 2027 could be more security holes to patch",
@@ -25,18 +45,18 @@
       "source": "Hacker News",
       "date": "2026-12-28T20:39:57.000Z",
       "snippet": "",
-      "points": 405,
-      "comments": 84
+      "points": 493,
+      "comments": 95
     },
     {
       "id": "6d30b833ec75",
-      "title": "Check if Claude's trojan ran on your device",
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
       "url": "https://github.com/LayoutXML/Umber-Finch-check",
       "source": "Hacker News",
       "date": "2026-12-28T20:36:56.000Z",
       "snippet": "",
-      "points": 682,
-      "comments": 230
+      "points": 947,
+      "comments": 326
     },
     {
       "id": "c7432ebaf234",
@@ -85,7 +105,7 @@
       "source": "Hacker News",
       "date": "2026-12-28T12:39:41.000Z",
       "snippet": "",
-      "points": 378,
+      "points": 389,
       "comments": 177
     },
     {
@@ -95,8 +115,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T12:36:17.000Z",
       "snippet": "",
-      "points": 1825,
-      "comments": 533
+      "points": 1978,
+      "comments": 571
     },
     {
       "id": "ceb80ababb20",
@@ -121,18 +141,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T02:32:15.000Z",
       "snippet": "",
-      "points": 2922,
-      "comments": 764
-    },
-    {
-      "id": "bf6f5d0bfc6e",
-      "title": "AI in 2050: Three obsessions and a utopia",
-      "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
-      "source": "Hacker News",
-      "date": "2026-12-28T00:19:36.000Z",
-      "snippet": "",
-      "points": 181,
-      "comments": 151
+      "points": 3003,
+      "comments": 788
     },
     {
       "id": "594b78570a58",
@@ -141,8 +151,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T23:05:55.000Z",
       "snippet": "",
-      "points": 592,
-      "comments": 424
+      "points": 619,
+      "comments": 438
     },
     {
       "id": "9c96e181c491",
@@ -167,8 +177,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T19:28:49.000Z",
       "snippet": "",
-      "points": 236,
-      "comments": 164
+      "points": 237,
+      "comments": 166
     },
     {
       "id": "27efa4f483e1",
@@ -186,7 +196,7 @@
       "date": "2026-12-27T14:50:31.000Z",
       "snippet": "",
       "points": 183,
-      "comments": 219
+      "comments": 221
     },
     {
       "id": "2439b5d51133",
@@ -195,18 +205,8 @@
       "source": "Hacker News",
       "date": "2026-12-27T13:29:24.000Z",
       "snippet": "",
-      "points": 433,
+      "points": 434,
       "comments": 341
-    },
-    {
-      "id": "d796101a6526",
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "url": "https://www.nippon.com/en/articles/-/58275",
-      "source": "Hacker News",
-      "date": "2026-12-27T09:16:39.000Z",
-      "snippet": "",
-      "points": 568,
-      "comments": 276
     },
     {
       "id": "1088c21ad796",
