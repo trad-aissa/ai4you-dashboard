@@ -1,7 +1,41 @@
 {
-  "updated": "2026-12-29T18:02:42.771Z",
+  "updated": "2026-12-29T23:40:45.195Z",
   "count": 80,
   "items": [
+    {
+      "id": "64ebc72ed8fe",
+      "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "source": "TechCrunch",
+      "date": "2026-12-29T23:23:56.000Z",
+      "snippet": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech."
+    },
+    {
+      "id": "f8c877cc7fa4",
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "source": "The Verge",
+      "date": "2026-12-29T22:44:41.000Z",
+      "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…"
+    },
+    {
+      "id": "9228559bb965",
+      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "source": "TechCrunch",
+      "date": "2026-12-29T20:15:00.000Z",
+      "snippet": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years."
+    },
+    {
+      "id": "316265e313d8",
+      "title": "Why Anthropic is a bad company",
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "source": "Hacker News",
+      "date": "2026-12-29T18:35:08.000Z",
+      "snippet": "",
+      "points": 592,
+      "comments": 251
+    },
     {
       "id": "7bb400675315",
       "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
@@ -41,8 +75,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T14:26:54.000Z",
       "snippet": "",
-      "points": 508,
-      "comments": 209
+      "points": 879,
+      "comments": 391
     },
     {
       "id": "4079601c7c4d",
@@ -85,8 +119,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T11:37:46.000Z",
       "snippet": "",
-      "points": 530,
-      "comments": 293
+      "points": 683,
+      "comments": 383
     },
     {
       "id": "711573dcb633",
@@ -95,8 +129,8 @@
       "source": "The Verge",
       "date": "2026-12-29T11:11:29.000Z",
       "snippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The…",
-      "points": 460,
-      "comments": 184
+      "points": 621,
+      "comments": 243
     },
     {
       "id": "bad9927a124a",
@@ -105,8 +139,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T04:13:21.000Z",
       "snippet": "",
-      "points": 431,
-      "comments": 212
+      "points": 455,
+      "comments": 226
     },
     {
       "id": "02098b1a61cb",
@@ -115,8 +149,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T01:18:53.000Z",
       "snippet": "",
-      "points": 1025,
-      "comments": 718
+      "points": 1084,
+      "comments": 756
     },
     {
       "id": "a5afb46d3620",
@@ -141,8 +175,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T20:39:57.000Z",
       "snippet": "",
-      "points": 523,
-      "comments": 106
+      "points": 527,
+      "comments": 109
     },
     {
       "id": "6d30b833ec75",
@@ -151,8 +185,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T20:36:56.000Z",
       "snippet": "",
-      "points": 1104,
-      "comments": 372
+      "points": 1125,
+      "comments": 383
     },
     {
       "id": "c7432ebaf234",
@@ -201,8 +235,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T12:36:17.000Z",
       "snippet": "",
-      "points": 2027,
-      "comments": 587
+      "points": 2041,
+      "comments": 590
     },
     {
       "id": "ceb80ababb20",
@@ -227,18 +261,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T02:32:15.000Z",
       "snippet": "",
-      "points": 3048,
+      "points": 3066,
       "comments": 807
-    },
-    {
-      "id": "594b78570a58",
-      "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
-      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
-      "source": "Hacker News",
-      "date": "2026-12-27T23:05:55.000Z",
-      "snippet": "",
-      "points": 624,
-      "comments": 444
     },
     {
       "id": "9c96e181c491",
@@ -393,14 +417,6 @@
       "snippet": "Without good prompts, AI writes too many words too quickly."
     },
     {
-      "id": "f5c85fb931b0",
-      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
-      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-      "source": "TechCrunch",
-      "date": "2026-12-23T18:12:10.000Z",
-      "snippet": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them."
-    },
-    {
       "id": "1ba380494426",
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
       "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
@@ -423,14 +439,6 @@
       "source": "MIT Technology Review",
       "date": "2026-12-23T17:00:00.000Z",
       "snippet": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy. Ramírez knew his son Edson had…"
-    },
-    {
-      "id": "c5dd11cfe308",
-      "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
-      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-      "source": "TechCrunch",
-      "date": "2026-12-23T16:43:29.000Z",
-      "snippet": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses."
     },
     {
       "id": "eb57984e46fa",
@@ -655,14 +663,6 @@
       "source": "Simon Willison",
       "date": "2026-12-15T23:54:07.000Z",
       "snippet": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back…"
-    },
-    {
-      "id": "b69a3a9d6ad2",
-      "title": "datasette-agent-sandbox-sprites 0.1a0",
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
-      "source": "Simon Willison",
-      "date": "2026-12-15T22:58:14.000Z",
-      "snippet": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags…"
     }
   ]
 }
