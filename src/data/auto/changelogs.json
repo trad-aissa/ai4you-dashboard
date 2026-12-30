@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T17:51:20.793Z",
+  "updated": "2026-12-30T21:26:49.945Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -1248,6 +1248,29 @@
   ],
   "openai-sdk": [
     {
+      "version": "7.83.0",
+      "date": "2026-12-30T20:55:05.000Z",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.83.0",
+      "bullets": [
+        "Changed: // Replace client.models.list({ path: '/gateway/models' }) with this call.",
+        "Changed: await client.models.list({}, { path: '/gateway/models' });",
+        "Changed: // With filters, pass an empty options object if you have no overrides.",
+        "Changed: await client.models.list({ limit: 20, order: 'desc' }, {});",
+        "Added: Paginate **Models** results with <code>after</code>, <code>limit</code>, and <code>order</code>, or iterate automatically with <code>for await</code>. Pages can include <code>first_id</code>, <code>last_id</code>, and <code>has_more</code>. (#3392) (92de0af)",
+        "Added: Use <code>gpt-6.2-cyber</code> in the SDK’s **model types**.",
+        "Added: Start **agent sessions** with user, developer, and assistant messages, historical function calls, and their outputs. Assistant messages can specify a <code>commentary</code> or <code>final_answer</code> phase.",
+        "Added: Handle two new **session turn errors**, <code>api_key_spend_limit_exceeded</code> and <code>audio_input_unavailable</code>.",
+        "Added: Receive the session, turn, and function call IDs in the new <code>agent.session.async_action_requested</code> **webhook**.",
+        "Added: Retrieve organization and project **API key expiry policies**, including the effective project limit and its source.",
+        "Added: Read **project Cyber access** settings, update Daybreak Blue access, and inspect previous and current Daybreak settings in project audit logs.",
+        "Added: See costs before discounts and incentives in <code>list_amount</code> and use <code>CostModelFamily</code> for **Costs** filters.",
+        "Added: Set <code>access_programs.cyber</code> when counting input tokens in the stable and beta **Responses APIs**.",
+        "Added: Adjust **Live** audio output gain with <code>gain_db</code>, read billable video duration in <code>video_seconds</code>, and receive Instant Connect application data in <code>app</code> on <code>live.transport.connected</code> webhooks.",
+        "Added: **node:** support Node.js 26 LTS and announce Node.js 22 EOL for April 30, 2027 (#3087) (fd89a26)",
+        "Added: **streaming:** include the choice index in chat tool argument events (#3363) (75d5c9d)"
+      ]
+    },
+    {
       "version": "7.82.1",
       "date": "2026-12-23T02:50:24.000Z",
       "url": "https://github.com/openai/openai-node/releases/tag/v7.82.1",
@@ -1380,21 +1403,6 @@
         "Added: **api:** flag mixed query parameters and request options (#3270) (befe4b3)",
         "Added: **api:** support agent session expiration (#3271) (e341595)",
         "Added: expose retry waits and call summaries in the TypeScript SDK (#3268) (50d78b1)"
-      ]
-    },
-    {
-      "version": "7.73.0",
-      "date": "2026-12-11T19:44:19.000Z",
-      "url": "https://github.com/openai/openai-node/releases/tag/v7.73.0",
-      "bullets": [
-        "Added: **api:** add GPT-6.3 Astra to Responses and Chat Completions (cd99538)",
-        "Added: **api:** add hosted and client-side video reads (cd99538)",
-        "Added: **api:** add organization and project text watermarking settings (#3265) (6e66b0c)",
-        "Added: **api:** add persistent reasoning and clock tools to Responses (cd99538)",
-        "Added: **api:** add Responses audio inputs and WebSocket audio buffering (cd99538)",
-        "Added: **api:** add three Healthcare models for Responses (cd99538)",
-        "**api:** use native constants for more fixed schema values (#3262) (029eed5)",
-        "**ci:** document the Windows Steady bootstrap fallback (#3264) (2f056f9)"
       ]
     }
   ],

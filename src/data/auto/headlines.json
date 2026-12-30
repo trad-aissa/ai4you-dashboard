@@ -1,7 +1,35 @@
 {
-  "updated": "2026-12-30T15:13:00.267Z",
+  "updated": "2026-12-30T21:26:48.187Z",
   "count": 80,
   "items": [
+    {
+      "id": "e8489d1ec8db",
+      "title": "SpaceX used Anthropic AI to train Grok",
+      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "source": "Hacker News",
+      "date": "2026-12-30T18:09:34.000Z",
+      "snippet": "",
+      "points": 324,
+      "comments": 218
+    },
+    {
+      "id": "067a916093b3",
+      "title": "How LLMs work, an intuitive and visual guide",
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "source": "Hacker News",
+      "date": "2026-12-30T16:38:29.000Z",
+      "snippet": "",
+      "points": 471,
+      "comments": 93
+    },
+    {
+      "id": "d790ec403df2",
+      "title": "How to get the AI pop-ups in your Google Docs to go away",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "source": "TechCrunch",
+      "date": "2026-12-30T15:27:00.000Z",
+      "snippet": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away."
+    },
     {
       "id": "cbb9f8e25f6f",
       "title": "Google’s Gemini AI code breach is being investigated by the FBI",
@@ -41,8 +69,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T04:39:27.000Z",
       "snippet": "",
-      "points": 919,
-      "comments": 382
+      "points": 1331,
+      "comments": 557
     },
     {
       "id": "3935416eb397",
@@ -51,8 +79,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T01:09:28.000Z",
       "snippet": "",
-      "points": 239,
-      "comments": 266
+      "points": 253,
+      "comments": 289
     },
     {
       "id": "fe00794231f4",
@@ -77,8 +105,8 @@
       "source": "The Verge",
       "date": "2026-12-29T22:44:41.000Z",
       "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…",
-      "points": 22,
-      "comments": 14
+      "points": 23,
+      "comments": 15
     },
     {
       "id": "9228559bb965",
@@ -95,8 +123,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T18:35:08.000Z",
       "snippet": "",
-      "points": 747,
-      "comments": 351
+      "points": 768,
+      "comments": 360
     },
     {
       "id": "7bb400675315",
@@ -137,8 +165,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T14:26:54.000Z",
       "snippet": "",
-      "points": 984,
-      "comments": 433
+      "points": 1011,
+      "comments": 442
     },
     {
       "id": "4079601c7c4d",
@@ -181,8 +209,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T11:37:46.000Z",
       "snippet": "",
-      "points": 713,
-      "comments": 416
+      "points": 719,
+      "comments": 422
     },
     {
       "id": "711573dcb633",
@@ -191,8 +219,8 @@
       "source": "The Verge",
       "date": "2026-12-29T11:11:29.000Z",
       "snippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The…",
-      "points": 655,
-      "comments": 260
+      "points": 661,
+      "comments": 265
     },
     {
       "id": "bad9927a124a",
@@ -201,8 +229,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T04:13:21.000Z",
       "snippet": "",
-      "points": 469,
-      "comments": 238
+      "points": 472,
+      "comments": 240
     },
     {
       "id": "02098b1a61cb",
@@ -211,8 +239,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T01:18:53.000Z",
       "snippet": "",
-      "points": 1103,
-      "comments": 772
+      "points": 1115,
+      "comments": 780
     },
     {
       "id": "a5afb46d3620",
@@ -229,26 +257,6 @@
       "source": "TechCrunch",
       "date": "2026-12-28T21:27:00.000Z",
       "snippet": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds."
-    },
-    {
-      "id": "92c771ae9b48",
-      "title": "Fraude – Anthropic Wall of Shame",
-      "url": "https://edison-land.github.io/fraude/?lang=en",
-      "source": "Hacker News",
-      "date": "2026-12-28T20:39:57.000Z",
-      "snippet": "",
-      "points": 532,
-      "comments": 117
-    },
-    {
-      "id": "6d30b833ec75",
-      "title": "Check if Claude Desktop's hidden device check ran on your computer",
-      "url": "https://github.com/LayoutXML/Umber-Finch-check",
-      "source": "Hacker News",
-      "date": "2026-12-28T20:36:56.000Z",
-      "snippet": "",
-      "points": 1144,
-      "comments": 390
     },
     {
       "id": "c7432ebaf234",
@@ -417,6 +425,14 @@
       "source": "MIT Technology Review",
       "date": "2026-12-24T10:00:00.000Z",
       "snippet": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software…"
+    },
+    {
+      "id": "afb5de3acfc7",
+      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "source": "TechCrunch",
+      "date": "2026-12-23T22:19:38.000Z",
+      "snippet": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X."
     },
     {
       "id": "a22e85875d45",
@@ -648,22 +664,6 @@
       "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
       "source": "Hugging Face",
       "date": "2026-12-17T17:52:43.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "1b0d3f6ab7d7",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "source": "Google DeepMind",
-      "date": "2026-12-16T20:03:38.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "486cd75f8f63",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "source": "Google DeepMind",
-      "date": "2026-12-16T16:00:35.000Z",
       "snippet": ""
     }
   ]
