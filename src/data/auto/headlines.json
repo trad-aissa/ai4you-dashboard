@@ -1,7 +1,59 @@
 {
-  "updated": "2026-12-30T06:30:48.466Z",
+  "updated": "2026-12-30T15:13:00.267Z",
   "count": 80,
   "items": [
+    {
+      "id": "cbb9f8e25f6f",
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "source": "The Verge",
+      "date": "2026-12-30T14:28:47.000Z",
+      "snippet": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports…"
+    },
+    {
+      "id": "14b2d5809146",
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "source": "The Verge",
+      "date": "2026-12-30T13:00:00.000Z",
+      "snippet": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The…"
+    },
+    {
+      "id": "8914a7e81871",
+      "title": "The year AI hacked it all",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "source": "The Verge",
+      "date": "2026-12-30T12:00:00.000Z",
+      "snippet": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in…"
+    },
+    {
+      "id": "b0383381971f",
+      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "source": "The Verge",
+      "date": "2026-12-30T11:00:48.000Z",
+      "snippet": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be…"
+    },
+    {
+      "id": "5d15ba3af120",
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+      "source": "Hacker News",
+      "date": "2026-12-30T04:39:27.000Z",
+      "snippet": "",
+      "points": 919,
+      "comments": 382
+    },
+    {
+      "id": "3935416eb397",
+      "title": "ChatGPT is not your friend",
+      "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html",
+      "source": "Hacker News",
+      "date": "2026-12-30T01:09:28.000Z",
+      "snippet": "",
+      "points": 239,
+      "comments": 266
+    },
     {
       "id": "fe00794231f4",
       "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
@@ -25,8 +77,8 @@
       "source": "The Verge",
       "date": "2026-12-29T22:44:41.000Z",
       "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…",
-      "points": 21,
-      "comments": 13
+      "points": 22,
+      "comments": 14
     },
     {
       "id": "9228559bb965",
@@ -43,8 +95,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T18:35:08.000Z",
       "snippet": "",
-      "points": 679,
-      "comments": 308
+      "points": 747,
+      "comments": 351
     },
     {
       "id": "7bb400675315",
@@ -85,8 +137,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T14:26:54.000Z",
       "snippet": "",
-      "points": 932,
-      "comments": 413
+      "points": 984,
+      "comments": 433
     },
     {
       "id": "4079601c7c4d",
@@ -129,8 +181,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T11:37:46.000Z",
       "snippet": "",
-      "points": 704,
-      "comments": 405
+      "points": 713,
+      "comments": 416
     },
     {
       "id": "711573dcb633",
@@ -139,8 +191,8 @@
       "source": "The Verge",
       "date": "2026-12-29T11:11:29.000Z",
       "snippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The…",
-      "points": 642,
-      "comments": 254
+      "points": 655,
+      "comments": 260
     },
     {
       "id": "bad9927a124a",
@@ -149,8 +201,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T04:13:21.000Z",
       "snippet": "",
-      "points": 464,
-      "comments": 237
+      "points": 469,
+      "comments": 238
     },
     {
       "id": "02098b1a61cb",
@@ -159,8 +211,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T01:18:53.000Z",
       "snippet": "",
-      "points": 1093,
-      "comments": 766
+      "points": 1103,
+      "comments": 772
     },
     {
       "id": "a5afb46d3620",
@@ -185,8 +237,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T20:39:57.000Z",
       "snippet": "",
-      "points": 530,
-      "comments": 116
+      "points": 532,
+      "comments": 117
     },
     {
       "id": "6d30b833ec75",
@@ -195,8 +247,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T20:36:56.000Z",
       "snippet": "",
-      "points": 1132,
-      "comments": 386
+      "points": 1144,
+      "comments": 390
     },
     {
       "id": "c7432ebaf234",
@@ -237,26 +289,6 @@
       "source": "The Verge",
       "date": "2026-12-28T13:00:00.000Z",
       "snippet": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a…"
-    },
-    {
-      "id": "fc4b1a397af4",
-      "title": "SomebodyGPT – Humans Replace AI",
-      "url": "https://somebodygpt.com/",
-      "source": "Hacker News",
-      "date": "2026-12-28T12:39:41.000Z",
-      "snippet": "",
-      "points": 399,
-      "comments": 181
-    },
-    {
-      "id": "b5ded3646b57",
-      "title": "Anthropic is stealing researchers' work and banning their accounts?",
-      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
-      "source": "Hacker News",
-      "date": "2026-12-28T12:36:17.000Z",
-      "snippet": "",
-      "points": 2049,
-      "comments": 593
     },
     {
       "id": "ceb80ababb20",
@@ -379,44 +411,12 @@
       "snippet": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that…"
     },
     {
-      "id": "ec3aab4dd015",
-      "title": "The night sky is not your server farm",
-      "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-      "source": "The Verge",
-      "date": "2026-12-24T12:00:00.000Z",
-      "snippet": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution? Why not just blast the data centers where no one is…"
-    },
-    {
-      "id": "59aa7564c363",
-      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-      "source": "The Verge",
-      "date": "2026-12-24T10:50:37.000Z",
-      "snippet": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and…"
-    },
-    {
       "id": "28332c26199e",
       "title": "AI is giving people an extreme case of future shock",
       "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
       "source": "MIT Technology Review",
       "date": "2026-12-24T10:00:00.000Z",
       "snippet": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software…"
-    },
-    {
-      "id": "afb5de3acfc7",
-      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
-      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-      "source": "TechCrunch",
-      "date": "2026-12-23T22:19:38.000Z",
-      "snippet": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X."
-    },
-    {
-      "id": "cd2da7871ea3",
-      "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-      "source": "TechCrunch",
-      "date": "2026-12-23T18:51:10.000Z",
-      "snippet": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the…"
     },
     {
       "id": "a22e85875d45",
