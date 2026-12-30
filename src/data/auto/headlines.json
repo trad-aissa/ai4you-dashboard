@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-29T23:40:45.195Z",
+  "updated": "2026-12-30T06:30:48.466Z",
   "count": 80,
   "items": [
+    {
+      "id": "fe00794231f4",
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "source": "TechCrunch",
+      "date": "2026-12-30T00:02:26.000Z",
+      "snippet": "If you think anything is private anymore, ask Alexandr Wang how his day is going."
+    },
     {
       "id": "64ebc72ed8fe",
       "title": "We dug, we pestered, we published: our favorite scoops of 2026",
@@ -16,7 +24,9 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
       "source": "The Verge",
       "date": "2026-12-29T22:44:41.000Z",
-      "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…"
+      "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…",
+      "points": 21,
+      "comments": 13
     },
     {
       "id": "9228559bb965",
@@ -33,8 +43,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T18:35:08.000Z",
       "snippet": "",
-      "points": 592,
-      "comments": 251
+      "points": 679,
+      "comments": 308
     },
     {
       "id": "7bb400675315",
@@ -75,8 +85,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T14:26:54.000Z",
       "snippet": "",
-      "points": 879,
-      "comments": 391
+      "points": 932,
+      "comments": 413
     },
     {
       "id": "4079601c7c4d",
@@ -119,8 +129,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T11:37:46.000Z",
       "snippet": "",
-      "points": 683,
-      "comments": 383
+      "points": 704,
+      "comments": 405
     },
     {
       "id": "711573dcb633",
@@ -129,8 +139,8 @@
       "source": "The Verge",
       "date": "2026-12-29T11:11:29.000Z",
       "snippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The…",
-      "points": 621,
-      "comments": 243
+      "points": 642,
+      "comments": 254
     },
     {
       "id": "bad9927a124a",
@@ -139,8 +149,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T04:13:21.000Z",
       "snippet": "",
-      "points": 455,
-      "comments": 226
+      "points": 464,
+      "comments": 237
     },
     {
       "id": "02098b1a61cb",
@@ -149,8 +159,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T01:18:53.000Z",
       "snippet": "",
-      "points": 1084,
-      "comments": 756
+      "points": 1093,
+      "comments": 766
     },
     {
       "id": "a5afb46d3620",
@@ -175,8 +185,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T20:39:57.000Z",
       "snippet": "",
-      "points": 527,
-      "comments": 109
+      "points": 530,
+      "comments": 116
     },
     {
       "id": "6d30b833ec75",
@@ -185,8 +195,8 @@
       "source": "Hacker News",
       "date": "2026-12-28T20:36:56.000Z",
       "snippet": "",
-      "points": 1125,
-      "comments": 383
+      "points": 1132,
+      "comments": 386
     },
     {
       "id": "c7432ebaf234",
@@ -229,14 +239,24 @@
       "snippet": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a…"
     },
     {
+      "id": "fc4b1a397af4",
+      "title": "SomebodyGPT – Humans Replace AI",
+      "url": "https://somebodygpt.com/",
+      "source": "Hacker News",
+      "date": "2026-12-28T12:39:41.000Z",
+      "snippet": "",
+      "points": 399,
+      "comments": 181
+    },
+    {
       "id": "b5ded3646b57",
       "title": "Anthropic is stealing researchers' work and banning their accounts?",
       "url": "https://twitter.com/centendwiz/status/2137249654743941211",
       "source": "Hacker News",
       "date": "2026-12-28T12:36:17.000Z",
       "snippet": "",
-      "points": 2041,
-      "comments": 590
+      "points": 2049,
+      "comments": 593
     },
     {
       "id": "ceb80ababb20",
@@ -253,16 +273,6 @@
       "source": "The Verge",
       "date": "2026-12-28T12:00:00.000Z",
       "snippet": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of…"
-    },
-    {
-      "id": "5837efec41d7",
-      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-      "source": "Hacker News",
-      "date": "2026-12-28T02:32:15.000Z",
-      "snippet": "",
-      "points": 3066,
-      "comments": 807
     },
     {
       "id": "9c96e181c491",
@@ -655,14 +665,6 @@
       "source": "Google DeepMind",
       "date": "2026-12-16T16:00:35.000Z",
       "snippet": ""
-    },
-    {
-      "id": "003613e8777d",
-      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
-      "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
-      "source": "Simon Willison",
-      "date": "2026-12-15T23:54:07.000Z",
-      "snippet": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back…"
     }
   ]
 }
