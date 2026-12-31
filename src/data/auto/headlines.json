@@ -1,7 +1,55 @@
 {
-  "updated": "2026-12-31T10:57:29.339Z",
+  "updated": "2026-12-31T18:47:22.387Z",
   "count": 80,
   "items": [
+    {
+      "id": "4ec137916908",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "source": "Hacker News",
+      "date": "2026-12-31T15:01:25.000Z",
+      "snippet": "",
+      "points": 898,
+      "comments": 334
+    },
+    {
+      "id": "c6effd7a310e",
+      "title": "2026’s biggest power play",
+      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "source": "The Verge",
+      "date": "2026-12-31T12:00:00.000Z",
+      "snippet": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three…"
+    },
+    {
+      "id": "25f6a5942fc5",
+      "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+      "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
+      "source": "Hacker News",
+      "date": "2026-12-31T09:16:33.000Z",
+      "snippet": "",
+      "points": 431,
+      "comments": 448
+    },
+    {
+      "id": "30ad3e9051d1",
+      "title": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "source": "Hacker News",
+      "date": "2026-12-31T08:50:46.000Z",
+      "snippet": "",
+      "points": 1239,
+      "comments": 414
+    },
+    {
+      "id": "489bf7d77d5f",
+      "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "source": "Hacker News",
+      "date": "2026-12-31T05:56:02.000Z",
+      "snippet": "",
+      "points": 200,
+      "comments": 47
+    },
     {
       "id": "390e8a7e6904",
       "title": "Request Your Claude Data",
@@ -9,8 +57,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T04:22:03.000Z",
       "snippet": "",
-      "points": 264,
-      "comments": 36
+      "points": 280,
+      "comments": 43
     },
     {
       "id": "30b54bd9c8ee",
@@ -19,8 +67,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T01:14:32.000Z",
       "snippet": "",
-      "points": 533,
-      "comments": 133
+      "points": 587,
+      "comments": 149
     },
     {
       "id": "e8489d1ec8db",
@@ -29,8 +77,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T18:09:34.000Z",
       "snippet": "",
-      "points": 524,
-      "comments": 425
+      "points": 551,
+      "comments": 437
     },
     {
       "id": "067a916093b3",
@@ -39,8 +87,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T16:38:29.000Z",
       "snippet": "",
-      "points": 1036,
-      "comments": 222
+      "points": 1109,
+      "comments": 234
     },
     {
       "id": "d790ec403df2",
@@ -89,8 +137,18 @@
       "source": "Hacker News",
       "date": "2026-12-30T04:39:27.000Z",
       "snippet": "",
-      "points": 1402,
-      "comments": 598
+      "points": 1415,
+      "comments": 605
+    },
+    {
+      "id": "3935416eb397",
+      "title": "ChatGPT is not your friend",
+      "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html",
+      "source": "Hacker News",
+      "date": "2026-12-30T01:09:28.000Z",
+      "snippet": "",
+      "points": 263,
+      "comments": 312
     },
     {
       "id": "fe00794231f4",
@@ -127,16 +185,6 @@
       "snippet": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years."
     },
     {
-      "id": "316265e313d8",
-      "title": "Why Anthropic is a bad company",
-      "url": "https://osano.ai/words/anthropic-is-evil",
-      "source": "Hacker News",
-      "date": "2026-12-29T18:35:08.000Z",
-      "snippet": "",
-      "points": 784,
-      "comments": 365
-    },
-    {
       "id": "7bb400675315",
       "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
       "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
@@ -153,16 +201,6 @@
       "snippet": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets."
     },
     {
-      "id": "48e01467d680",
-      "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude?",
-      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/",
-      "source": "Hacker News",
-      "date": "2026-12-29T15:18:47.000Z",
-      "snippet": "",
-      "points": 265,
-      "comments": 31
-    },
-    {
       "id": "17a126bdef40",
       "title": "60 of our biggest announcements in 2026",
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
@@ -177,26 +215,6 @@
       "source": "Google AI",
       "date": "2026-12-29T15:00:00.000Z",
       "snippet": "Here are Google’s latest AI updates from December 2026"
-    },
-    {
-      "id": "267d9a2dafc2",
-      "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
-      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
-      "source": "Hacker News",
-      "date": "2026-12-29T14:26:54.000Z",
-      "snippet": "",
-      "points": 1035,
-      "comments": 450
-    },
-    {
-      "id": "4079601c7c4d",
-      "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-      "source": "Hacker News",
-      "date": "2026-12-29T14:16:35.000Z",
-      "snippet": "",
-      "points": 864,
-      "comments": 494
     },
     {
       "id": "91e4d69ff76f",
@@ -223,24 +241,12 @@
       "snippet": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about…"
     },
     {
-      "id": "cd103dbeb6bf",
-      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
-      "source": "Hacker News",
-      "date": "2026-12-29T11:37:46.000Z",
-      "snippet": "",
-      "points": 723,
-      "comments": 423
-    },
-    {
       "id": "711573dcb633",
       "title": "Anthropic removes Claude feature that silently scanned your devices",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
       "source": "The Verge",
       "date": "2026-12-29T11:11:29.000Z",
-      "snippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The…",
-      "points": 665,
-      "comments": 265
+      "snippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The…"
     },
     {
       "id": "a5afb46d3620",
@@ -656,14 +662,6 @@
       "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
       "source": "Hugging Face",
       "date": "2026-12-17T19:24:18.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "f4110be563fa",
-      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-      "source": "Hugging Face",
-      "date": "2026-12-17T17:52:43.000Z",
       "snippet": ""
     }
   ]
