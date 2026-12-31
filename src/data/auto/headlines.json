@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-31T02:44:02.432Z",
+  "updated": "2026-12-31T10:57:29.339Z",
   "count": 80,
   "items": [
+    {
+      "id": "390e8a7e6904",
+      "title": "Request Your Claude Data",
+      "url": "https://declauding.org/",
+      "source": "Hacker News",
+      "date": "2026-12-31T04:22:03.000Z",
+      "snippet": "",
+      "points": 264,
+      "comments": 36
+    },
+    {
+      "id": "30b54bd9c8ee",
+      "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+      "source": "Hacker News",
+      "date": "2026-12-31T01:14:32.000Z",
+      "snippet": "",
+      "points": 533,
+      "comments": 133
+    },
     {
       "id": "e8489d1ec8db",
       "title": "SpaceX used Anthropic AI to train Grok",
@@ -9,8 +29,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T18:09:34.000Z",
       "snippet": "",
-      "points": 458,
-      "comments": 391
+      "points": 524,
+      "comments": 425
     },
     {
       "id": "067a916093b3",
@@ -19,8 +39,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T16:38:29.000Z",
       "snippet": "",
-      "points": 770,
-      "comments": 166
+      "points": 1036,
+      "comments": 222
     },
     {
       "id": "d790ec403df2",
@@ -69,18 +89,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T04:39:27.000Z",
       "snippet": "",
-      "points": 1374,
-      "comments": 586
-    },
-    {
-      "id": "3935416eb397",
-      "title": "ChatGPT is not your friend",
-      "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html",
-      "source": "Hacker News",
-      "date": "2026-12-30T01:09:28.000Z",
-      "snippet": "",
-      "points": 257,
-      "comments": 300
+      "points": 1402,
+      "comments": 598
     },
     {
       "id": "fe00794231f4",
@@ -105,8 +115,8 @@
       "source": "The Verge",
       "date": "2026-12-29T22:44:41.000Z",
       "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…",
-      "points": 25,
-      "comments": 15
+      "points": 27,
+      "comments": 16
     },
     {
       "id": "9228559bb965",
@@ -123,8 +133,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T18:35:08.000Z",
       "snippet": "",
-      "points": 778,
-      "comments": 362
+      "points": 784,
+      "comments": 365
     },
     {
       "id": "7bb400675315",
@@ -149,8 +159,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T15:18:47.000Z",
       "snippet": "",
-      "points": 238,
-      "comments": 27
+      "points": 265,
+      "comments": 31
     },
     {
       "id": "17a126bdef40",
@@ -175,8 +185,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T14:26:54.000Z",
       "snippet": "",
-      "points": 1027,
-      "comments": 448
+      "points": 1035,
+      "comments": 450
     },
     {
       "id": "4079601c7c4d",
@@ -219,7 +229,7 @@
       "source": "Hacker News",
       "date": "2026-12-29T11:37:46.000Z",
       "snippet": "",
-      "points": 721,
+      "points": 723,
       "comments": 423
     },
     {
@@ -229,18 +239,8 @@
       "source": "The Verge",
       "date": "2026-12-29T11:11:29.000Z",
       "snippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The…",
-      "points": 661,
+      "points": 665,
       "comments": 265
-    },
-    {
-      "id": "bad9927a124a",
-      "title": "Every \"rogue AI\" incident was prompted to go rogue",
-      "url": "https://emeraldbook.org/news/dec-2526-2/",
-      "source": "Hacker News",
-      "date": "2026-12-29T04:13:21.000Z",
-      "snippet": "",
-      "points": 474,
-      "comments": 244
     },
     {
       "id": "a5afb46d3620",
