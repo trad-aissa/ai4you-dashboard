@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:26:48.187Z",
+  "updated": "2026-12-31T02:44:02.432Z",
   "count": 80,
   "items": [
     {
@@ -9,8 +9,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T18:09:34.000Z",
       "snippet": "",
-      "points": 324,
-      "comments": 218
+      "points": 458,
+      "comments": 391
     },
     {
       "id": "067a916093b3",
@@ -19,8 +19,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T16:38:29.000Z",
       "snippet": "",
-      "points": 471,
-      "comments": 93
+      "points": 770,
+      "comments": 166
     },
     {
       "id": "d790ec403df2",
@@ -69,8 +69,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T04:39:27.000Z",
       "snippet": "",
-      "points": 1331,
-      "comments": 557
+      "points": 1374,
+      "comments": 586
     },
     {
       "id": "3935416eb397",
@@ -79,8 +79,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T01:09:28.000Z",
       "snippet": "",
-      "points": 253,
-      "comments": 289
+      "points": 257,
+      "comments": 300
     },
     {
       "id": "fe00794231f4",
@@ -105,7 +105,7 @@
       "source": "The Verge",
       "date": "2026-12-29T22:44:41.000Z",
       "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…",
-      "points": 23,
+      "points": 25,
       "comments": 15
     },
     {
@@ -123,8 +123,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T18:35:08.000Z",
       "snippet": "",
-      "points": 768,
-      "comments": 360
+      "points": 778,
+      "comments": 362
     },
     {
       "id": "7bb400675315",
@@ -141,6 +141,16 @@
       "source": "TechCrunch",
       "date": "2026-12-29T15:45:00.000Z",
       "snippet": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets."
+    },
+    {
+      "id": "48e01467d680",
+      "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude?",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/",
+      "source": "Hacker News",
+      "date": "2026-12-29T15:18:47.000Z",
+      "snippet": "",
+      "points": 238,
+      "comments": 27
     },
     {
       "id": "17a126bdef40",
@@ -165,8 +175,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T14:26:54.000Z",
       "snippet": "",
-      "points": 1011,
-      "comments": 442
+      "points": 1027,
+      "comments": 448
     },
     {
       "id": "4079601c7c4d",
@@ -209,8 +219,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T11:37:46.000Z",
       "snippet": "",
-      "points": 719,
-      "comments": 422
+      "points": 721,
+      "comments": 423
     },
     {
       "id": "711573dcb633",
@@ -229,18 +239,8 @@
       "source": "Hacker News",
       "date": "2026-12-29T04:13:21.000Z",
       "snippet": "",
-      "points": 472,
-      "comments": 240
-    },
-    {
-      "id": "02098b1a61cb",
-      "title": "Removing a fraud prevention test from Claude",
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-      "source": "Hacker News",
-      "date": "2026-12-29T01:18:53.000Z",
-      "snippet": "",
-      "points": 1115,
-      "comments": 780
+      "points": 474,
+      "comments": 244
     },
     {
       "id": "a5afb46d3620",

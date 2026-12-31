@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:26:49.945Z",
+  "updated": "2026-12-31T02:44:05.286Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -919,6 +919,25 @@
   ],
   "gemini-cli": [
     {
+      "version": "0.76.0-nightly.20261230.g4b0312ccb",
+      "title": "Release v0.76.0-nightly.20261230.g4b0312ccb",
+      "date": "2026-12-31T00:15:33.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb",
+      "bullets": [
+        "fix(cli): synchronize initial IDE trust before evaluating workspace trust",
+        "fix(core): harden local subagent execution and improve failure feedback",
+        "fix(sandbox): apply folder trust to project sandbox files and adjust launch defaults",
+        "fix(build): clear bundle/ before esbuild",
+        "Changed: ci(workflows): harden chained E2E workflow context validation, permissions, and fork gating",
+        "fix(core): prevent out-of-workspace shell file reads without confirmation",
+        "Changed: ci: migrate npm publishing workflow to OSS Exit Gate",
+        "fix(core): prevent headless exit_plan_mode from escalating to YOLO",
+        "fix(core): handle ANSI-C quoting and parsed substitutions in shell policy checks",
+        "Added: @msuozzo made their first contribution in https://github.com/google-gemini/gemini-cli/pull/30978",
+        "Added: @zarturod made their first contribution in https://github.com/google-gemini/gemini-cli/pull/31018"
+      ]
+    },
+    {
       "version": "0.76.0-nightly.20261218.gd2cc59adf",
       "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
       "date": "2026-12-18T01:11:33.000Z",
@@ -1053,18 +1072,6 @@
       "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4",
       "bullets": [
         "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4"
-      ]
-    },
-    {
-      "version": "0.75.0-nightly.20261212.g2ecf9dce4",
-      "title": "Release v0.75.0-nightly.20261212.g2ecf9dce4",
-      "date": "2026-12-12T01:16:46.000Z",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261212.g2ecf9dce4",
-      "bullets": [
-        "fix(core): stop InvalidStream and hook-terminated turns from falling through to checkNextSpeaker",
-        "fix(core): recognize symlinked agent markdown files",
-        "fix(core): skip unrecognized non-numeric lines in background PID parsing",
-        "fix(core,cli): validate Vertex region format and workspace .env loading"
       ]
     }
   ],
