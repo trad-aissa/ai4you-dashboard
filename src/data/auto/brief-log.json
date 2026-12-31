@@ -18,5 +18,56 @@
     "read": 59767,
     "written": 2246,
     "usd": 0.284
+  },
+  {
+    "day": "2026-12-31",
+    "at": "2026-12-31T20:52:58.928Z",
+    "result": "written",
+    "stories": 5,
+    "dropped": [],
+    "rewritten": [],
+    "model": "gemini-4-neon",
+    "calls": [
+      {
+        "model": "gemini-4-neon",
+        "surface": "chrome-aistudio",
+        "read": 0,
+        "written": 0,
+        "usd": 0
+      },
+      {
+        "model": "gemini-4-neon",
+        "surface": "chrome-aistudio",
+        "read": 0,
+        "written": 0,
+        "usd": 0
+      },
+      {
+        "model": "gemini-4-neon",
+        "surface": "chrome-aistudio",
+        "read": 0,
+        "written": 0,
+        "usd": 0
+      },
+      {
+        "model": "gemini-4-neon",
+        "surface": "chrome-aistudio",
+        "read": 0,
+        "written": 0,
+        "usd": 0
+      },
+      {
+        "model": "gemini-nano-banana-3",
+        "surface": "chrome-aistudio-nb3",
+        "read": 0,
+        "written": 0,
+        "usd": 0
+      }
+    ],
+    "read": 0,
+    "written": 0,
+    "usd": 0,
+    "arabic": "written",
+    "image": "written"
   }
 ]
