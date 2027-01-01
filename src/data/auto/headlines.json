@@ -1,7 +1,43 @@
 {
-  "updated": "2026-12-31T18:47:22.387Z",
+  "updated": "2027-01-01T00:38:09.069Z",
   "count": 80,
   "items": [
+    {
+      "id": "ba74a8e8f408",
+      "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+      "url": "https://twitter.com/thdxr/status/2138493207973376212",
+      "source": "Hacker News",
+      "date": "2026-12-31T21:12:35.000Z",
+      "snippet": "",
+      "points": 300,
+      "comments": 118
+    },
+    {
+      "id": "a1e8725328a2",
+      "title": "AI is coming up with math that even experts find strange",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "source": "TechCrunch",
+      "date": "2026-12-31T19:27:58.000Z",
+      "snippet": "AI may be coming up with ideas of its own now, including a strange new kind of math."
+    },
+    {
+      "id": "d4ba8511066d",
+      "title": "Every new Democrat in the House has campaign money from people at Anthropic",
+      "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
+      "source": "Hacker News",
+      "date": "2026-12-31T19:00:34.000Z",
+      "snippet": "",
+      "points": 300,
+      "comments": 170
+    },
+    {
+      "id": "787488f77b6e",
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "source": "TechCrunch",
+      "date": "2026-12-31T18:30:00.000Z",
+      "snippet": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations."
+    },
     {
       "id": "4ec137916908",
       "title": "ChatGPT Desktop uploads local code with training and analytics off",
@@ -9,8 +45,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T15:01:25.000Z",
       "snippet": "",
-      "points": 898,
-      "comments": 334
+      "points": 1284,
+      "comments": 457
     },
     {
       "id": "c6effd7a310e",
@@ -27,8 +63,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T09:16:33.000Z",
       "snippet": "",
-      "points": 431,
-      "comments": 448
+      "points": 489,
+      "comments": 506
     },
     {
       "id": "30ad3e9051d1",
@@ -37,18 +73,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T08:50:46.000Z",
       "snippet": "",
-      "points": 1239,
-      "comments": 414
-    },
-    {
-      "id": "489bf7d77d5f",
-      "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
-      "url": "https://www.hallattorneys.com/dockets/anthropic",
-      "source": "Hacker News",
-      "date": "2026-12-31T05:56:02.000Z",
-      "snippet": "",
-      "points": 200,
-      "comments": 47
+      "points": 1339,
+      "comments": 2
     },
     {
       "id": "390e8a7e6904",
@@ -57,8 +83,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T04:22:03.000Z",
       "snippet": "",
-      "points": 280,
-      "comments": 43
+      "points": 283,
+      "comments": 44
     },
     {
       "id": "30b54bd9c8ee",
@@ -67,8 +93,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T01:14:32.000Z",
       "snippet": "",
-      "points": 587,
-      "comments": 149
+      "points": 598,
+      "comments": 160
     },
     {
       "id": "e8489d1ec8db",
@@ -77,8 +103,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T18:09:34.000Z",
       "snippet": "",
-      "points": 551,
-      "comments": 437
+      "points": 559,
+      "comments": 442
     },
     {
       "id": "067a916093b3",
@@ -87,8 +113,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T16:38:29.000Z",
       "snippet": "",
-      "points": 1109,
-      "comments": 234
+      "points": 1124,
+      "comments": 238
     },
     {
       "id": "d790ec403df2",
@@ -137,18 +163,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T04:39:27.000Z",
       "snippet": "",
-      "points": 1415,
-      "comments": 605
-    },
-    {
-      "id": "3935416eb397",
-      "title": "ChatGPT is not your friend",
-      "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html",
-      "source": "Hacker News",
-      "date": "2026-12-30T01:09:28.000Z",
-      "snippet": "",
-      "points": 263,
-      "comments": 312
+      "points": 1425,
+      "comments": 606
     },
     {
       "id": "fe00794231f4",
@@ -157,6 +173,14 @@
       "source": "TechCrunch",
       "date": "2026-12-30T00:02:26.000Z",
       "snippet": "If you think anything is private anymore, ask Alexandr Wang how his day is going."
+    },
+    {
+      "id": "5ad9c8e16bd3",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face",
+      "date": "2026-12-30T00:00:00.000Z",
+      "snippet": ""
     },
     {
       "id": "64ebc72ed8fe",
@@ -172,9 +196,7 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
       "source": "The Verge",
       "date": "2026-12-29T22:44:41.000Z",
-      "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…",
-      "points": 27,
-      "comments": 16
+      "snippet": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point…"
     },
     {
       "id": "9228559bb965",
@@ -433,14 +455,6 @@
       "snippet": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software…"
     },
     {
-      "id": "afb5de3acfc7",
-      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
-      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-      "source": "TechCrunch",
-      "date": "2026-12-23T22:19:38.000Z",
-      "snippet": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X."
-    },
-    {
       "id": "a22e85875d45",
       "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
       "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
@@ -647,22 +661,6 @@
       "source": "Simon Willison",
       "date": "2026-12-18T07:10:13.000Z",
       "snippet": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing…"
-    },
-    {
-      "id": "2bce7c1a0227",
-      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-      "source": "Hugging Face",
-      "date": "2026-12-18T00:00:00.000Z",
-      "snippet": ""
-    },
-    {
-      "id": "826ff95d406e",
-      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-      "source": "Hugging Face",
-      "date": "2026-12-17T19:24:18.000Z",
-      "snippet": ""
     }
   ]
 }
