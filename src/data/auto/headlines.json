@@ -1,7 +1,15 @@
 {
-  "updated": "2027-01-01T08:21:52.389Z",
+  "updated": "2027-01-01T12:34:39.001Z",
   "count": 80,
   "items": [
+    {
+      "id": "b9e991443f39",
+      "title": "Physical AI’s big year came with warning signs of a possible slowdown",
+      "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+      "source": "Ars Technica",
+      "date": "2027-01-01T12:00:59.000Z",
+      "snippet": "Physical AI trends to watch are remaking work, war, and robotics supply chains."
+    },
     {
       "id": "ba74a8e8f408",
       "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
@@ -9,8 +17,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T21:12:35.000Z",
       "snippet": "",
-      "points": 386,
-      "comments": 152
+      "points": 397,
+      "comments": 158
     },
     {
       "id": "a1e8725328a2",
@@ -27,7 +35,7 @@
       "source": "Hacker News",
       "date": "2026-12-31T19:00:34.000Z",
       "snippet": "",
-      "points": 318,
+      "points": 329,
       "comments": 176
     },
     {
@@ -45,8 +53,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T15:09:24.000Z",
       "snippet": "",
-      "points": 257,
-      "comments": 264
+      "points": 262,
+      "comments": 266
     },
     {
       "id": "4ec137916908",
@@ -55,8 +63,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T15:01:25.000Z",
       "snippet": "",
-      "points": 1388,
-      "comments": 484
+      "points": 1421,
+      "comments": 490
     },
     {
       "id": "c6effd7a310e",
@@ -73,8 +81,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T09:16:33.000Z",
       "snippet": "",
-      "points": 509,
-      "comments": 521
+      "points": 519,
+      "comments": 528
     },
     {
       "id": "30ad3e9051d1",
@@ -83,7 +91,7 @@
       "source": "Hacker News",
       "date": "2026-12-31T08:50:46.000Z",
       "snippet": "",
-      "points": 1352,
+      "points": 1356,
       "comments": 2
     },
     {
@@ -93,7 +101,7 @@
       "source": "Hacker News",
       "date": "2026-12-31T04:22:03.000Z",
       "snippet": "",
-      "points": 284,
+      "points": 285,
       "comments": 45
     },
     {
@@ -103,7 +111,7 @@
       "source": "Hacker News",
       "date": "2026-12-31T01:14:32.000Z",
       "snippet": "",
-      "points": 606,
+      "points": 614,
       "comments": 159
     },
     {
@@ -113,8 +121,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T18:09:34.000Z",
       "snippet": "",
-      "points": 563,
-      "comments": 446
+      "points": 566,
+      "comments": 447
     },
     {
       "id": "067a916093b3",
@@ -123,7 +131,7 @@
       "source": "Hacker News",
       "date": "2026-12-30T16:38:29.000Z",
       "snippet": "",
-      "points": 1132,
+      "points": 1137,
       "comments": 244
     },
     {
@@ -605,14 +613,6 @@
       "source": "Simon Willison",
       "date": "2026-12-21T23:47:39.000Z",
       "snippet": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of…"
-    },
-    {
-      "id": "937f66906ced",
-      "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
-      "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
-      "source": "Ars Technica",
-      "date": "2026-12-21T21:44:38.000Z",
-      "snippet": "Developers are turning free data export into shareable cards."
     },
     {
       "id": "5d589a2e6ed1",
