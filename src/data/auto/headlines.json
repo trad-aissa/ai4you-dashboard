@@ -1,24 +1,34 @@
 {
-  "updated": "2027-01-01T17:26:21.374Z",
+  "updated": "2027-01-01T19:32:48.027Z",
   "count": 80,
   "items": [
+    {
+      "id": "141e9de57286",
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "source": "TechCrunch",
+      "date": "2027-01-01T18:00:00.000Z",
+      "snippet": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again."
+    },
     {
       "id": "953292800cf8",
       "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
       "source": "The Verge",
       "date": "2027-01-01T16:56:47.000Z",
-      "snippet": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need…"
+      "snippet": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need…",
+      "points": 26,
+      "comments": 6
     },
     {
       "id": "6f442c8be207",
-      "title": "Silicon Valley's Obsession with AI Looks a Lot Like Religion (2024)",
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
       "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
       "source": "Hacker News",
       "date": "2027-01-01T15:04:49.000Z",
       "snippet": "",
-      "points": 248,
-      "comments": 150
+      "points": 356,
+      "comments": 295
     },
     {
       "id": "c6fd94d5401c",
@@ -37,14 +47,24 @@
       "snippet": "Physical AI trends to watch are remaking work, war, and robotics supply chains."
     },
     {
+      "id": "d80a30cbf72e",
+      "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+      "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
+      "source": "Hacker News",
+      "date": "2026-12-31T22:05:10.000Z",
+      "snippet": "",
+      "points": 208,
+      "comments": 170
+    },
+    {
       "id": "ba74a8e8f408",
       "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
       "url": "https://twitter.com/thdxr/status/2138493207973376212",
       "source": "Hacker News",
       "date": "2026-12-31T21:12:35.000Z",
       "snippet": "",
-      "points": 404,
-      "comments": 161
+      "points": 406,
+      "comments": 163
     },
     {
       "id": "a1e8725328a2",
@@ -61,8 +81,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T19:00:34.000Z",
       "snippet": "",
-      "points": 330,
-      "comments": 176
+      "points": 334,
+      "comments": 177
     },
     {
       "id": "787488f77b6e",
@@ -79,8 +99,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T15:09:24.000Z",
       "snippet": "",
-      "points": 263,
-      "comments": 269
+      "points": 265,
+      "comments": 270
     },
     {
       "id": "4ec137916908",
@@ -89,8 +109,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T15:01:25.000Z",
       "snippet": "",
-      "points": 1445,
-      "comments": 493
+      "points": 1460,
+      "comments": 737
     },
     {
       "id": "c6effd7a310e",
@@ -107,8 +127,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T09:16:33.000Z",
       "snippet": "",
-      "points": 526,
-      "comments": 542
+      "points": 527,
+      "comments": 543
     },
     {
       "id": "30ad3e9051d1",
@@ -117,7 +137,7 @@
       "source": "Hacker News",
       "date": "2026-12-31T08:50:46.000Z",
       "snippet": "",
-      "points": 1358,
+      "points": 1360,
       "comments": 2
     },
     {
@@ -137,18 +157,16 @@
       "source": "Hacker News",
       "date": "2026-12-31T01:14:32.000Z",
       "snippet": "",
-      "points": 617,
-      "comments": 161
+      "points": 618,
+      "comments": 162
     },
     {
-      "id": "e8489d1ec8db",
-      "title": "SpaceX used Anthropic AI to train Grok",
-      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
-      "source": "Hacker News",
-      "date": "2026-12-30T18:09:34.000Z",
-      "snippet": "",
-      "points": 568,
-      "comments": 447
+      "id": "5ad9c8e16bd3",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face",
+      "date": "2026-12-31T00:00:00.000Z",
+      "snippet": ""
     },
     {
       "id": "d790ec403df2",
@@ -197,14 +215,6 @@
       "source": "TechCrunch",
       "date": "2026-12-30T00:02:26.000Z",
       "snippet": "If you think anything is private anymore, ask Alexandr Wang how his day is going."
-    },
-    {
-      "id": "5ad9c8e16bd3",
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "source": "Hugging Face",
-      "date": "2026-12-30T00:00:00.000Z",
-      "snippet": ""
     },
     {
       "id": "64ebc72ed8fe",
@@ -461,14 +471,6 @@
       "source": "TechCrunch",
       "date": "2026-12-24T15:00:00.000Z",
       "snippet": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things."
-    },
-    {
-      "id": "ef080b5efb91",
-      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-      "source": "The Verge",
-      "date": "2026-12-24T13:08:03.000Z",
-      "snippet": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that…"
     },
     {
       "id": "28332c26199e",
