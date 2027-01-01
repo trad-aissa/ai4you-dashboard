@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T00:38:09.069Z",
+  "updated": "2027-01-01T05:31:34.796Z",
   "count": 80,
   "items": [
     {
@@ -9,8 +9,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T21:12:35.000Z",
       "snippet": "",
-      "points": 300,
-      "comments": 118
+      "points": 377,
+      "comments": 150
     },
     {
       "id": "a1e8725328a2",
@@ -27,8 +27,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T19:00:34.000Z",
       "snippet": "",
-      "points": 300,
-      "comments": 170
+      "points": 314,
+      "comments": 176
     },
     {
       "id": "787488f77b6e",
@@ -39,14 +39,24 @@
       "snippet": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations."
     },
     {
+      "id": "3fc130e1fa57",
+      "title": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
+      "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
+      "source": "Hacker News",
+      "date": "2026-12-31T15:09:24.000Z",
+      "snippet": "",
+      "points": 256,
+      "comments": 264
+    },
+    {
       "id": "4ec137916908",
       "title": "ChatGPT Desktop uploads local code with training and analytics off",
       "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
       "source": "Hacker News",
       "date": "2026-12-31T15:01:25.000Z",
       "snippet": "",
-      "points": 1284,
-      "comments": 457
+      "points": 1365,
+      "comments": 478
     },
     {
       "id": "c6effd7a310e",
@@ -63,8 +73,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T09:16:33.000Z",
       "snippet": "",
-      "points": 489,
-      "comments": 506
+      "points": 505,
+      "comments": 514
     },
     {
       "id": "30ad3e9051d1",
@@ -73,7 +83,7 @@
       "source": "Hacker News",
       "date": "2026-12-31T08:50:46.000Z",
       "snippet": "",
-      "points": 1339,
+      "points": 1348,
       "comments": 2
     },
     {
@@ -83,8 +93,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T04:22:03.000Z",
       "snippet": "",
-      "points": 283,
-      "comments": 44
+      "points": 284,
+      "comments": 45
     },
     {
       "id": "30b54bd9c8ee",
@@ -93,8 +103,8 @@
       "source": "Hacker News",
       "date": "2026-12-31T01:14:32.000Z",
       "snippet": "",
-      "points": 598,
-      "comments": 160
+      "points": 605,
+      "comments": 159
     },
     {
       "id": "e8489d1ec8db",
@@ -103,8 +113,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T18:09:34.000Z",
       "snippet": "",
-      "points": 559,
-      "comments": 442
+      "points": 562,
+      "comments": 446
     },
     {
       "id": "067a916093b3",
@@ -113,8 +123,8 @@
       "source": "Hacker News",
       "date": "2026-12-30T16:38:29.000Z",
       "snippet": "",
-      "points": 1124,
-      "comments": 238
+      "points": 1130,
+      "comments": 244
     },
     {
       "id": "d790ec403df2",
@@ -155,16 +165,6 @@
       "source": "The Verge",
       "date": "2026-12-30T11:00:48.000Z",
       "snippet": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be…"
-    },
-    {
-      "id": "5d15ba3af120",
-      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
-      "source": "Hacker News",
-      "date": "2026-12-30T04:39:27.000Z",
-      "snippet": "",
-      "points": 1425,
-      "comments": 606
     },
     {
       "id": "fe00794231f4",
