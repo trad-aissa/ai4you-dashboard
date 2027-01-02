@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T05:32:06.455Z",
+  "updated": "2027-01-02T06:19:06.401Z",
   "count": 80,
   "items": [
     {
@@ -25,7 +25,7 @@
       "source": "The Verge",
       "date": "2027-01-01T16:56:47.000Z",
       "snippet": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need…",
-      "points": 64,
+      "points": 67,
       "comments": 13
     },
     {
@@ -35,8 +35,8 @@
       "source": "Hacker News",
       "date": "2027-01-01T16:38:30.000Z",
       "snippet": "",
-      "points": 284,
-      "comments": 103
+      "points": 288,
+      "comments": 105
     },
     {
       "id": "0d418c92aa20",
@@ -45,8 +45,8 @@
       "source": "Hacker News",
       "date": "2027-01-01T15:42:20.000Z",
       "snippet": "",
-      "points": 337,
-      "comments": 203
+      "points": 348,
+      "comments": 212
     },
     {
       "id": "6f442c8be207",
@@ -55,8 +55,8 @@
       "source": "Hacker News",
       "date": "2027-01-01T15:04:49.000Z",
       "snippet": "",
-      "points": 441,
-      "comments": 391
+      "points": 446,
+      "comments": 392
     },
     {
       "id": "c6fd94d5401c",
