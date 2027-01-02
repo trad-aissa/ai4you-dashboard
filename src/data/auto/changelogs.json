@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T05:31:40.454Z",
+  "updated": "2027-01-02T05:32:12.605Z",
   "claude-code": [
     {
       "version": "2.1.358",
@@ -919,6 +919,15 @@
   ],
   "gemini-cli": [
     {
+      "version": "0.76.0-nightly.20270102.g4b0312ccb",
+      "title": "Release v0.76.0-nightly.20270102.g4b0312ccb",
+      "date": "2027-01-02T01:34:34.000Z",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb",
+      "bullets": [
+        "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.76.0-nightly.20270101.g4b0312ccb...v0.76.0-nightly.20270102.g4b0312ccb"
+      ]
+    },
+    {
       "version": "0.76.0-nightly.20270101.g4b0312ccb",
       "title": "Release v0.76.0-nightly.20270101.g4b0312ccb",
       "date": "2027-01-01T01:59:53.000Z",
@@ -1062,16 +1071,6 @@
       "bullets": [
         "fix(patch): cherry-pick 35ffa2f to release/v0.74.0-preview.0-pr-30711 to patch version v0.74.0-preview.0 and create version 0.74.0-preview.1",
         "Changed: **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.74.0-preview.0...v0.74.0-preview.1"
-      ]
-    },
-    {
-      "version": "0.75.0-nightly.20261214.g1ae374fd5",
-      "title": "Release v0.75.0-nightly.20261214.g1ae374fd5",
-      "date": "2026-12-14T01:16:10.000Z",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261214.g1ae374fd5",
-      "bullets": [
-        "fix(core): align shell comment and line-continuation parsing with bash word boundaries",
-        "Changed: **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261213.g2ecf9dce4...v0.75.0-nightly.20261214.g1ae374fd5"
       ]
     }
   ],
